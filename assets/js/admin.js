@@ -23,7 +23,6 @@ function logoutAdmin() {
   firebase.auth().signOut().then(() => location.reload());
 }
 
-// Pantau status login
 firebase.auth().onAuthStateChanged(user => {
   if (user && user.email) {
     document.getElementById('loginView').style.display = 'none';
@@ -36,9 +35,7 @@ firebase.auth().onAuthStateChanged(user => {
 });
 
 async function createCodes() {
-  const type = document.getElementById('genType').value;
-  const babVal = document.getElementById('genBab').value;
-  const bab = babVal === 'all' ? 'all' : parseInt(babVal);
+  const paket = document.getElementById('genPaket').value;
   const qty = parseInt(document.getElementById('genQty').value) || 1;
   const ownerName = document.getElementById('genName').value.trim() || '-'; 
   const output = document.getElementById('genOutput');
@@ -58,11 +55,10 @@ async function createCodes() {
       const docRef1 = db.collection('codes').doc(hash);
       const docRef2 = db.collection('codes_admin').doc(hash);
 
-      // Simpan nama pemilik (ownerName) ke database
-      batch.set(docRef1, { type, bab, ownerName, sessionId: null, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-      batch.set(docRef2, { code, type, bab, ownerName, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      batch.set(docRef1, { paket, ownerName, sessionId: null, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      batch.set(docRef2, { code, paket, ownerName, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
       
-      generated.push({ code, type, bab });
+      generated.push({ code, paket });
     }
 
     await batch.commit();
@@ -72,7 +68,7 @@ async function createCodes() {
         <h4>✅ ${qty} kode berhasil dibuat untuk: <span style="color:#60a5fa">${ownerName}</span></h4>
         <p style="color:#991b1b;font-weight:700">⚠️ SIMPAN KODE DI BAWAH.</p>
         <ul class="code-list">
-          ${generated.map(g => `<li><code>${g.code}</code> <span class="tag">${g.type}/bab${g.bab}</span></li>`).join('')}
+          ${generated.map(g => `<li><code>${g.code}</code> <span class="tag">${g.paket}</span></li>`).join('')}
         </ul>
         <button class="btn" onclick="copyAll()">📋 Copy Semua</button>
       </div>`;
@@ -95,7 +91,7 @@ async function loadCodes() {
     const codesSnap = await db.collection('codes').get();
     codesSnap.forEach(d => { statusMap[d.id] = d.data().sessionId; });
 
-    list.innerHTML = '<table><thead><tr><th>Nama</th><th>Kode</th><th>Tipe</th><th>Bab</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
+    list.innerHTML = '<table><thead><tr><th>Nama</th><th>Kode</th><th>Paket</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
       snap.docs.map(d => {
         const data = d.data();
         const sess = statusMap[d.id];
@@ -103,8 +99,7 @@ async function loadCodes() {
         return `<tr>
           <td style="font-weight:700;color:#93c5fd">${data.ownerName || '-'}</td>
           <td><code>${data.code}</code></td>
-          <td>${data.type}</td>
-          <td>${data.bab}</td>
+          <td>${data.paket}</td>
           <td>${status}</td>
           <td>
             <button class="mini-btn" onclick="copyCode('${data.code}')">📋</button>
