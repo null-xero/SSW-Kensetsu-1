@@ -1,13 +1,9 @@
-// ============ LANDING PAGE LOGIC ============
-let currentTarget = { type: null, bab: null };
+let currentTarget = { id: null, file: null };
 
 function renderCards() {
-  document.getElementById('lifeline-grid').innerHTML =
-    FILES_CONFIG.lifeline.map(i => protectedCard(i, 'lifeline')).join('');
-  document.getElementById('kenchiku-grid').innerHTML =
-    FILES_CONFIG.kenchiku.map(i => protectedCard(i, 'kenchiku')).join('');
-  document.getElementById('pdf-grid').innerHTML =
-    FILES_CONFIG.pdfs.map(pdfCard).join('');
+  document.getElementById('modul-grid').innerHTML = FILES_CONFIG.modul.map(i => protectedCard(i, 'modul')).join('');
+  document.getElementById('latsol-grid').innerHTML = FILES_CONFIG.latsol.map(i => protectedCard(i, 'latsol')).join('');
+  document.getElementById('pdf-grid').innerHTML = FILES_CONFIG.pdfs.map(pdfCard).join('');
 }
 
 function protectedCard(item, type) {
@@ -16,7 +12,7 @@ function protectedCard(item, type) {
       <div class="card-emoji">${item.emoji}</div>
       <h3>${item.title}</h3>
       <p>${item.subtitle}</p>
-      <button class="card-btn" onclick="openModal('${type}', ${item.bab})">🔒 Buka dengan Kode</button>
+      <button class="card-btn" onclick="openModal('${item.id}', '${item.file}', '${type}')">🔒 Buka dengan Kode</button>
     </div>`;
 }
 
@@ -30,8 +26,8 @@ function pdfCard(item) {
     </div>`;
 }
 
-function openModal(type, bab) {
-  currentTarget = { type, bab };
+function openModal(id, file, type) {
+  currentTarget = { id, file, type };
   document.getElementById('codeModal').classList.add('show');
   document.getElementById('codeInput').value = '';
   document.getElementById('codeError').textContent = '';
@@ -62,30 +58,50 @@ async function submitCode() {
     const docRef = db.collection('codes').doc(hash);
     const doc = await docRef.get();
 
-    if (!doc.exists) throw new Error('❌ Kode tidak ditemukan. Periksa kembali.');
+    if (!doc.exists) throw new Error('❌ Kode tidak ditemukan.');
 
     const data = doc.data();
-    if (data.type !== currentTarget.type)
-      throw new Error(`❌ Kode ini untuk "${data.type}", bukan "${currentTarget.type}".`);
-    if (data.bab !== 'all' && data.bab !== currentTarget.bab)
-      throw new Error(`❌ Kode ini tidak berlaku untuk Bab ${currentTarget.bab}.`);
-    if (data.sessionId && data.sessionId !== uid)
+    const paket = data.paket;
+
+    // === LOGIKA VALIDASI PAKET ===
+    let isAllowed = false;
+    const target = currentTarget.id;
+
+    if (target === 'modul-lifeline' && (paket === 'paket-modul-lifeline' || paket === 'paket-full-lifeline')) isAllowed = true;
+    if (target === 'modul-kenchiku' && (paket === 'paket-modul-kenchiku' || paket === 'paket-full-kenchiku')) isAllowed = true;
+    if (target === 'latsol-lifeline' && (paket === 'paket-latsol-lifeline' || paket === 'paket-full-lifeline')) isAllowed = true;
+    if (target === 'latsol-kenchiku' && (paket === 'paket-latsol-kenchiku' || paket === 'paket-full-kenchiku')) isAllowed = true;
+
+    if (!isAllowed) throw new Error('❌ Kode ini tidak berlaku untuk paket yang Anda pilih.');
+
+    // Cek session (1 device)
+    if (data.sessionId && data.sessionId !== uid) {
       throw new Error('⚠️ Kode sudah aktif di device lain. Silakan logout dari device tersebut dulu.');
+    }
 
     if (!data.sessionId) {
       await docRef.update({ sessionId: uid, usedAt: firebase.firestore.FieldValue.serverTimestamp() });
     }
 
-    const active = JSON.parse(localStorage.getItem('active_codes') || '[]');
-    const filtered = active.filter(c => c.code !== code);
-    filtered.push({ code, type: data.type, bab: data.bab });
-    localStorage.setItem('active_codes', JSON.stringify(filtered));
+    // Simpan paket ke localStorage
+    const active = JSON.parse(localStorage.getItem('unlocked_pakets') || '[]');
+    const filtered = active.filter(p => p !== paket); // Hapus jika sudah ada, lalu tambah
+    filtered.push(paket);
+    localStorage.setItem('unlocked_pakets', JSON.stringify(filtered));
+    localStorage.setItem('active_codes', JSON.stringify([...active, { code, paket }]));
 
     btn.textContent = '✅ Berhasil! Membuka...';
-    const file = currentTarget.bab === 'all'
-      ? `${currentTarget.type}-bab1.html`
-      : `${currentTarget.type}-bab${currentTarget.bab}.html`;
-    setTimeout(() => window.location.href = file, 400);
+    
+    // Redirect
+    setTimeout(() => {
+      if (currentTarget.type === 'latsol') {
+        // Buka halaman penampil PDF
+        window.location.href = `viewer.html?file=${currentTarget.file}&target=${currentTarget.id}`;
+      } else {
+        // Buka file HTML
+        window.location.href = currentTarget.file;
+      }
+    }, 500);
 
   } catch (e) {
     errEl.textContent = e.message;
@@ -94,7 +110,6 @@ async function submitCode() {
   }
 }
 
-// Enter key support
 document.addEventListener('DOMContentLoaded', () => {
   renderCards();
   const inp = document.getElementById('codeInput');
