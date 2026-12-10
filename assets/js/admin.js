@@ -43,34 +43,60 @@ async function createCodes() {
   const bab = babVal === 'all' ? 'all' : parseInt(babVal);
   const qty = parseInt(document.getElementById('genQty').value) || 1;
   const output = document.getElementById('genOutput');
-  output.innerHTML = '<p>⏳ Generating...</p>';
-
-  const generated = [];
-  for (let i = 0; i < qty; i++) {
-    const code = generateCode();
-    const hash = await hashCode(code);
-    await db.collection('codes').doc(hash).set({
-      type, bab, sessionId: null,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-    await db.collection('codes_admin').doc(hash).set({
-      code, type, bab,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-    generated.push({ code, type, bab });
+  
+  if (qty > 50) {
+    alert("Maksimal 50 kode sekali generate ya!");
+    return;
   }
 
-  output.innerHTML = `
-    <div class="success-box">
-      <h4>✅ ${qty} kode berhasil dibuat!</h4>
-      <p style="color:#991b1b;font-weight:700">⚠️ SIMPAN KODE DI BAWAH. Kode hanya bisa dilihat dari halaman ini.</p>
-      <ul class="code-list">
-        ${generated.map(g => `<li><code>${g.code}</code> <span class="tag">${g.type}/bab${g.bab}</span></li>`).join('')}
-      </ul>
-      <button class="btn" onclick="copyAll()">📋 Copy Semua</button>
-    </div>`;
-  window._lastGenerated = generated.map(g => g.code).join('\n');
-  loadCodes();
+  output.innerHTML = '<p>⏳ Generating...</p>';
+
+  try {
+    const generated = [];
+    // Gunakan Firestore Batch (Kirim sekaligus dalam 1 request)
+    const batch = db.batch(); 
+
+    for (let i = 0; i < qty; i++) {
+      const code = generateCode();
+      const hash = await hashCode(code);
+      
+      const docRef1 = db.collection('codes').doc(hash);
+      const docRef2 = db.collection('codes_admin').doc(hash);
+
+      // Masukkan ke antrean batch, bukan ditembak langsung
+      batch.set(docRef1, {
+        type, bab, sessionId: null,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      
+      batch.set(docRef2, {
+        code, type, bab,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      
+      generated.push({ code, type, bab });
+    }
+
+    // Tembak semuanya sekaligus!
+    await batch.commit();
+
+    output.innerHTML = `
+      <div class="success-box">
+        <h4>✅ ${qty} kode berhasil dibuat!</h4>
+        <p style="color:#991b1b;font-weight:700">⚠️ SIMPAN KODE DI BAWAH. Kode hanya bisa dilihat dari halaman ini.</p>
+        <ul class="code-list">
+          ${generated.map(g => `<li><code>${g.code}</code> <span class="tag">${g.type}/bab${g.bab}</span></li>`).join('')}
+        </ul>
+        <button class="btn" onclick="copyAll()">📋 Copy Semua</button>
+      </div>`;
+      
+    window._lastGenerated = generated.map(g => g.code).join('\n');
+    loadCodes(); // Refresh tabel di bawah
+
+  } catch (error) {
+    output.innerHTML = `<p style="color:#ef4444;font-weight:700">❌ Gagal Generate: ${error.message}</p>`;
+    console.error(error);
+  }
 }
 
 function copyAll() {
