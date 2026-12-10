@@ -95,11 +95,12 @@ async function submitCode() {
     // Redirect
     setTimeout(() => {
       if (currentTarget.type === 'latsol') {
-        // Buka halaman penampil PDF
         window.location.href = `viewer.html?file=${currentTarget.file}&target=${currentTarget.id}`;
       } else {
-        // Buka file HTML
-        window.location.href = currentTarget.file;
+        // UBAH BAGIAN INI:
+        // Jangan buka file bab 1, tapi buka halaman Dashboard Modul
+        const modulType = currentTarget.id.replace('modul-', ''); // Hasilnya 'lifeline' atau 'kenchiku'
+        window.location.href = `modul-dashboard.html?type=${modulType}`;
       }
     }, 500);
 
