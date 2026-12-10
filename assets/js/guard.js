@@ -1,36 +1,43 @@
-// ============ GUARD UNTUK FILE KONTEN (WAJIB DIPASANG DI SETIAP FILE BAB) ============
 (async () => {
   const FILE = window.location.pathname.split('/').pop();
   const m = FILE.match(/^(lifeline|kenchiku)-bab(\d+)\.html$/);
 
-  if (!m) return; // bukan file yang diproteksi, biarkan
+  if (!m) return; // Bukan file modul, biarkan
 
-  const [, fileType, fileBab] = m;
-  const activeCodes = JSON.parse(localStorage.getItem('active_codes') || '[]');
-  const matched = activeCodes.find(c =>
-    c.type === fileType && (c.bab === 'all' || c.bab === parseInt(fileBab))
-  );
+  const [ , fileType ] = m;
+  const unlocked = JSON.parse(localStorage.getItem('unlocked_pakets') || '[]');
+  
+  let isAllowed = false;
+  if (fileType === 'lifeline' && (unlocked.includes('paket-modul-lifeline') || unlocked.includes('paket-full-lifeline'))) isAllowed = true;
+  if (fileType === 'kenchiku' && (unlocked.includes('paket-modul-kenchiku') || unlocked.includes('paket-full-kenchiku'))) isAllowed = true;
 
-  if (!matched) { redirectToIndex('Belum login. Silakan masukkan kode dulu.'); return; }
+  if (!isAllowed) { redirectToIndex('Anda belum membeli akses modul ini.'); return; }
 
+  // Validasi ke server (untuk memastikan device masih sama)
   try {
     if (!auth.currentUser) await auth.signInAnonymously();
     const uid = auth.currentUser.uid;
+    
+    // Ambil kode aktif dari localStorage
+    const activeCodes = JSON.parse(localStorage.getItem('active_codes') || '[]');
+    const matched = activeCodes.find(c => 
+      (fileType === 'lifeline' && (c.paket === 'paket-modul-lifeline' || c.paket === 'paket-full-lifeline')) ||
+      (fileType === 'kenchiku' && (c.paket === 'paket-modul-kenchiku' || c.paket === 'paket-full-kenchiku'))
+    );
+
+    if (!matched) { redirectToIndex('Sesi tidak ditemukan.'); return; }
+
     const hash = await hashCode(matched.code);
     const doc = await db.collection('codes').doc(hash).get();
 
     if (!doc.exists || doc.data().sessionId !== uid) {
-      // Kode tidak valid lagi — hapus dari localStorage
-      const filtered = activeCodes.filter(c => c.code !== matched.code);
-      localStorage.setItem('active_codes', JSON.stringify(filtered));
       redirectToIndex('Sesi berakhir. Silakan login ulang.');
       return;
     }
 
-    // Valid — munculkan tombol logout
     injectLogoutButton(matched);
   } catch (e) {
-    redirectToIndex('Error verifikasi: ' + e.message);
+    redirectToIndex('Error verifikasi.');
   }
 })();
 
@@ -63,8 +70,13 @@ function injectLogoutButton(matched) {
       const hash = await hashCode(matched.code);
       await db.collection('codes').doc(hash).update({ sessionId: null });
     } catch(e) {}
+    
+    // Hapus dari localStorage
     const active = JSON.parse(localStorage.getItem('active_codes') || '[]');
     localStorage.setItem('active_codes', JSON.stringify(active.filter(c => c.code !== matched.code)));
+    
+    // Bersihkan paket yang terbuka (sederhananya hapus semua)
+    localStorage.removeItem('unlocked_pakets');
     location.href = 'index.html';
   };
   document.body.appendChild(btn);
