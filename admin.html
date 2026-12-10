@@ -38,7 +38,6 @@
 <div class="wrap">
   <h1>🔐 Admin Panel — SSW Portal</h1>
 
-  <!-- LOGIN -->
   <div id="loginView">
     <div class="panel">
       <h3>Login Admin</h3>
@@ -49,32 +48,21 @@
     </div>
   </div>
 
-  <!-- PANEL ADMIN -->
   <div id="panelView" style="display:none">
     <button class="btn red" style="margin-bottom:20px" onclick="logoutAdmin()">🚪 Logout Admin</button>
 
-    <!-- BOX GENERATE -->
     <div class="panel">
       <h3>➕ Generate Kode Baru</h3>
-      
-      <!-- Grid Input yang Rapi -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
         <div class="field">
-          <label>Tipe Modul</label>
-          <select id="genType">
-            <option value="lifeline">Lifeline</option>
-            <option value="kenchiku">Kenchiku</option>
-            <option value="latihan">Latihan Soal (Gemini)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Bab</label>
-          <select id="genBab">
-            <option value="all">Semua Bab (1-7)</option>
-            <option value="1">Bab 1</option><option value="2">Bab 2</option>
-            <option value="3">Bab 3</option><option value="4">Bab 4</option>
-            <option value="5">Bab 5</option><option value="6">Bab 6</option>
-            <option value="7">Bab 7</option>
+          <label>Pilih Paket</label>
+          <select id="genPaket">
+            <option value="paket-modul-lifeline">Modul Lifeline (Bab 1-7)</option>
+            <option value="paket-modul-kenchiku">Modul Kenchiku (Bab 1-7)</option>
+            <option value="paket-latsol-lifeline">Latihan Soal Lifeline (PDF)</option>
+            <option value="paket-latsol-kenchiku">Latihan Soal Kenchiku (PDF)</option>
+            <option value="paket-full-lifeline">Modul + Latsol Lifeline</option>
+            <option value="paket-full-kenchiku">Modul + Latsol Kenchiku</option>
           </select>
         </div>
         <div class="field">
@@ -86,12 +74,10 @@
           <input type="text" id="genName" placeholder="Misal: Budi Santoso">
         </div>
       </div>
-      
       <button class="btn" onclick="createCodes()">✨ Generate Kode</button>
       <div id="genOutput"></div>
     </div>
 
-    <!-- BOX DAFTAR KODE -->
     <div class="panel">
       <h3>📋 Daftar Semua Kode</h3>
       <div id="codesList">⏳ Memuat...</div>
@@ -102,7 +88,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-<script src="assets/js/firebase-config.js?v=3"></script>
-<script src="assets/js/admin.js?v=3"></script>
+<script src="assets/js/firebase-config.js?v=4"></script>
+<script src="assets/js/admin.js?v=4"></script>
 </body>
 </html>
