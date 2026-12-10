@@ -1,5 +1,5 @@
-// GANTI BAGIAN DALAM KURUNG KURAWAL INI DENGAN CONFIG DARI FIREBASE ANDA
-const firebaseConfig = {
+// 1. DEFINISI KONFIGURASI (Jangan hapus tulisan var FIREBASE_CONFIG)
+var FIREBASE_CONFIG = {
   apiKey: "AIzaSyAwInX6Xy0cPy0-q7PgsNv4e4h2L3aJARE",
   authDomain: "ssw-kensetsu-portal.firebaseapp.com",
   projectId: "ssw-kensetsu-portal",
@@ -8,18 +8,19 @@ const firebaseConfig = {
   appId: "1:315138646925:web:91e14ac15e3dcd30a213c4"
 };
 
-// Inisialisasi Firebase
+// 2. INISIALISASI FIREBASE
 if (!firebase.apps.length) {
   firebase.initializeApp(FIREBASE_CONFIG);
 }
 
-// 👇 INI BAGIAN YANG HILANG SEBELUMNYA 👇
-// Gunakan window.auth dan window.db agar bisa dibaca oleh file JS lain (admin.js & guard.js)
+// 3. JADIKAN GLOBAL (Agar bisa dibaca admin.js dan guard.js)
 window.auth = firebase.auth();
-window.db   = firebase.firestore();
+window.db = firebase.firestore();
 
-// Helper: hash SHA-256 (Jangan diubah)
+// 4. FUNGSI HASH (Jangan diubah)
 async function hashCode(code) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
 }
+
+console.log("✅ Firebase berhasil diinisialisasi!");
