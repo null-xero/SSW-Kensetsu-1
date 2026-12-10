@@ -56,6 +56,28 @@ function redirectToIndex(msg) {
 
 function injectLogoutButton(matched) {
   const btn = document.createElement('button');
+  
+  // Tentukan tipe dari URL
+  const isLifeline = window.location.pathname.includes('lifeline');
+  const dashUrl = isLifeline ? 'modul-dashboard.html?type=lifeline' : 'modul-dashboard.html?type=kenchiku';
+  
+  btn.textContent = '⬅️ Kembali ke Menu Modul';
+  btn.style.cssText = `
+    position:fixed; bottom:20px; left:20px; z-index:99999;
+    background:#3b82f6; color:#fff; border:none;
+    padding:12px 22px; border-radius:30px;
+    font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(59,130,246,0.5);
+    font-family:system-ui,sans-serif; font-size:14px;
+    text-decoration: none;
+  `;
+  btn.onclick = () => {
+    window.location.href = dashUrl;
+  };
+  document.body.appendChild(btn);
+}
+
+/*function injectLogoutButton(matched) {
+  const btn = document.createElement('button');
   btn.textContent = '🚪 Logout';
   btn.style.cssText = `
     position:fixed; bottom:20px; left:20px; z-index:99999;
@@ -80,4 +102,4 @@ function injectLogoutButton(matched) {
     location.href = 'index.html';
   };
   document.body.appendChild(btn);
-}
+}*/
