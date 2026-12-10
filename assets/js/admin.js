@@ -41,6 +41,7 @@ async function createCodes() {
   const babVal = document.getElementById('genBab').value;
   const bab = babVal === 'all' ? 'all' : parseInt(babVal);
   const qty = parseInt(document.getElementById('genQty').value) || 1;
+  const ownerName = document.getElementById('genName').value.trim() || '-'; // Ambil nama
   const output = document.getElementById('genOutput');
   
   if (qty > 50) { alert("Maksimal 50 kode sekali generate ya!"); return; }
@@ -48,7 +49,7 @@ async function createCodes() {
 
   try {
     const generated = [];
-    const db = firebase.firestore(); // Panggil langsung
+    const db = firebase.firestore();
     const batch = db.batch(); 
 
     for (let i = 0; i < qty; i++) {
@@ -58,8 +59,9 @@ async function createCodes() {
       const docRef1 = db.collection('codes').doc(hash);
       const docRef2 = db.collection('codes_admin').doc(hash);
 
-      batch.set(docRef1, { type, bab, sessionId: null, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-      batch.set(docRef2, { code, type, bab, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      // Simpan nama pemilik (ownerName) ke database
+      batch.set(docRef1, { type, bab, ownerName, sessionId: null, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      batch.set(docRef2, { code, type, bab, ownerName, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
       
       generated.push({ code, type, bab });
     }
@@ -68,7 +70,7 @@ async function createCodes() {
 
     output.innerHTML = `
       <div class="success-box">
-        <h4>✅ ${qty} kode berhasil dibuat!</h4>
+        <h4>✅ ${qty} kode berhasil dibuat untuk: <span style="color:#60a5fa">${ownerName}</span></h4>
         <p style="color:#991b1b;font-weight:700">⚠️ SIMPAN KODE DI BAWAH.</p>
         <ul class="code-list">
           ${generated.map(g => `<li><code>${g.code}</code> <span class="tag">${g.type}/bab${g.bab}</span></li>`).join('')}
@@ -79,13 +81,7 @@ async function createCodes() {
     loadCodes();
   } catch (error) {
     output.innerHTML = `<p style="color:#ef4444;font-weight:700">❌ Gagal Generate: ${error.message}</p>`;
-    console.error(error);
   }
-}
-
-function copyAll() {
-  navigator.clipboard.writeText(window._lastGenerated || '');
-  alert('✅ Kode tercopy ke clipboard!');
 }
 
 async function loadCodes() {
@@ -100,12 +96,14 @@ async function loadCodes() {
     const codesSnap = await db.collection('codes').get();
     codesSnap.forEach(d => { statusMap[d.id] = d.data().sessionId; });
 
-    list.innerHTML = '<table><thead><tr><th>Kode</th><th>Tipe</th><th>Bab</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
+    // Tambahkan kolom "Nama" di tabel
+    list.innerHTML = '<table><thead><tr><th>Nama</th><th>Kode</th><th>Tipe</th><th>Bab</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
       snap.docs.map(d => {
         const data = d.data();
         const sess = statusMap[d.id];
         const status = sess ? '<span style="color:#dc2626">🔴 Aktif</span>' : '<span style="color:#16a34a">🟢 Tersedia</span>';
         return `<tr>
+          <td style="font-weight:700;color:#93c5fd">${data.ownerName || '-'}</td>
           <td><code>${data.code}</code></td>
           <td>${data.type}</td>
           <td>${data.bab}</td>
@@ -120,6 +118,11 @@ async function loadCodes() {
   } catch (e) {
     list.innerHTML = '<p style="color:red">Error: ' + e.message + '</p>';
   }
+}
+
+function copyAll() {
+  navigator.clipboard.writeText(window._lastGenerated || '');
+  alert('✅ Kode tercopy ke clipboard!');
 }
 
 function copyCode(c) { navigator.clipboard.writeText(c); alert('✅ ' + c); }
