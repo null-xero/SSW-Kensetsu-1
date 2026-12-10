@@ -13,7 +13,6 @@ function generateCode() {
 function login() {
   const email = document.getElementById('adminEmail').value.trim();
   const pw = document.getElementById('adminPass').value;
-  // Menggunakan firebase.auth() langsung, bukan variabel 'auth'
   firebase.auth().signInWithEmailAndPassword(email, pw)
     .catch(e => {
       document.getElementById('loginError').textContent = '❌ ' + e.message;
@@ -41,7 +40,7 @@ async function createCodes() {
   const babVal = document.getElementById('genBab').value;
   const bab = babVal === 'all' ? 'all' : parseInt(babVal);
   const qty = parseInt(document.getElementById('genQty').value) || 1;
-  const ownerName = document.getElementById('genName').value.trim() || '-'; // Ambil nama
+  const ownerName = document.getElementById('genName').value.trim() || '-'; 
   const output = document.getElementById('genOutput');
   
   if (qty > 50) { alert("Maksimal 50 kode sekali generate ya!"); return; }
@@ -96,7 +95,6 @@ async function loadCodes() {
     const codesSnap = await db.collection('codes').get();
     codesSnap.forEach(d => { statusMap[d.id] = d.data().sessionId; });
 
-    // Tambahkan kolom "Nama" di tabel
     list.innerHTML = '<table><thead><tr><th>Nama</th><th>Kode</th><th>Tipe</th><th>Bab</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
       snap.docs.map(d => {
         const data = d.data();
