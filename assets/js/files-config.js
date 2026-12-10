@@ -10,7 +10,7 @@ const FILES_CONFIG = {
     { id: "latsol-kenchiku", emoji: "📝", title: "Latihan Soal Kenchiku", subtitle: "Kuis Gemini Interaktif (PDF)", file: "k3j9x0y2.pdf" }
   ],
   // PDF Gratis
-  pdfs: [
+    pdfs: [
     { emoji: "🇮🇩", title: "JAC Lifeline (ID)",   desc: "Panduan Lifeline Bahasa Indonesia", file: "jac-lifeline-id.pdf",  badge: "ID" },
     { emoji: "🇯🇵", title: "JAC Lifeline (JP)",   desc: "JAC Lifeline 日本語版",              file: "jac-lifeline-jp.pdf",  badge: "JP" },
     { emoji: "🇮🇩", title: "JAC Kenchiku (ID)",   desc: "Panduan Kenchiku Bahasa Indonesia", file: "jac-kenchiku-id.pdf",  badge: "ID" },
