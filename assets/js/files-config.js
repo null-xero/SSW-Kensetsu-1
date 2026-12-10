@@ -6,8 +6,8 @@ const FILES_CONFIG = {
   ],
   // Daftar Latihan Soal (PDF)
   latsol: [
-    { id: "latsol-lifeline", emoji: "📝", title: "Latihan Soal Lifeline", subtitle: "Kuis Gemini Interaktif (PDF)", file: "latsol-lifeline-1.pdf" },
-    { id: "latsol-kenchiku", emoji: "📝", title: "Latihan Soal Kenchiku", subtitle: "Kuis Gemini Interaktif (PDF)", file: "latsol-kenchiku-1.pdf" }
+    { id: "latsol-lifeline", emoji: "📝", title: "Latihan Soal Lifeline", subtitle: "Kuis Gemini Interaktif (PDF)", file: "a8f9c2b1.pdf" },
+    { id: "latsol-kenchiku", emoji: "📝", title: "Latihan Soal Kenchiku", subtitle: "Kuis Gemini Interaktif (PDF)", file: "k3j9x0y2.pdf" }
   ],
   // PDF Gratis
   pdfs: [
