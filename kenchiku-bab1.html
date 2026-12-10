@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>SSW Kensetsu Bab 1 - Lifeline (チームワーク・施工体制)</title>
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('ssw-theme-bab1');
+                if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+    <style>
+        @page { size: A4; margin: 15mm 15mm 20mm 15mm; }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+        :root {
+            --bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --section-bg: #ffffff;
+            --section-border: #e2e8f0;
+            --jp-bg: #fffbea;
+            --jp-border: #f59e0b;
+            --id-bg: #f0fdf4;
+            --id-border: #22c55e;
+            --analysis-bg: #eff6ff;
+            --analysis-border: #bfdbfe;
+            --table-th-bg: #0f172a;
+            --table-th-color: #ffffff;
+            --table-border: #cbd5e1;
+            --table-td-border: #e2e8f0;
+            --table-even-bg: #f8fafc;
+            --table-hover-bg: #f1f5f9;
+            --highlight-bg: #ffff00;
+            --highlight-text: #0f172a;
+            --keyword-bg: #fee2e2;
+            --keyword-color: #b91c1c;
+            --image-box-bg: #f8fafc;
+            --image-box-border: #94a3b8;
+            --image-box-text: #475569;
+            --note-bg: #fdf2e9;
+            --note-border: #e67e22;
+            --h1-from: #0f172a;
+            --h1-to: #1e3a8a;
+            --h2-bg: #1e3a8a;
+            --h2-border: #3b82f6;
+            --h3-bg: #0d9488;
+            --h3-border: #14b8a6;
+            --h4-color: #1e3a8a;
+            --h4-border: #cbd5e1;
+            --poin-jp-bg: #fffbea;
+            --poin-jp-border: #f59e0b;
+            --poin-id-bg: #f0fdf4;
+            --poin-id-border: #22c55e;
+            --poin-id-color: #14532d;
+            --kw-tag-bg: #fee2e2;
+            --kw-tag-color: #b91c1c;
+            --kw-tag-border: #fecaca;
+            --rt-default: #1e40af;
+            --rt-header: #fde047;
+            --rt-highlight: #7f1d1d;
+            --rt-keyword: #7f1d1d;
+            --rt-analysis: #1e3a8a;
+            --rt-footer: #1e40af;
+            --toggle-bg: #1e3a8a;
+            --toggle-color: #ffffff;
+            --toggle-shadow: rgba(0,0,0,0.25);
+            --warn-bg: #fef2f2;
+            --warn-border: #ef4444;
+            --warn-text: #991b1b;
+            --info-bg: #eff6ff;
+            --info-border: #3b82f6;
+            --info-text: #1e40af;
+            --danger-color: #b91c1c;
+            --success-color: #15803d;
+            --card-shadow: 0 4px 16px rgba(15,23,42,0.08);
+            --card-shadow-hover: 0 8px 24px rgba(15,23,42,0.14);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1220;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --section-bg: #131c2e;
+            --section-border: #2a3855;
+            --jp-bg: #1e1a12;
+            --jp-border: #d97706;
+            --id-bg: #052e16;
+            --id-border: #16a34a;
+            --analysis-bg: #14213d;
+            --analysis-border: #1e40af;
+            --table-th-bg: #020617;
+            --table-th-color: #f8fafc;
+            --table-border: #2a3855;
+            --table-td-border: #2a3855;
+            --table-even-bg: #182238;
+            --table-hover-bg: #223052;
+            --highlight-bg: #facc15;
+            --highlight-text: #0f172a;
+            --keyword-bg: #7f1d1d;
+            --keyword-color: #fecaca;
+            --image-box-bg: #182238;
+            --image-box-border: #475569;
+            --image-box-text: #cbd5e1;
+            --note-bg: #3b2208;
+            --note-border: #d97706;
+            --h1-from: #020617;
+            --h1-to: #1e3a8a;
+            --h2-bg: #1e3a8a;
+            --h2-border: #3b82f6;
+            --h3-bg: #0f766e;
+            --h3-border: #14b8a6;
+            --h4-color: #93c5fd;
+            --h4-border: #2a3855;
+            --poin-jp-bg: #1e1a12;
+            --poin-jp-border: #d97706;
+            --poin-id-bg: #052e16;
+            --poin-id-border: #16a34a;
+            --poin-id-color: #bbf7d0;
+            --kw-tag-bg: #7f1d1d;
+            --kw-tag-color: #fecaca;
+            --kw-tag-border: #991b1b;
+            --rt-default: #93c5fd;
+            --rt-header: #fde047;
+            --rt-highlight: #7f1d1d;
+            --rt-keyword: #fecaca;
+            --rt-analysis: #93c5fd;
+            --rt-footer: #93c5fd;
+            --toggle-bg: #fde047;
+            --toggle-color: #0f172a;
+            --toggle-shadow: rgba(0,0,0,0.5);
+            --warn-bg: #3b0a0a;
+            --warn-border: #ef4444;
+            --warn-text: #fecaca;
+            --info-bg: #14213d;
+            --info-border: #3b82f6;
+            --info-text: #bfdbfe;
+            --danger-color: #fca5a5;
+            --success-color: #86efac;
+            --card-shadow: 0 4px 16px rgba(0,0,0,0.35);
+            --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Segoe UI', 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            font-size: 12pt;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, var(--h1-from), var(--h1-to));
+            color: #ffffff;
+            padding: 22px 20px;
+            border-radius: 12px;
+            font-size: 22pt;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px var(--toggle-shadow);
+            page-break-after: avoid;
+            line-height: 1.4;
+            position: relative;
+            overflow: hidden;
+        }
+        h1::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+            animation: h1Shine 8s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes h1Shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h2 {
+            background: var(--h2-bg);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-top: 34px;
+            font-size: 16pt;
+            font-weight: 800;
+            border-left: 8px solid var(--h2-border);
+            page-break-after: avoid;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 3px 12px rgba(30,58,138,0.25);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        h2:hover { transform: translateX(4px); }
+        h2 .h2-icon { font-size: 20pt; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25)); flex-shrink: 0; }
+        h2 .h2-text { flex: 1; }
+
+        h3 {
+            background: var(--h3-bg);
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 13pt;
+            font-weight: 800;
+            margin-top: 28px;
+            border-left: 6px solid var(--h3-border);
+            page-break-after: avoid;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(13,148,136,0.22);
+        }
+        h3 .h3-icon { font-size: 15pt; flex-shrink: 0; }
+
+        h4 {
+            color: var(--h4-color);
+            font-size: 12pt;
+            font-weight: 700;
+            margin-top: 22px;
+            border-bottom: 2px solid var(--h4-border);
+            padding-bottom: 6px;
+            page-break-after: avoid;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        h4 .h4-icon { font-size: 14pt; }
+
+        .section-box {
+            background: var(--section-bg);
+            border: 1px solid var(--section-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: var(--card-shadow);
+            page-break-inside: avoid;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* ============ PAIR JP + ID DROPDOWN ============ */
+        .pair {
+            margin: 14px 0;
+        }
+        .jp-block {
+            background: var(--jp-bg);
+            border-left: 5px solid var(--jp-border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 12pt;
+            line-height: 2.2;
+            transition: background-color 0.3s ease;
+        }
+        .jp-block p { margin: 6px 0; }
+        .jp-block ul { margin: 8px 0 8px 0; padding-left: 22px; }
+        .jp-block ol { margin: 8px 0 8px 0; padding-left: 24px; }
+        .jp-block li { margin-bottom: 5px; }
+
+        .trans-toggle {
+            margin-top: 6px;
+            width: 100%;
+            padding: 8px 14px;
+            background: linear-gradient(90deg, var(--jp-border), #ea580c);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 10pt;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+            transition: filter 0.2s ease, transform 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .trans-toggle:hover { filter: brightness(1.1); }
+        .trans-toggle:active { transform: scale(0.99); }
+        .trans-toggle .t-icon { font-size: 12pt; }
+        .trans-toggle .t-label { flex: 1; text-align: left; }
+        .trans-toggle .t-arrow { font-size: 10pt; transition: transform 0.4s ease; }
+        .trans-toggle.open .t-arrow { transform: rotate(180deg); }
+
+        .trans-panel {
+            max-height: 0;
+            overflow: hidden;
+            background: var(--id-bg);
+            border-radius: 0 0 6px 6px;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .trans-panel.open { max-height: 3000px; }
+        .trans-panel-inner {
+            padding: 12px 14px;
+            font-size: 11pt;
+            line-height: 1.9;
+            color: var(--text);
+            border-left: 5px solid var(--id-border);
+            border-radius: 0 0 6px 6px;
+        }
+        .trans-panel-inner p { margin: 6px 0; }
+        .trans-panel-inner ul { padding-left: 22px; margin: 8px 0; }
+        .trans-panel-inner ol { padding-left: 24px; margin: 8px 0; }
+        .trans-panel-inner li { margin-bottom: 5px; }
+        .trans-panel-inner .id-tag {
+            display: inline-block;
+            background: var(--id-border);
+            color: #ffffff;
+            font-size: 8.5pt;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============ POINT CARDS ============ */
+        .point-card {
+            background: var(--section-bg);
+            border: 1px solid var(--section-border);
+            border-left: 5px solid var(--h3-bg);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 14px 0;
+            box-shadow: var(--card-shadow);
+            page-break-inside: avoid;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .point-card:hover {
+            transform: translateX(3px);
+            box-shadow: var(--card-shadow-hover);
+        }
+        .point-card .pc-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .point-card .pc-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 13pt;
+            box-shadow: 0 3px 8px rgba(13,148,136,0.3);
+            flex-shrink: 0;
+        }
+        .point-card .pc-title {
+            font-weight: 800;
+            color: var(--h4-color);
+            font-size: 11.5pt;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        /* ============ LEVEL CARDS (CCUS) ============ */
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+        .level-card {
+            border-radius: 14px;
+            padding: 18px 14px;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            page-break-inside: avoid;
+        }
+        .level-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+        }
+        .level-card .lv-emoji { font-size: 40pt; display: block; margin: 4px 0 6px 0; }
+        .level-card .lv-name {
+            font-size: 15pt;
+            font-weight: 900;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .level-card .lv-kanji {
+            font-size: 12pt;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .level-card .lv-desc {
+            font-size: 10pt;
+            line-height: 1.6;
+            border-top: 1px solid rgba(255,255,255,0.4);
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+        .level-card .lv-desc b { font-size: 10.5pt; }
+        .level-card.lv1 { background: linear-gradient(135deg, #94a3b8, #cbd5e1); color: #0f172a; }
+        .level-card.lv1 .lv-desc { border-top-color: rgba(15,23,42,0.25); }
+        .level-card.lv2 { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+        .level-card.lv3 { background: linear-gradient(135deg, #64748b, #94a3b8); }
+        .level-card.lv4 { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .level-card rt { color: #fde047; }
+        .level-card.lv1 rt { color: #1e40af; }
+
+        /* ============ ROLE GRID (施工体制) ============ */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 18px 0;
+        }
+        .role-card {
+            background: var(--section-bg);
+            border: 1px solid var(--section-border);
+            border-top: 4px solid var(--h3-border);
+            border-radius: 10px;
+            padding: 14px 12px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            page-break-inside: avoid;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .role-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow-hover);
+        }
+        .role-card .rc-emoji { font-size: 28pt; display: block; margin-bottom: 4px; }
+        .role-card .rc-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--h2-bg);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 11pt;
+            margin-bottom: 6px;
+        }
+        .role-card .rc-jp {
+            font-weight: 800;
+            font-size: 11pt;
+            color: var(--h4-color);
+            display: block;
+            margin: 4px 0 3px 0;
+        }
+        .role-card .rc-id {
+            font-size: 9.5pt;
+            color: var(--text-secondary);
+            display: block;
+            font-weight: 700;
+        }
+
+        /* ============ STEP GRID (朝礼) ============ */
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .step-card {
+            background: var(--analysis-bg);
+            border: 1px solid var(--analysis-border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            page-break-inside: avoid;
+            transition: transform 0.25s ease;
+        }
+        .step-card:hover { transform: translateY(-3px); }
+        .step-card .sc-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .step-card .sc-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--h2-bg);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 12pt;
+            flex-shrink: 0;
+        }
+        .step-card .sc-title {
+            font-weight: 800;
+            color: var(--h4-color);
+            font-size: 10.5pt;
+            line-height: 1.4;
+        }
+        .step-card .sc-jp {
+            font-size: 10pt;
+            line-height: 1.9;
+            margin-top: 6px;
+        }
+        .step-card .sc-jp p { margin: 4px 0; }
+
+        /* ============ GREETING CARDS ============ */
+        .greet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .greet-card {
+            border-radius: 12px;
+            padding: 14px 12px;
+            text-align: center;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(245,158,11,0.28);
+            page-break-inside: avoid;
+            transition: transform 0.25s ease;
+        }
+        .greet-card:hover { transform: translateY(-4px) scale(1.02); }
+        .greet-card .gc-emoji { font-size: 30pt; display: block; margin-bottom: 4px; }
+        .greet-card .gc-jp {
+            font-size: 13pt;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            display: block;
+            margin: 4px 0;
+        }
+        .greet-card .gc-id {
+            font-size: 10pt;
+            font-weight: 700;
+            border-top: 1px solid rgba(255,255,255,0.45);
+            padding-top: 6px;
+            margin-top: 6px;
+            display: block;
+        }
+        .greet-card rt { color: #fde047; }
+
+        /* ============ KYT CARDS ============ */
+        .kyt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .kyt-card {
+            background: var(--section-bg);
+            border: 1px solid var(--section-border);
+            border-top: 4px solid var(--h3-border);
+            border-radius: 10px;
+            padding: 14px;
+            page-break-inside: avoid;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .kyt-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+        .kyt-card .kyt-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 13pt;
+            margin-bottom: 6px;
+            box-shadow: 0 3px 8px rgba(13,148,136,0.3);
+        }
+        .kyt-card .kyt-title {
+            display: block;
+            font-weight: 800;
+            color: var(--h4-color);
+            font-size: 11pt;
+            margin-bottom: 6px;
+        }
+        .kyt-card .kyt-id {
+            font-size: 10pt;
+            color: var(--text);
+            background: var(--id-bg);
+            border-left: 3px solid var(--id-border);
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        /* ============ KEYWORD / HIGHLIGHT ============ */
+        .keyword {
+            color: var(--keyword-color);
+            font-weight: 800;
+            background: var(--keyword-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11pt;
+        }
+        .highlight {
+            background-color: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 2px 4px;
+            border-radius: 2px;
+            font-weight: 700;
+        }
+
+        /* ============ TABLES ============ */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border: 1px solid var(--table-border);
+            border-radius: 6px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        th {
+            background: var(--table-th-bg);
+            color: var(--table-th-color);
+            padding: 10px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 10pt;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        td {
+            border-bottom: 1px solid var(--table-td-border);
+            padding: 10px;
+            font-size: 10.5pt;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: var(--table-even-bg); }
+        tr:hover { background: var(--table-hover-bg); }
+
+        ruby { ruby-align: center; }
+        rt {
+            font-size: 0.55em;
+            color: var(--rt-default);
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+        h1 rt, h2 rt, h3 rt { color: var(--rt-header); }
+        .highlight rt { color: var(--rt-highlight); }
+        th rt { color: var(--rt-header); }
+        .keyword rt { color: var(--rt-keyword); }
+        .analysis rt { color: var(--rt-analysis); }
+        .footer rt { color: var(--rt-footer); }
+        .jp-block rt { color: var(--rt-default); }
+
+        .image-box {
+            text-align: center;
+            background: var(--image-box-bg);
+            border: 2px dashed var(--image-box-border);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: var(--image-box-text);
+            font-weight: 600;
+            page-break-inside: avoid;
+        }
+        .image-box .img-emoji { font-size: 38pt; display: block; margin-bottom: 8px; font-style: normal; }
+        .image-box .img-title {
+            display: block;
+            font-style: normal;
+            font-weight: 800;
+            color: var(--h4-color);
+            margin-bottom: 8px;
+            font-size: 11pt;
+        }
+
+        .note {
+            background: var(--note-bg);
+            border-left: 5px solid var(--note-border);
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 11pt;
+        }
+        .warn {
+            background: var(--warn-bg);
+            border-left: 5px solid var(--warn-border);
+            padding: 12px 14px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 11pt;
+            color: var(--warn-text);
+        }
+        .info {
+            background: var(--info-bg);
+            border-left: 5px solid var(--info-border);
+            padding: 12px 14px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 11pt;
+            color: var(--info-text);
+        }
+        p { margin-bottom: 10px; text-align: justify; }
+        ul { padding-left: 20px; font-size: 11pt; }
+        ol { padding-left: 22px; font-size: 11pt; }
+        li { margin-bottom: 6px; }
+
+        .poin-cell { padding: 8px !important; }
+        .poin-merged {
+            background: var(--poin-jp-bg);
+            border-left: 3px solid var(--poin-jp-border);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 10pt;
+            line-height: 2.0;
+            margin-bottom: 4px;
+        }
+        .poin-merged .id-text {
+            display: block;
+            color: var(--poin-id-color);
+            background: var(--poin-id-bg);
+            border-left: 3px solid var(--poin-id-border);
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-size: 9.5pt;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        .poin-merged .id-text rt { color: var(--rt-default); }
+        .poin-key { font-size: 9pt; line-height: 1.6; }
+        .kw-tag {
+            display: inline-block;
+            background: var(--kw-tag-bg);
+            color: var(--kw-tag-color);
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin: 2px 3px 2px 0;
+            border: 1px solid var(--kw-tag-border);
+            font-size: 9pt;
+        }
+        .kw-tag rt { color: var(--rt-keyword); }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid var(--section-border);
+            padding-top: 15px;
+            width: 100%;
+        }
+        .footer p { text-align: center; margin: 4px 0; }
+        .footer a { color: var(--h4-color); text-decoration: none; font-weight: 700; transition: color 0.2s; }
+        .footer a:hover { color: #3b82f6; text-decoration: underline; }
+        .footer rt { color: var(--rt-footer); }
+
+        .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 15px 0;
+    border-radius: 6px;
+    scrollbar-width: thin;
+}
+/* Scrollbar styling biar kelihatan bisa di-slide */
+.table-wrap::-webkit-scrollbar {
+    height: 8px;
+}
+.table-wrap::-webkit-scrollbar-thumb {
+    background: var(--h3-border);
+    border-radius: 10px;
+}
+.table-wrap::-webkit-scrollbar-track {
+    background: var(--section-border);
+    border-radius: 10px;
+}
+.table-wrap table {
+    margin: 0;
+    min-width: 100%;
+}
+/* Beri kolom ke-2 (biasanya よみかた / reading) lebar minimum yang nyaman */
+.table-wrap table th:nth-child(2),
+.table-wrap table td:nth-child(2) {
+    min-width: 110px;
+}
+/* Kolom ke-3 juga (untuk tabel 5 kolom seperti Daftar Kosakata Lengkap) */
+.table-wrap table th:nth-child(3),
+.table-wrap table td:nth-child(3) {
+    min-width: 110px;
+}
+/* Cegah pemotongan kata di tengah (khusus untuk bacaan Jepang) */
+.table-wrap th,
+.table-wrap td {
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
+}
+/* Di layar kecil, paksa tabel lebih lebar agar よみかた tidak terhimpit.
+   Otomatis muncul scroll horizontal di dalam .table-wrap */
+@media screen and (max-width: 900px) {
+    .table-wrap table {
+        min-width: 720px;
+    }
+}
+@media screen and (max-width: 640px) {
+    .table-wrap table {
+        min-width: 680px;
+    }
+}
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: var(--toggle-bg);
+            color: var(--toggle-color);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px var(--toggle-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+            padding: 0;
+            line-height: 1;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .theme-toggle:hover { transform: scale(1.1) rotate(8deg); }
+        .theme-toggle:active { transform: scale(0.95); }
+        .theme-toggle .icon { pointer-events: none; }
+
+        .toc-toggle {
+            position: fixed;
+            top: 20px;
+            right: 84px;
+            z-index: 9999;
+            background: var(--toggle-bg);
+            color: var(--toggle-color);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px var(--toggle-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+            padding: 0;
+            line-height: 1;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .toc-toggle:hover { transform: scale(1.1); }
+        .toc-toggle .icon { pointer-events: none; }
+
+        .toc-panel {
+            position: fixed;
+            top: 84px;
+            right: 20px;
+            z-index: 9998;
+            width: 320px;
+            max-height: 70vh;
+            background: var(--section-bg);
+            border: 2px solid var(--section-border);
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-12px) scale(0.98);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .toc-panel.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+        .toc-header {
+            background: linear-gradient(135deg, var(--h1-from), var(--h1-to));
+            color: #ffffff;
+            padding: 12px 16px;
+            font-weight: 800;
+            font-size: 11pt;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toc-list {
+            list-style: none;
+            padding: 8px;
+            margin: 0;
+            max-height: calc(70vh - 48px);
+            overflow-y: auto;
+        }
+        .toc-list li { margin: 0; }
+        .toc-list a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 10pt;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+            font-weight: 600;
+        }
+        .toc-list a:hover {
+            background: var(--table-hover-bg);
+            color: var(--h4-color);
+            padding-left: 18px;
+        }
+        .toc-list a .toc-icon { margin-right: 6px; display: inline-block; width: 18px; }
+
+        .back-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9997;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--h3-bg);
+            color: #ffffff;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(13,148,136,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .back-top:hover { transform: translateY(-3px) scale(1.05); }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #14b8a6, #f59e0b);
+            width: 0%;
+            z-index: 10000;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(59,130,246,0.5);
+        }
+
+        @media screen and (max-width: 900px) {
+            .container { padding: 14px; }
+            h1 { font-size: 18pt; padding: 18px; }
+            h2 { font-size: 14pt; padding: 11px 16px; }
+            h3 { font-size: 12pt; padding: 9px 14px; }
+            .section-box { padding: 14px; }
+            .jp-block { padding: 12px; font-size: 11.5pt; line-height: 2.1; }
+            .trans-panel-inner { font-size: 10.5pt; }
+            th, td { padding: 8px; font-size: 9.5pt; }
+            .theme-toggle { width: 46px; height: 46px; font-size: 20px; top: 14px; right: 14px; }
+            .toc-toggle { width: 46px; height: 46px; font-size: 18px; top: 14px; right: 70px; }
+            .toc-panel { width: 280px; top: 72px; right: 14px; }
+            .level-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+        }
+
+        @media screen and (max-width: 640px) {
+            body { font-size: 11pt; line-height: 1.75; }
+            .container { padding: 10px; }
+            h1 { font-size: 15pt; padding: 14px 10px; }
+            h1 span { font-size: 11pt !important; }
+            h2 { font-size: 12.5pt; padding: 10px 12px; border-left-width: 6px; gap: 8px; }
+            h2 .h2-icon { font-size: 16pt; }
+            h3 { font-size: 11pt; padding: 8px 12px; border-left-width: 4px; margin-top: 18px; gap: 6px; }
+            h3 .h3-icon { font-size: 13pt; }
+            h4 { font-size: 11pt; }
+            .section-box { padding: 10px; border-radius: 10px; }
+            .jp-block { padding: 10px; font-size: 11pt; line-height: 2; }
+            .trans-panel-inner { font-size: 10pt; padding: 12px; }
+            .trans-toggle { font-size: 9.5pt; padding: 7px 10px; }
+            .keyword { font-size: 10pt; }
+            th, td { padding: 6px; font-size: 9pt; }
+            th { font-size: 8.5pt; }
+            .poin-merged { font-size: 9.5pt; padding: 5px 8px; }
+            .poin-merged .id-text { font-size: 9pt; padding: 3px 6px; }
+            .kw-tag { font-size: 8pt; padding: 1px 6px; }
+            .image-box { padding: 14px; font-size: 10pt; }
+            .image-box .img-emoji { font-size: 30pt; }
+            .theme-toggle { width: 42px; height: 42px; font-size: 18px; top: 10px; right: 10px; }
+            .toc-toggle { width: 42px; height: 42px; font-size: 16px; top: 10px; right: 60px; }
+            .toc-panel { width: calc(100vw - 20px); max-width: 340px; top: 60px; right: 10px; max-height: 75vh; }
+            .back-top { width: 42px; height: 42px; font-size: 18px; bottom: 16px; right: 16px; }
+            ul, ol { font-size: 10pt; padding-left: 18px; }
+            .level-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .level-card { padding: 12px 8px; }
+            .level-card .lv-emoji { font-size: 28pt; }
+            .level-card .lv-name { font-size: 12pt; }
+            .level-card .lv-kanji { font-size: 10pt; }
+            .level-card .lv-desc { font-size: 9pt; }
+            .role-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .role-card { padding: 10px 6px; }
+            .role-card .rc-emoji { font-size: 22pt; }
+            .step-grid { grid-template-columns: 1fr; }
+            .greet-grid { grid-template-columns: 1fr; }
+            .kyt-grid { grid-template-columns: 1fr; }
+        }
+
+        @media screen and (max-width: 400px) {
+            body { font-size: 10.5pt; }
+            h1 { font-size: 13.5pt; }
+            h2 { font-size: 11.5pt; }
+            h3 { font-size: 10.5pt; }
+            .jp-block { font-size: 10.5pt; }
+            th, td { font-size: 8.5pt; padding: 5px; }
+            .theme-toggle { width: 38px; height: 38px; font-size: 16px; }
+            .toc-toggle { width: 38px; height: 38px; font-size: 15px; right: 54px; }
+            .level-grid { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { font-size: 11pt; background: #fff !important; color: #000 !important; }
+            .container { padding: 0; max-width: 100%; }
+            .section-box { box-shadow: none; border: 1px solid #ddd; }
+            h1 { box-shadow: none; }
+            .footer a { color: #1e3a8a; text-decoration: none; }
+            .theme-toggle, .toc-toggle, .toc-panel, .back-top, .progress-bar { display: none !important; }
+            .table-wrap { overflow: visible !important; }
+            .trans-panel { max-height: none !important; }
+            .trans-toggle { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- PASTE TEPAT SETELAH TAG <body> -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/guard.js"></script>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Ganti Mode Gelap/Terang">
+    <span class="icon" id="themeIcon">🌙</span>
+</button>
+
+<button class="toc-toggle" id="tocToggle" type="button" aria-label="Daftar Isi" title="Daftar Isi">
+    <span class="icon">📑</span>
+</button>
+
+<div class="toc-panel" id="tocPanel">
+    <div class="toc-header"><span>📑</span><span>Daftar Isi (目次)</span></div>
+    <ul class="toc-list" id="tocList"></ul>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <span>⬆️</span>
+</button>
+
+<div class="container">
+
+<h1>📘 SSW KENSETSU – BAB 1<br><ruby>日本<rt>にほん</rt></ruby>の<ruby>現場<rt>げんば</rt></ruby>で<ruby>大切<rt>たいせつ</rt></ruby>にしていること<br><span style="font-size:14pt;">(Hal Penting di Lapangan Kerja Jepang)</span></h1>
+
+<p style="text-align:center; font-weight: 700; color: var(--h4-color); background: var(--section-border); padding: 10px; border-radius: 6px; font-size: 11pt;">
+    Materi Lengkap untuk SSW Kensetsu – Berdasarkan Modul Bab 1
+</p>
+
+<!-- ==================== 1.1 チームワーク ==================== -->
+<h2><span class="h2-icon">🤝</span><span class="h2-text">1.1 チームワーク (Teamwork / Kerja Sama Tim)</span></h2>
+
+<div class="section-box">
+
+<!-- Paragraf 1 -->
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>建設工事<rt>けんせつこうじ</rt></ruby>では<ruby>完成<rt>かんせい</rt></ruby>するまでは、たくさんの<ruby>工程<rt>こうてい</rt></ruby>があります。さまざまな<ruby>職種<rt>しょくしゅ</rt></ruby>の<ruby>専門工事業者<rt>せんもんこうじぎょうしゃ</rt></ruby>がゼネコンから<ruby>仕事<rt>しごと</rt></ruby>を<ruby>請け負って<rt>うけおって</rt></ruby><ruby>工事<rt>こうじ</rt></ruby>を<ruby>進め<rt>すすめ</rt></ruby>、<ruby>次<rt>つぎ</rt></ruby>の<ruby>工程<rt>こうてい</rt></ruby>につなげていきます。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Dalam pekerjaan konstruksi, sampai selesai ada banyak proses/tahapan. Berbagai spesialis/kontraktor spesialis dari berbagai jenis pekerjaan menerima pekerjaan dari <i>zenekon</i> (kontraktor umum) dan melanjutkan pekerjaan, lalu menghubungkannya ke proses berikutnya.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Paragraf 2 -->
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>流れ<rt>ながれ</rt></ruby>よく<ruby>工事<rt>こうじ</rt></ruby>を<ruby>進める<rt>すすめる</rt></ruby>には、<span class="highlight"><ruby>専門工事業者間<rt>せんもんこうじぎょうしゃかん</rt></ruby>のチームワークが<ruby>大切<rt>たいせつ</rt></ruby></span>です。<ruby>工事<rt>こうじ</rt></ruby>は、<ruby>現場監督<rt>げんばかんとく</rt></ruby>と<ruby>打合せ<rt>うちあわせ</rt></ruby>をしながら<ruby>職長<rt>しょくちょう</rt></ruby>が<ruby>技能者<rt>ぎのうしゃ</rt></ruby>に<ruby>指示<rt>しじ</rt></ruby>を<ruby>出します<rt>だします</rt></ruby>。<ruby>建設現場<rt>けんせつげんば</rt></ruby>では、<span class="highlight"><ruby>先輩<rt>せんぱい</rt></ruby>の<ruby>技能者<rt>ぎのうしゃ</rt></ruby>が<ruby>経験<rt>けいけん</rt></ruby>の<ruby>少ない<rt>すくない</rt></ruby><ruby>後輩<rt>こうはい</rt></ruby>の<ruby>技能者<rt>ぎのうしゃ</rt></ruby>にアドバイスしながら</span><ruby>工事<rt>こうじ</rt></ruby>を<ruby>進めています<rt>すすめています</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Untuk memajukan pekerjaan dengan lancar, <span class="highlight">kerja sama tim antara kontraktor spesialis sangat penting</span>. Dalam pekerjaan, <i>shokuchō</i> (mandor) memberikan instruksi kepada pekerja sambil berkoordinasi dengan pengawas lapangan. Di lokasi konstruksi, <span class="highlight">pekerja senior memberikan saran kepada pekerja junior yang masih kurang pengalaman</span> sambil melanjutkan pekerjaan.</p>
+        </div>
+    </div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kalimat &amp; Kata Kunci</h4>
+<div class="analysis" style="background: var(--analysis-bg); border: 1px solid var(--analysis-border); padding: 15px; border-radius: 8px;">
+<p><span class="keyword"><ruby>工程<rt>こうてい</rt></ruby></span> – Proses / tahapan pekerjaan.</p>
+<p><span class="keyword"><ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>う</span> – Menerima kontrak pekerjaan.</p>
+<p><span class="keyword">チームワーク</span> – Kerja sama tim. Kata kunci paling penting di bagian ini!</p>
+<p><span class="keyword"><ruby>職長<rt>しょくちょう</rt></ruby></span> – Mandor / foreman.</p>
+<p><span class="keyword"><ruby>技能者<rt>ぎのうしゃ</rt></ruby></span> – Pekerja terampil / skilled worker.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kosakata Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>チームワーク</td><td>チームワーク</td><td>Kerja sama tim</td><td class="poin-cell"><div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めるために<ruby>最<rt>もっと</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby><span class="id-text">Paling penting untuk memajukan pekerjaan.</span></div></td></tr>
+<tr><td>工程</td><td>こうてい</td><td>Proses / tahapan</td><td class="poin-cell"><div class="poin-merged"><ruby>完成<rt>かんせい</rt></ruby>までにたくさんの<ruby>工程<rt>こうてい</rt></ruby>がある<span class="id-text">Ada banyak tahapan sampai selesai.</span></div></td></tr>
+<tr><td>専門工事業者</td><td>せんもんこうじぎょうしゃ</td><td>Kontraktor spesialis</td><td class="poin-cell"><div class="poin-merged">ゼネコンから<ruby>仕事<rt>しごと</rt></ruby>を<ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>う<span class="id-text">Menerima pekerjaan dari zenekon.</span></div></td></tr>
+<tr><td>ゼネコン</td><td>ゼネコン</td><td>Kontraktor umum</td><td class="poin-cell"><div class="poin-merged"><ruby>一般<rt>いっぱん</rt></ruby>に<ruby>大規模<rt>だいきぼ</rt></ruby><ruby>工事<rt>こうじ</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<span class="id-text">Umumnya mengerjakan konstruksi skala besar.</span></div></td></tr>
+<tr><td>請け負う</td><td>うけおう</td><td>Menerima kontrak kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>仕事<rt>しごと</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けること<span class="id-text">Menerima pekerjaan.</span></div></td></tr>
+<tr><td>職長</td><td>しょくちょう</td><td>Mandor</td><td class="poin-cell"><div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>で<ruby>作業員<rt>さぎょういん</rt></ruby>を<ruby>指揮<rt>しき</rt></ruby>する<span class="id-text">Memimpin pekerja di lapangan.</span></div></td></tr>
+<tr><td>技能者</td><td>ぎのうしゃ</td><td>Pekerja terampil</td><td class="poin-cell"><div class="poin-merged"><ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>労働者<rt>ろうどうしゃ</rt></ruby><span class="id-text">Pekerja yang memiliki keterampilan.</span></div></td></tr>
+<tr><td>現場監督</td><td>げんばかんとく</td><td>Pengawas lapangan</td><td class="poin-cell"><div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>の<ruby>管理<rt>かんり</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby><span class="id-text">Orang yang mengelola lapangan.</span></div></td></tr>
+<tr><td>打合せ</td><td>うちあわせ</td><td>Rapat / koordinasi</td><td class="poin-cell"><div class="poin-merged"><ruby>作業<rt>さぎょう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>う<ruby>相談<rt>そうだん</rt></ruby><span class="id-text">Diskusi yang dilakukan sebelum bekerja.</span></div></td></tr>
+<tr><td>先輩 / 後輩</td><td>せんぱい / こうはい</td><td>Senior / junior</td><td class="poin-cell"><div class="poin-merged"><ruby>先輩<rt>せんぱい</rt></ruby>は<ruby>後輩<rt>こうはい</rt></ruby>にアドバイスする<span class="id-text">Senior memberi saran kepada junior.</span></div></td></tr>
+</table>
+</div>
+
+<div class="image-box">
+<span class="img-emoji">📷</span>
+<span class="img-title">図1-1: 施工体制の例</span>
+<ruby>発注者<rt>はっちゅうしゃ</rt></ruby>（①）→ <ruby>監理者<rt>かんりしゃ</rt></ruby>（②）&amp; <ruby>設計者<rt>せっけいしゃ</rt></ruby>（③）→ <ruby>工事全体<rt>こうじぜんたい</rt></ruby>をまとめる<ruby>会社<rt>かいしゃ</rt></ruby>（④）→ <ruby>現場監督<rt>げんばかんとく</rt></ruby>（⑤）→ <ruby>専門工事業者<rt>せんもんこうじぎょうしゃ</rt></ruby>（⑥）→ <ruby>職長<rt>しょくちょう</rt></ruby>→ <ruby>作業員<rt>さぎょういん</rt></ruby>.
+</div>
+
+</div>
+
+<!-- ==================== 1.2 施工体制 ==================== -->
+<h2><span class="h2-icon">🏗️</span><span class="h2-text">1.2 <ruby>日本<rt>にほん</rt></ruby>の<ruby>建設工事<rt>けんせつこうじ</rt></ruby>の<ruby>施工体制<rt>せこうたいせい</rt></ruby> (Struktur Pelaksanaan Konstruksi Jepang)</span></h2>
+
+<div class="section-box">
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>日本<rt>にほん</rt></ruby>の<ruby>建設工事<rt>けんせつこうじ</rt></ruby>の<ruby>施工体制<rt>せこうたいせい</rt></ruby>は、<ruby>工事<rt>こうじ</rt></ruby>の<ruby>規模<rt>きぼ</rt></ruby>によってさまざまなパターンがあります。たとえば、<ruby>一般的<rt>いっぱんてき</rt></ruby>な<ruby>大規模工事<rt>だいきぼこうじ</rt></ruby>は、<ruby>図<rt>ず</rt></ruby>1-1のような<ruby>体制<rt>たいせい</rt></ruby>で、<span class="highlight"><ruby>工事<rt>こうじ</rt></ruby>の<ruby>発注<rt>はっちゅう</rt></ruby>から<ruby>施工<rt>せこう</rt></ruby>まで</span>が<ruby>行われます<rt>おこなわれます</rt></ruby>。<ruby>一般住宅<rt>いっぱんじゅうたく</rt></ruby>などの<ruby>小規模<rt>しょうきぼ</rt></ruby>な<ruby>工事<rt>こうじ</rt></ruby>では、<ruby>施主<rt>せしゅ</rt></ruby>（<ruby>建物<rt>たてもの</rt></ruby>を<ruby>建てる<rt>たてる</rt></ruby><ruby>発注者<rt>はっちゅうしゃ</rt></ruby>）が<ruby>工務店<rt>こうむてん</rt></ruby>などに<ruby>発注<rt>はっちゅう</rt></ruby>し、<ruby>工務店<rt>こうむてん</rt></ruby>は<span class="highlight"><ruby>元請け<rt>もとうけ</rt></ruby>となって</span><ruby>専門<rt>せんもん</rt></ruby>の<ruby>工事業者<rt>こうじぎょうしゃ</rt></ruby>を<ruby>管理<rt>かんり</rt></ruby>しながら、<ruby>住宅工事<rt>じゅうたくこうじ</rt></ruby>を<ruby>進めて<rt>すすめて</rt></ruby><ruby>行きます<rt>いきます</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Struktur pelaksanaan konstruksi di Jepang memiliki berbagai pola tergantung pada skala pekerjaan. Misalnya, pekerjaan skala besar umumnya dilakukan dengan struktur seperti Gambar 1-1, <span class="highlight">mulai dari pemesanan (order) hingga pelaksanaan</span>. Untuk pekerjaan kecil seperti rumah biasa, pemilik bangunan (<i>seshu</i>) memesan ke <i>kōmuten</i> (kontraktor bangunan kecil), dan <i>kōmuten</i> <span class="highlight">menjadi kontraktor utama (<i>motouke</i>)</span> sambil mengelola kontraktor spesialis dan melanjutkan pekerjaan rumah tersebut.</p>
+        </div>
+    </div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kalimat &amp; Kata Kunci</h4>
+<div class="analysis" style="background: var(--analysis-bg); border: 1px solid var(--analysis-border); padding: 15px; border-radius: 8px;">
+<p><span class="keyword"><ruby>施工体制<rt>せこうたいせい</rt></ruby></span> – Struktur pelaksanaan konstruksi.</p>
+<p><span class="keyword"><ruby>発注<rt>はっちゅう</rt></ruby></span> – Pemesanan / order.</p>
+<p><span class="keyword"><ruby>発注者<rt>はっちゅうしゃ</rt></ruby></span> – Pemberi tugas / pemesan.</p>
+<p><span class="keyword"><ruby>施主<rt>せしゅ</rt></ruby></span> – Pemilik bangunan.</p>
+<p><span class="keyword"><ruby>元請<rt>もとう</rt></ruby>け</span> – Kontraktor utama.</p>
+<p><span class="keyword"><ruby>工務店<rt>こうむてん</rt></ruby></span> – Kontraktor kecil (untuk rumah tinggal).</p>
+<p><span class="keyword"><ruby>大規模<rt>だいきぼ</rt></ruby></span> – Skala besar. <span class="keyword"><ruby>小規模<rt>しょうきぼ</rt></ruby></span> – Skala kecil.</p>
+</div>
+
+</div>
+
+<!-- Roles 施工体制の役割 -->
+<h3><span class="h3-icon">👥</span><ruby>施工体制<rt>せこうたいせい</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby> (Peran dalam Struktur Pelaksanaan)</h3>
+
+<div class="section-box">
+
+<!-- Visual grid peran -->
+<div class="role-grid">
+    <div class="role-card">
+        <span class="rc-emoji">📝</span>
+        <div class="rc-num">①</div>
+        <span class="rc-jp"><ruby>発注者<rt>はっちゅうしゃ</rt></ruby></span>
+        <span class="rc-id">Pemberi Tugas</span>
+    </div>
+    <div class="role-card">
+        <span class="rc-emoji">👁️</span>
+        <div class="rc-num">②</div>
+        <span class="rc-jp"><ruby>監理者<rt>かんりしゃ</rt></ruby></span>
+        <span class="rc-id">Pengawas Proyek</span>
+    </div>
+    <div class="role-card">
+        <span class="rc-emoji">📐</span>
+        <div class="rc-num">③</div>
+        <span class="rc-jp"><ruby>設計者<rt>せっけいしゃ</rt></ruby></span>
+        <span class="rc-id">Perancang</span>
+    </div>
+    <div class="role-card">
+        <span class="rc-emoji">🏢</span>
+        <div class="rc-num">④</div>
+        <span class="rc-jp"><ruby>工事全体<rt>こうじぜんたい</rt></ruby>をまとめる<ruby>会社<rt>かいしゃ</rt></ruby></span>
+        <span class="rc-id">Kontraktor Utama (Zenekon)</span>
+    </div>
+    <div class="role-card">
+        <span class="rc-emoji">👷</span>
+        <div class="rc-num">⑤</div>
+        <span class="rc-jp"><ruby>現場監督<rt>げんばかんとく</rt></ruby></span>
+        <span class="rc-id">Pengawas Lapangan</span>
+    </div>
+    <div class="role-card">
+        <span class="rc-emoji">🔧</span>
+        <div class="rc-num">⑥</div>
+        <span class="rc-jp"><ruby>専門工事業者<rt>せんもんこうじぎょうしゃ</rt></ruby></span>
+        <span class="rc-id">Kontraktor Spesialis</span>
+    </div>
+</div>
+
+<!-- Point cards: 1 peran = 1 pair -->
+
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">①</span>
+        <span class="pc-title"><ruby>発注者<rt>はっちゅうしゃ</rt></ruby> — Pemberi Tugas</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>建設工事<rt>けんせつこうじ</rt></ruby>を<ruby>建設業者<rt>けんせつぎょうしゃ</rt></ruby>に<ruby>注文<rt>ちゅうもん</rt></ruby>することを「<ruby>発注<rt>はっちゅう</rt></ruby>」と<ruby>言います<rt>いいます</rt></ruby>。その<ruby>発注<rt>はっちゅう</rt></ruby>を<ruby>行う<rt>おこなう</rt></ruby><ruby>組織<rt>そしき</rt></ruby>や<ruby>企業<rt>きぎょう</rt></ruby>が「<ruby>発注者<rt>はっちゅうしゃ</rt></ruby>」です。たとえば、<ruby>国土交通省<rt>こくどこうつうしょう</rt></ruby>や<ruby>地方自治体<rt>ちほうじちたい</rt></ruby>や<ruby>民間<rt>みんかん</rt></ruby>の<ruby>企業<rt>きぎょう</rt></ruby>、あるいは<ruby>個人<rt>こじん</rt></ruby>が「<ruby>発注者<rt>はっちゅうしゃ</rt></ruby>」となります。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Memesan pekerjaan konstruksi kepada kontraktor disebut "発注" (pemesanan). Organisasi atau perusahaan yang melakukan pemesanan disebut "発注者". Contohnya Kementerian MLIT, pemerintah daerah, perusahaan swasta, atau individu.</p>
+        </div>
+    </div>
+</div>
+
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">②</span>
+        <span class="pc-title"><ruby>監理者<rt>かんりしゃ</rt></ruby> — Pengawas Proyek</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>工事<rt>こうじ</rt></ruby>が<ruby>図面<rt>ずめん</rt></ruby>どおりに<ruby>行<rt>おこな</rt></ruby>われているかどうかを<ruby>確認<rt>かくにん</rt></ruby>する<ruby>立場<rt>たちば</rt></ruby>の<ruby>技術者<rt>ぎじゅつしゃ</rt></ruby>です。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Teknisi yang memastikan apakah pekerjaan dilakukan sesuai gambar.</p>
+        </div>
+    </div>
+</div>
+
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">③</span>
+        <span class="pc-title"><ruby>設計者<rt>せっけいしゃ</rt></ruby> — Perancang</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>発注者<rt>はっちゅうしゃ</rt></ruby>の<ruby>要求<rt>ようきゅう</rt></ruby>を<ruby>実現<rt>じつげん</rt></ruby>するための<ruby>設計図書<rt>せっけいとしょ</rt></ruby>を<ruby>作成<rt>さくせい</rt></ruby>する<ruby>技術者<rt>ぎじゅつしゃ</rt></ruby>です。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Teknisi yang membuat dokumen desain untuk mewujudkan permintaan pemberi tugas.</p>
+        </div>
+    </div>
+</div>
+
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">④</span>
+        <span class="pc-title"><ruby>工事全体<rt>こうじぜんたい</rt></ruby>をまとめる<ruby>会社<rt>かいしゃ</rt></ruby> — Kontraktor Utama</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>通称<rt>つうしょう</rt></ruby>「ゼネコン」と<ruby>呼ばれます<rt>よばれます</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Disebut umum sebagai "Zenekon".</p>
+        </div>
+    </div>
+</div>
+
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">⑤</span>
+        <span class="pc-title"><ruby>現場監督<rt>げんばかんとく</rt></ruby> — Pengawas Lapangan</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>工事現場<rt>こうじげんば</rt></ruby>を<ruby>監督<rt>かんとく</rt></ruby>し、<ruby>指揮<rt>しき</rt></ruby>をとる<ruby>技術者<rt>ぎじゅつしゃ</rt></ruby>です。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Teknisi yang mengawasi dan memimpin lokasi konstruksi.</p>
+        </div>
+    </div>
+</div>
+
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">⑥</span>
+        <span class="pc-title"><ruby>専門工事業者<rt>せんもんこうじぎょうしゃ</rt></ruby> — Kontraktor Spesialis</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>工事<rt>こうじ</rt></ruby>ごとの<ruby>専門家<rt>せんもんか</rt></ruby>です。<ruby>職長<rt>しょくちょう</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby>に<ruby>従って<rt>したがって</rt></ruby>、<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>作業員<rt>さぎょういん</rt></ruby>が<ruby>工事<rt>こうじ</rt></ruby>を<ruby>行います<rt>おこないます</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Ahli per pekerjaan. Beberapa pekerja melakukan pekerjaan sesuai instruksi mandor.</p>
+        </div>
+    </div>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kosakata Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>施工体制</td><td>せこうたいせい</td><td>Struktur pelaksanaan</td><td class="poin-cell"><div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>の<ruby>進<rt>すす</rt></ruby>め<ruby>方<rt>かた</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>み<span class="id-text">Sistem cara memajukan pekerjaan.</span></div></td></tr>
+<tr><td>発注</td><td>はっちゅう</td><td>Pemesanan</td><td class="poin-cell"><div class="poin-merged"><ruby>業者<rt>ぎょうしゃ</rt></ruby>に<ruby>工事<rt>こうじ</rt></ruby>を<ruby>注文<rt>ちゅうもん</rt></ruby>すること<span class="id-text">Memesan pekerjaan kepada kontraktor.</span></div></td></tr>
+<tr><td>発注者</td><td>はっちゅうしゃ</td><td>Pemberi tugas</td><td class="poin-cell"><div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>を<ruby>注文<rt>ちゅうもん</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>や<ruby>会社<rt>かいしゃ</rt></ruby><span class="id-text">Orang atau perusahaan yang memesan pekerjaan.</span></div></td></tr>
+<tr><td>施主</td><td>せしゅ</td><td>Pemilik bangunan</td><td class="poin-cell"><div class="poin-merged"><ruby>建物<rt>たてもの</rt></ruby>を<ruby>建<rt>た</rt></ruby>てる<ruby>本人<rt>ほんにん</rt></ruby><span class="id-text">Orang yang membangun bangunan.</span></div></td></tr>
+<tr><td>元請け</td><td>もとうけ</td><td>Kontraktor utama</td><td class="poin-cell"><div class="poin-merged"><ruby>施主<rt>せしゅ</rt></ruby>から<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>う<ruby>会社<rt>かいしゃ</rt></ruby><span class="id-text">Perusahaan yang menerima langsung dari pemilik.</span></div></td></tr>
+<tr><td>工務店</td><td>こうむてん</td><td>Kontraktor kecil</td><td class="poin-cell"><div class="poin-merged"><ruby>住宅<rt>じゅうたく</rt></ruby><ruby>工事<rt>こうじ</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<ruby>店<rt>みせ</rt></ruby><span class="id-text">Usaha yang mengerjakan konstruksi rumah tinggal.</span></div></td></tr>
+<tr><td>国土交通省</td><td>こくどこうつうしょう</td><td>Kementerian MLIT</td><td class="poin-cell"><div class="poin-merged"><ruby>国<rt>くに</rt></ruby>の<ruby>行政機関<rt>ぎょうせいきかん</rt></ruby>のひとつ<span class="id-text">Salah satu lembaga administratif negara.</span></div></td></tr>
+<tr><td>地方自治体</td><td>ちほうじちたい</td><td>Pemerintah daerah</td><td class="poin-cell"><div class="poin-merged"><ruby>県<rt>けん</rt></ruby>や<ruby>市<rt>し</rt></ruby>などの<ruby>自治体<rt>じちたい</rt></ruby><span class="id-text">Pemerintah lokal seperti prefektur atau kota.</span></div></td></tr>
+<tr><td>規模</td><td>きぼ</td><td>Skala</td><td class="poin-cell"><div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさ<span class="id-text">Besar kecilnya pekerjaan.</span></div></td></tr>
+<tr><td>監理者</td><td>かんりしゃ</td><td>Pengawas proyek</td><td class="poin-cell"><div class="poin-merged"><ruby>図面<rt>ずめん</rt></ruby>どおりか<ruby>確認<rt>かくにん</rt></ruby>する<ruby>技術者<rt>ぎじゅつしゃ</rt></ruby><span class="id-text">Teknisi yang memastikan sesuai gambar.</span></div></td></tr>
+<tr><td>設計者</td><td>せっけいしゃ</td><td>Perancang</td><td class="poin-cell"><div class="poin-merged"><ruby>設計図書<rt>せっけいとしょ</rt></ruby>を<ruby>作成<rt>さくせい</rt></ruby>する<ruby>技術者<rt>ぎじゅつしゃ</rt></ruby><span class="id-text">Teknisi yang membuat dokumen desain.</span></div></td></tr>
+<tr><td>工事全体をまとめる会社</td><td>こうじぜんたいをまとめるかいしゃ</td><td>Kontraktor utama (Zenekon)</td><td class="poin-cell"><div class="poin-merged"><ruby>通称<rt>つうしょう</rt></ruby>「ゼネコン」と<ruby>呼<rt>よ</rt></ruby>ばれる<span class="id-text">Disebut umum sebagai "Zenekon".</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 1.3 CCUS ==================== -->
+<h2><span class="h2-icon">🎯</span><span class="h2-text">1.3 <ruby>建設<rt>けんせつ</rt></ruby>キャリアアップシステム (Sistem Karir Konstruksi)</span></h2>
+
+<div class="section-box">
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>日本<rt>にほん</rt></ruby>では「<span class="highlight"><ruby>建設<rt>けんせつ</rt></ruby>キャリアアップシステム</span>」が<ruby>用意<rt>ようい</rt></ruby>されています。<span class="highlight"><ruby>技能者<rt>ぎのうしゃ</rt></ruby>一人ひとりの<ruby>就業実績<rt>しゅうぎょうじっせき</rt></ruby>や<ruby>資格<rt>しかく</rt></ruby>を<ruby>登録<rt>とうろく</rt></ruby>し</span>、<ruby>技能<rt>ぎのう</rt></ruby>の<span class="highlight"><ruby>公正<rt>こうせい</rt></ruby>な<ruby>評価<rt>ひょうか</rt></ruby></span>、<ruby>工事<rt>こうじ</rt></ruby>の<span class="highlight"><ruby>品質向上<rt>ひんしつこうじょう</rt></ruby></span>、<ruby>現場作業<rt>げんばさぎょう</rt></ruby>の<span class="highlight"><ruby>効率化<rt>こうりつか</rt></ruby></span>などにつなげるシステムとして、<ruby>普及<rt>ふきゅう</rt></ruby>が<ruby>進められています<rt>すすめられています</rt></ruby>。<ruby>技能者<rt>ぎのうしゃ</rt></ruby>のレベルが<ruby>４<rt>よっ</rt></ruby>つに<ruby>分<rt>わ</rt></ruby>けられ、システムに<ruby>登録<rt>とうろく</rt></ruby>されるとレベルを<ruby>表す<rt>あらわす</rt></ruby>カードが<ruby>発行<rt>はっこう</rt></ruby>されます。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Di Jepang, disediakan <span class="highlight">「建設キャリアアップシステム」 (Sistem Karir Konstruksi)</span>. Sistem ini <span class="highlight">mendaftarkan catatan pekerjaan dan kualifikasi masing-masing pekerja</span>, dan digunakan untuk <span class="highlight">penilaian keterampilan yang adil</span>, <span class="highlight">peningkatan kualitas pekerjaan</span>, dan <span class="highlight">efisiensi kerja di lapangan</span>, serta sedang dipromosikan penyebarannya. Level pekerja dibagi menjadi 4, dan ketika terdaftar dalam sistem, kartu yang menunjukkan level akan diterbitkan.</p>
+        </div>
+    </div>
+</div>
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>技能者<rt>ぎのうしゃ</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>の<ruby>対象<rt>たいしょう</rt></ruby>となるのは、<ruby>次<rt>つぎ</rt></ruby>の３つです。<br>
+        ・<span class="highlight"><ruby>経験<rt>けいけん</rt></ruby>（<ruby>就業日数<rt>しゅうぎょうにっすう</rt></ruby>）</span><br>
+        ・<span class="highlight"><ruby>知識<rt>ちしき</rt></ruby>・<ruby>技能<rt>ぎのう</rt></ruby>（<ruby>保有資格<rt>ほゆうしかく</rt></ruby>）</span><br>
+        ・<span class="highlight">マネジメント<ruby>能力<rt>のうりょく</rt></ruby>（<ruby>登録基幹技能者<rt>とうろくきかんぎのうしゃ</rt></ruby><ruby>講習<rt>こうしゅう</rt></ruby>・<ruby>職長経験<rt>しょくちょうけいけん</rt></ruby>）</span></p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Hal yang menjadi objek penilaian pekerja ada 3, yaitu:<br>
+            ・<span class="highlight">Pengalaman (jumlah hari kerja)</span><br>
+            ・<span class="highlight">Pengetahuan &amp; keterampilan (kualifikasi yang dimiliki)</span><br>
+            ・<span class="highlight">Kemampuan manajemen (pelatihan inti terdaftar &amp; pengalaman sebagai mandor)</span></p>
+        </div>
+    </div>
+</div>
+
+<div class="pair">
+    <div class="jp-block">
+        <p><span class="highlight">レベル２</span>は、システム<ruby>登録後<rt>とうろくご</rt></ruby>に<span class="highlight">645<ruby>日<rt>にち</rt></ruby>（3<ruby>年<rt>ねん</rt></ruby>）<ruby>以上<rt>いじょう</rt></ruby>の<ruby>就業日数<rt>しゅうぎょうにっすう</rt></ruby></span>が<ruby>必要<rt>ひつよう</rt></ruby>となるため、みなさんは、<span class="highlight">レベル１</span>からスタートすることになります。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p><span class="highlight">Level 2</span> membutuhkan minimal <span class="highlight">645 hari (3 tahun) hari kerja</span> setelah registrasi, jadi Anda semua akan memulai dari <span class="highlight">Level 1</span>.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Level Cards Visual -->
+<h4><span class="h4-icon">🎖️</span>4 Level <ruby>技能者<rt>ぎのうしゃ</rt></ruby> (4 Level Pekerja)</h4>
+<div class="level-grid">
+    <div class="level-card lv1">
+        <span class="lv-emoji">🤍</span>
+        <span class="lv-name">LEVEL 1</span>
+        <span class="lv-kanji"><ruby>初級技能者<rt>しょきゅうぎのうしゃ</rt></ruby></span>
+        <div class="lv-desc">
+            <b><ruby>見習<rt>みなら</rt></ruby>いの<ruby>技能者<rt>ぎのうしゃ</rt></ruby></b><br>
+            Pekerja tingkat awal (magang)
+        </div>
+    </div>
+    <div class="level-card lv2">
+        <span class="lv-emoji">💙</span>
+        <span class="lv-name">LEVEL 2</span>
+        <span class="lv-kanji"><ruby>中堅技能者<rt>ちゅうけんぎのうしゃ</rt></ruby></span>
+        <div class="lv-desc">
+            <b><ruby>一人前<rt>いちにんまえ</rt></ruby>の<ruby>技能者<rt>ぎのうしゃ</rt></ruby></b><br>
+            Pekerja tingkat menengah (mandiri)
+        </div>
+    </div>
+    <div class="level-card lv3">
+        <span class="lv-emoji">🥈</span>
+        <span class="lv-name">LEVEL 3</span>
+        <span class="lv-kanji"><ruby>職長<rt>しょくちょう</rt></ruby>クラス</span>
+        <div class="lv-desc">
+            <b><ruby>職長<rt>しょくちょう</rt></ruby>として<ruby>現場<rt>げんば</rt></ruby>に<ruby>従事<rt>じゅうじ</rt></ruby>できる</b><br>
+            Bisa bekerja di lapangan sebagai mandor
+        </div>
+    </div>
+    <div class="level-card lv4">
+        <span class="lv-emoji">🥇</span>
+        <span class="lv-name">LEVEL 4</span>
+        <span class="lv-kanji"><ruby>登録基幹技能者<rt>とうろくきかんぎのうしゃ</rt></ruby></span>
+        <div class="lv-desc">
+            <b><ruby>高度<rt>こうど</rt></ruby>なマネジメント<ruby>能力<rt>のうりょく</rt></ruby></b><br>
+            Kemampuan manajemen tinggi
+        </div>
+    </div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kalimat &amp; Kata Kunci</h4>
+<div class="analysis" style="background: var(--analysis-bg); border: 1px solid var(--analysis-border); padding: 15px; border-radius: 8px;">
+<p><span class="keyword"><ruby>就業実績<rt>しゅうぎょうじっせき</rt></ruby></span> – Catatan/riwayat pekerjaan.</p>
+<p><span class="keyword"><ruby>資格<rt>しかく</rt></ruby></span> – Kualifikasi / sertifikasi.</p>
+<p><span class="keyword"><ruby>公正<rt>こうせい</rt></ruby>な<ruby>評価<rt>ひょうか</rt></ruby></span> – Penilaian yang adil.</p>
+<p><span class="keyword"><ruby>品質向上<rt>ひんしつこうじょう</rt></ruby></span> – Peningkatan kualitas.</p>
+<p><span class="keyword"><ruby>効率化<rt>こうりつか</rt></ruby></span> – Efisiensi.</p>
+<p><span class="keyword">レベル</span> – Level 1 (ホワイト/White), Level 2 (ブルー/Blue), Level 3 (シルバー/Silver), Level 4 (ゴールド/Gold).</p>
+<p><span class="keyword">645<ruby>日<rt>にち</rt></ruby>（3<ruby>年<rt>ねん</rt></ruby>）</span> – 645 hari (3 tahun) untuk naik ke Level 2.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kosakata Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>建設キャリアアップシステム</td><td>けんせつきゃりああっぷしすてむ</td><td>Sistem Karir Konstruksi</td><td class="poin-cell"><div class="poin-merged"><ruby>技能者<rt>ぎのうしゃ</rt></ruby>の<ruby>実績<rt>じっせき</rt></ruby>を<ruby>登録<rt>とうろく</rt></ruby>する<ruby>仕組<rt>しく</rt></ruby>み<span class="id-text">Sistem untuk mendaftarkan riwayat pekerja.</span></div></td></tr>
+<tr><td>就業日数</td><td>しゅうぎょうにっすう</td><td>Jumlah hari kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>働<rt>はたら</rt></ruby>いた<ruby>日数<rt>にっすう</rt></ruby><span class="id-text">Jumlah hari bekerja.</span></div></td></tr>
+<tr><td>保有資格</td><td>ほゆうしかく</td><td>Kualifikasi yang dimiliki</td><td class="poin-cell"><div class="poin-merged"><ruby>持<rt>も</rt></ruby>っている<ruby>資格<rt>しかく</rt></ruby><span class="id-text">Sertifikat/izin yang dimiliki.</span></div></td></tr>
+<tr><td>登録基幹技能者</td><td>とうろくきかんぎのうしゃ</td><td>Pekerja inti terdaftar</td><td class="poin-cell"><div class="poin-merged"><ruby>国<rt>くに</rt></ruby>に<ruby>登録<rt>とうろく</rt></ruby>された<ruby>高度<rt>こうど</rt></ruby>な<ruby>技能者<rt>ぎのうしゃ</rt></ruby><span class="id-text">Pekerja terampil tingkat tinggi yang terdaftar di negara.</span></div></td></tr>
+<tr><td>職長経験</td><td>しょくちょうけいけん</td><td>Pengalaman sebagai mandor</td><td class="poin-cell"><div class="poin-merged"><ruby>職長<rt>しょくちょう</rt></ruby>として<ruby>働<rt>はたら</rt></ruby>いた<ruby>経験<rt>けいけん</rt></ruby><span class="id-text">Pengalaman bekerja sebagai mandor.</span></div></td></tr>
+<tr><td>レベル1</td><td>レベル１</td><td>Level 1 (Putih)</td><td class="poin-cell"><div class="poin-merged"><ruby>初級<rt>しょきゅう</rt></ruby>の<ruby>技能者<rt>ぎのうしゃ</rt></ruby>（<ruby>見習<rt>みなら</rt></ruby>いの<ruby>技能者<rt>ぎのうしゃ</rt></ruby>）<span class="id-text">Pekerja tingkat awal (pekerja magang).</span></div></td></tr>
+<tr><td>レベル2</td><td>レベル２</td><td>Level 2 (Biru)</td><td class="poin-cell"><div class="poin-merged"><ruby>中堅<rt>ちゅうけん</rt></ruby>の<ruby>技能者<rt>ぎのうしゃ</rt></ruby>（<ruby>一人前<rt>いちにんまえ</rt></ruby>の<ruby>技能者<rt>ぎのうしゃ</rt></ruby>）<span class="id-text">Pekerja tingkat menengah (pekerja mandiri).</span></div></td></tr>
+<tr><td>レベル3</td><td>レベル３</td><td>Level 3 (Perak)</td><td class="poin-cell"><div class="poin-merged"><ruby>職長<rt>しょくちょう</rt></ruby>として<ruby>現場<rt>げんば</rt></ruby>に<ruby>従事<rt>じゅうじ</rt></ruby>できる<ruby>技能者<rt>ぎのうしゃ</rt></ruby><span class="id-text">Pekerja yang bisa bekerja di lapangan sebagai mandor.</span></div></td></tr>
+<tr><td>レベル4</td><td>レベル４</td><td>Level 4 (Emas)</td><td class="poin-cell"><div class="poin-merged"><ruby>高度<rt>こうど</rt></ruby>なマネジメント<ruby>能力<rt>のうりょく</rt></ruby>を<ruby>有<rt>ゆう</rt></ruby>する<ruby>技能者<rt>ぎのうしゃ</rt></ruby>（<ruby>登録基幹技能者<rt>とうろくきかんぎのうしゃ</rt></ruby>など）<span class="id-text">Pekerja dengan kemampuan manajemen tinggi (seperti pekerja inti terdaftar).</span></div></td></tr>
+</table>
+</div>
+
+<div class="image-box">
+<span class="img-emoji">📷</span>
+<span class="img-title">図1-3: キャリアアップシステムのレベルとカードの色</span>
+Level dan warna kartu:<br>
+- Level 1: ホワイト (Putih) – <ruby>初級技能者<rt>しょきゅうぎのうしゃ</rt></ruby><br>
+- Level 2: ブルー (Biru) – <ruby>中堅技能者<rt>ちゅうけんぎのうしゃ</rt></ruby><br>
+- Level 3: シルバー (Perak) – <ruby>職長<rt>しょくちょう</rt></ruby>として<ruby>現場<rt>げんば</rt></ruby>に<ruby>従事<rt>じゅうじ</rt></ruby>できる<ruby>技能者<rt>ぎのうしゃ</rt></ruby><br>
+- Level 4: ゴールド (Emas) – <ruby>登録基幹技能者<rt>とうろくきかんぎのうしゃ</rt></ruby>など
+</div>
+
+</div>
+
+<!-- ==================== 1.4 あいさつ ==================== -->
+<h2><span class="h2-icon">👋</span><span class="h2-text">1.4 あいさつ (Salam / Greetings)</span></h2>
+
+<div class="section-box">
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>日本<rt>にほん</rt></ruby>の<ruby>建設現場<rt>けんせつげんば</rt></ruby>で<ruby>大切<rt>たいせつ</rt></ruby>にしていることは、「<span class="highlight"><ruby>建設現場<rt>けんせつげんば</rt></ruby>での<ruby>事故<rt>じこ</rt></ruby>を<ruby>防ぐ<rt>ふせぐ</rt></ruby>こと</span>」です。そのために、<ruby>毎日<rt>まいにち</rt></ruby>さまざまな<ruby>取り組み<rt>とりくみ</rt></ruby>が<ruby>行われています<rt>おこなわれています</rt></ruby>。この<ruby>取り組み<rt>とりくみ</rt></ruby>の<span class="highlight"><ruby>最も<rt>もっとも</rt></ruby><ruby>基本的<rt>きほんてき</rt></ruby>で<ruby>大切<rt>たいせつ</rt></ruby>なことがあいさつ</span>です。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Hal yang paling penting di lokasi konstruksi Jepang adalah <span class="highlight"><b>"mencegah kecelakaan di lokasi konstruksi"</b></span>. Untuk itu, berbagai upaya dilakukan setiap hari. Hal yang paling mendasar dan penting dari upaya tersebut adalah <span class="highlight"><b>salam (aisatsu)</b></span>.</p>
+        </div>
+    </div>
+</div>
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>通路<rt>つうろ</rt></ruby>で<ruby>作業員<rt>さぎょういん</rt></ruby>とすれちがう<ruby>時<rt>とき</rt></ruby>には、<ruby>朝<rt>あさ</rt></ruby>は「<span class="highlight">おはようございます</span>」、<ruby>夕方<rt>ゆうがた</rt></ruby>は「<span class="highlight">おつかれさまです</span>」とあいさつします。<ruby>異なる<rt>ことなる</rt></ruby><ruby>職種<rt>しょくしゅ</rt></ruby>の<ruby>作業員<rt>さぎょういん</rt></ruby>どうしがあいさつをすることで、<span class="highlight"><ruby>一体感<rt>いったいかん</rt></ruby>が<ruby>生まれ<rt>うまれ</rt></ruby></span>、<ruby>気持ちよく<rt>きもちよく</rt></ruby><ruby>作業<rt>さぎょう</rt></ruby>を<ruby>進める<rt>すすめる</rt></ruby>ことができます。よく<ruby>使われる<rt>つかわれる</rt></ruby>あいさつには「おつかれさまです」「（<ruby>今日<rt>きょう</rt></ruby>も<ruby>一日<rt>いちにち</rt></ruby>）<span class="highlight">ご<ruby>安全<rt>あんぜん</rt></ruby>に</span>」などがあります。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Saat berpapasan dengan pekerja di jalan, di pagi hari ucapkan <span class="highlight"><i>"Ohayō gozaimasu"</i></span> (Selamat pagi), dan di sore hari ucapkan <span class="highlight"><i>"Otsukaresama desu"</i></span> (Terima kasih atas kerja kerasnya). Dengan saling menyapa antar pekerja dari berbagai jenis pekerjaan, muncul <span class="highlight">rasa <b>persatuan</b> (ittaikan)</span>, dan pekerjaan dapat dilanjutkan dengan nyaman. Salam yang sering digunakan antara lain <i>"Otsukaresama desu"</i> dan <span class="highlight"><i>"Kyō mo ichinichi gosenzun ni!"</i></span> (Semoga selamat hari ini!).</p>
+        </div>
+    </div>
+</div>
+
+<!-- Greeting Cards Visual -->
+<h4><span class="h4-icon">💬</span>Contoh Salam di Tempat Kerja</h4>
+<div class="greet-grid">
+    <div class="greet-card">
+        <span class="gc-emoji">🌅</span>
+        <span class="gc-jp">おはようございます</span>
+        <span class="gc-id">Selamat pagi</span>
+    </div>
+    <div class="greet-card">
+        <span class="gc-emoji">💪</span>
+        <span class="gc-jp">おつかれさまです</span>
+        <span class="gc-id">Terima kasih atas kerja kerasnya</span>
+    </div>
+    <div class="greet-card">
+        <span class="gc-emoji">🦺</span>
+        <span class="gc-jp">ご<ruby>安全<rt>あんぜん</rt></ruby>に</span>
+        <span class="gc-id">Semoga aman (salam khas konstruksi)</span>
+    </div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kalimat &amp; Kata Kunci</h4>
+<div class="analysis" style="background: var(--analysis-bg); border: 1px solid var(--analysis-border); padding: 15px; border-radius: 8px;">
+<p><span class="keyword"><ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐ</span> – Mencegah kecelakaan. Ini adalah <b>TUJUAN UTAMA</b>.</p>
+<p><span class="keyword"><ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>み</span> – Upaya / inisiatif.</p>
+<p><span class="keyword">あいさつ</span> – Salam / greeting. Hal paling dasar dan penting!</p>
+<p><span class="keyword">すれちがう</span> – Berpapasan di jalan.</p>
+<p><span class="keyword">おはようございます</span> – Selamat pagi.</p>
+<p><span class="keyword">おつかれさまです</span> – Terima kasih atas kerja kerasnya.</p>
+<p><span class="keyword"><ruby>一体感<rt>いったいかん</rt></ruby></span> – Rasa persatuan / kesatuan tim.</p>
+<p><span class="keyword">ご<ruby>安全<rt>あんぜん</rt></ruby>に</span> – "Semoga selamat!" – Salam khas konstruksi Jepang.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kosakata Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>あいさつ</td><td>あいさつ</td><td>Salam / greeting</td><td class="poin-cell"><div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>基本<rt>きほん</rt></ruby>的<ruby>大切<rt>たいせつ</rt></ruby><span class="id-text">Paling dasar dan penting di lapangan.</span></div></td></tr>
+<tr><td>事故を防ぐ</td><td>じこをふせぐ</td><td>Mencegah kecelakaan</td><td class="poin-cell"><div class="poin-merged"><ruby>事故<rt>じこ</rt></ruby>を<ruby>起<rt>お</rt></ruby>こさないようにする<span class="id-text">Berusaha agar tidak terjadi kecelakaan.</span></div></td></tr>
+<tr><td>おはようございます</td><td>おはようございます</td><td>Selamat pagi</td><td class="poin-cell"><div class="poin-merged"><ruby>朝<rt>あさ</rt></ruby>の<ruby>挨拶<rt>あいさつ</rt></ruby><span class="id-text">Salam pada pagi hari.</span></div></td></tr>
+<tr><td>おつかれさまです</td><td>おつかれさまです</td><td>Terima kasih atas kerja keras</td><td class="poin-cell"><div class="poin-merged"><ruby>夕方<rt>ゆうがた</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>の<ruby>後<rt>あと</rt></ruby>の<ruby>挨拶<rt>あいさつ</rt></ruby><span class="id-text">Salam pada sore hari / setelah bekerja.</span></div></td></tr>
+<tr><td>ご安全に</td><td>ごあんぜんに</td><td>Semoga selamat</td><td class="poin-cell"><div class="poin-merged"><ruby>建設現場<rt>けんせつげんば</rt></ruby><ruby>特有<rt>とくゆう</rt></ruby>の<ruby>挨拶<rt>あいさつ</rt></ruby><span class="id-text">Salam khas lokasi konstruksi.</span></div></td></tr>
+<tr><td>一体感</td><td>いったいかん</td><td>Rasa persatuan</td><td class="poin-cell"><div class="poin-merged"><ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>一<rt>ひと</rt></ruby>つになった<ruby>感<rt>かん</rt></ruby>じ<span class="id-text">Perasaan semua orang menjadi satu.</span></div></td></tr>
+<tr><td>職種</td><td>しょくしゅ</td><td>Jenis pekerjaan</td><td class="poin-cell"><div class="poin-merged"><ruby>仕事<rt>しごと</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby><span class="id-text">Jenis pekerjaan.</span></div></td></tr>
+<tr><td>気持ちよく</td><td>きもちよく</td><td>Dengan nyaman</td><td class="poin-cell"><div class="poin-merged"><ruby>気分<rt>きぶん</rt></ruby>よく<ruby>作業<rt>さぎょう</rt></ruby>すること<span class="id-text">Bekerja dengan perasaan nyaman.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- ==================== 1.5 朝礼 ==================== -->
+<h2><span class="h2-icon">🌅</span><span class="h2-text">1.5 <ruby>朝礼<rt>ちょうれい</rt></ruby> (Upacara Pagi / Morning Assembly)</span></h2>
+
+<div class="section-box">
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>日本<rt>にほん</rt></ruby>の<ruby>建設現場<rt>けんせつげんば</rt></ruby>では、すべての<ruby>作業員<rt>さぎょういん</rt></ruby>が<ruby>集まる<rt>あつまる</rt></ruby>ミーティングが<ruby>作業開始前<rt>さぎょうかいしまえ</rt></ruby>に<ruby>毎日<rt>まいにち</rt></ruby><ruby>行われます<rt>おこなわれます</rt></ruby>。これを「<span class="highlight"><ruby>朝礼<rt>ちょうれい</rt></ruby></span>」といいます。<ruby>朝礼<rt>ちょうれい</rt></ruby>には、<span class="highlight"><ruby>全体朝礼<rt>ぜんたいちょうれい</rt></ruby></span>と<span class="highlight"><ruby>職種<rt>しょくしゅ</rt></ruby>ごとに<ruby>行う<rt>おこなう</rt></ruby><ruby>朝礼<rt>ちょうれい</rt></ruby></span>の２つがあります。どちらの<ruby>朝礼<rt>ちょうれい</rt></ruby>も、<ruby>一番<rt>いちばん</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>は、「<span class="highlight"><ruby>建設現場<rt>けんせつげんば</rt></ruby>での<ruby>事故<rt>じこ</rt></ruby>を<ruby>防ぐ<rt>ふせぐ</rt></ruby>こと</span>」です。「<span class="highlight"><ruby>安全朝礼<rt>あんぜんちょうれい</rt></ruby></span>」とも<ruby>言われます<rt>いわれます</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Di lokasi konstruksi Jepang, pertemuan di mana semua pekerja berkumpul dilakukan setiap hari sebelum memulai pekerjaan. Ini disebut <span class="highlight"><b>"Chōrei" (朝礼)</b></span> (upacara/rapat pagi). Ada dua jenis chōrei: <span class="highlight"><b>chōrei seluruh tim (zentai chōrei)</b></span> dan <span class="highlight"><b>chōrei per jenis pekerjaan (shokushu-goto no chōrei)</b></span>. Tujuan utama dari keduanya adalah <span class="highlight"><b>"mencegah kecelakaan di lokasi konstruksi"</b></span>. Chōrei juga disebut <span class="highlight"><b>"Anzen Chōrei"</b></span> (upacara keselamatan pagi).</p>
+        </div>
+    </div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kalimat &amp; Kata Kunci</h4>
+<div class="analysis" style="background: var(--analysis-bg); border: 1px solid var(--analysis-border); padding: 15px; border-radius: 8px;">
+<p><span class="keyword"><ruby>朝礼<rt>ちょうれい</rt></ruby></span> – Rapat/upacara pagi.</p>
+<p><span class="keyword">ミーティング</span> – Meeting / pertemuan.</p>
+<p><span class="keyword"><ruby>全体朝礼<rt>ぜんたいちょうれい</rt></ruby></span> – Upacara pagi seluruh tim.</p>
+<p><span class="keyword"><ruby>職種<rt>しょくしゅ</rt></ruby>ごとの<ruby>朝礼<rt>ちょうれい</rt></ruby></span> – Upacara pagi per jenis pekerjaan.</p>
+<p><span class="keyword"><ruby>安全朝礼<rt>あんぜんちょうれい</rt></ruby></span> – Nama lain untuk chōrei.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kosakata Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>朝礼</td><td>ちょうれい</td><td>Rapat pagi</td><td class="poin-cell"><div class="poin-merged"><ruby>毎朝<rt>まいあさ</rt></ruby><ruby>行<rt>おこな</rt></ruby>われる<ruby>集合<rt>しゅうごう</rt></ruby><span class="id-text">Pertemuan yang dilakukan setiap pagi.</span></div></td></tr>
+<tr><td>全体朝礼</td><td>ぜんたいちょうれい</td><td>Rapat pagi seluruh tim</td><td class="poin-cell"><div class="poin-merged"><ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まる<ruby>朝礼<rt>ちょうれい</rt></ruby><span class="id-text">Chōrei di mana semua orang berkumpul.</span></div></td></tr>
+<tr><td>職種ごと</td><td>しょくしゅごと</td><td>Per jenis pekerjaan</td><td class="poin-cell"><div class="poin-merged"><ruby>職種<rt>しょくしゅ</rt></ruby>ごとに<ruby>分<rt>わ</rt></ruby>かれて<ruby>行<rt>おこな</rt></ruby>う<span class="id-text">Dilakukan dengan dibagi per jenis pekerjaan.</span></div></td></tr>
+<tr><td>安全朝礼</td><td>あんぜんちょうれい</td><td>Rapat keselamatan pagi</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する<ruby>朝礼<rt>ちょうれい</rt></ruby><span class="id-text">Rapat pagi untuk memastikan keselamatan.</span></div></td></tr>
+<tr><td>作業開始前</td><td>さぎょうかいしまえ</td><td>Sebelum mulai kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>作業<rt>さぎょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める<ruby>前<rt>まえ</rt></ruby><span class="id-text">Sebelum memulai pekerjaan.</span></div></td></tr>
+<tr><td>事故を防ぐ</td><td>じこをふせぐ</td><td>Mencegah kecelakaan</td><td class="poin-cell"><div class="poin-merged"><ruby>事故<rt>じこ</rt></ruby>を<ruby>無<rt>な</rt></ruby>くすること<span class="id-text">Menghilangkan kecelakaan.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- ==================== 1.5.1 全体朝礼 ==================== -->
+<h3><span class="h3-icon">🌄</span>1.5.1 <ruby>全体朝礼<rt>ぜんたいちょうれい</rt></ruby> (Upacara Pagi Seluruh Tim)</h3>
+
+<div class="section-box">
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>全体朝礼<rt>ぜんたいちょうれい</rt></ruby>では、<ruby>主<rt>おも</rt></ruby>に<ruby>次<rt>つぎ</rt></ruby>のことが<ruby>行われます<rt>おこなわれます</rt></ruby>。以下の6つの活動が順番に行われます。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Dalam chōrei seluruh tim, terutama dilakukan hal-hal berikut. 6 aktivitas di bawah ini dilakukan secara berurutan.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Visual Step Cards -->
+<h4><span class="h4-icon">📋</span>6 Langkah dalam 全体朝礼</h4>
+<div class="step-grid">
+    <div class="step-card">
+        <div class="sc-top">
+            <span class="sc-num">1</span>
+            <span class="sc-title"><ruby>現場監督<rt>げんばかんとく</rt></ruby>のあいさつ</span>
+        </div>
+        <p style="font-size:10pt; margin:0;">Salam pengawas lapangan</p>
+    </div>
+    <div class="step-card">
+        <div class="sc-top">
+            <span class="sc-num">2</span>
+            <span class="sc-title">ラジオ<ruby>体操<rt>たいそう</rt></ruby></span>
+        </div>
+        <p style="font-size:10pt; margin:0;">Senam radio</p>
+    </div>
+    <div class="step-card">
+        <div class="sc-top">
+            <span class="sc-num">3</span>
+            <span class="sc-title"><ruby>作業内容<rt>さぎょうないよう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby></span>
+        </div>
+        <p style="font-size:10pt; margin:0;">Konfirmasi isi pekerjaan</p>
+    </div>
+    <div class="step-card">
+        <div class="sc-top">
+            <span class="sc-num">4</span>
+            <span class="sc-title"><ruby>危険予知活動<rt>きけんよちかつどう</rt></ruby></span>
+        </div>
+        <p style="font-size:10pt; margin:0;">Aktivitas prediksi bahaya (KY)</p>
+    </div>
+    <div class="step-card">
+        <div class="sc-top">
+            <span class="sc-num">5</span>
+            <span class="sc-title"><ruby>安全事項<rt>あんぜんじこう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby></span>
+        </div>
+        <p style="font-size:10pt; margin:0;">Konfirmasi keselamatan</p>
+    </div>
+    <div class="step-card">
+        <div class="sc-top">
+            <span class="sc-num">6</span>
+            <span class="sc-title">あいさつをして<ruby>作業開始<rt>さぎょうかいし</rt></ruby></span>
+        </div>
+        <p style="font-size:10pt; margin:0;">Salam dan mulai bekerja</p>
+    </div>
+</div>
+
+<!-- Poin 1 -->
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">①</span>
+        <span class="pc-title"><ruby>現場監督<rt>げんばかんとく</rt></ruby>のあいさつ (Salam Pengawas Lapangan)</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>現場監督<rt>げんばかんとく</rt></ruby>のあいさつは、<ruby>作業員<rt>さぎょういん</rt></ruby>の<span class="highlight"><ruby>一体感<rt>いったいかん</rt></ruby>を<ruby>高め<rt>たかめ</rt></ruby></span>、その<ruby>日<rt>ひ</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>気持ちよく<rt>きもちよく</rt></ruby><ruby>進められる<rt>すすめられる</rt></ruby>ようにするために<ruby>行われます<rt>おこなわれます</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Salam dari pengawas lapangan dilakukan untuk <span class="highlight">meningkatkan rasa persatuan</span> para pekerja dan agar pekerjaan pada hari itu dapat dilanjutkan dengan aman dan nyaman.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poin 2 -->
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">②</span>
+        <span class="pc-title">ラジオ<ruby>体操<rt>たいそう</rt></ruby> (Radio Taisō / Senam Radio)</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>作業前<rt>さぎょうまえ</rt></ruby>の<ruby>準備運動<rt>じゅんびうんどう</rt></ruby>は、<span class="highlight"><ruby>体<rt>からだ</rt></ruby>や<ruby>頭<rt>あたま</rt></ruby>を<ruby>目覚めさせる<rt>めざめさせる</rt></ruby></span>ため、けがの<ruby>予防<rt>よぼう</rt></ruby>になります。<ruby>日本<rt>にほん</rt></ruby>では、ラジオから<ruby>流れる<rt>ながれる</rt></ruby><ruby>音楽<rt>おんがく</rt></ruby>に<ruby>合わせて<rt>あわせて</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>をする「ラジオ<ruby>体操<rt>たいそう</rt></ruby>」がよく<ruby>知られている<rt>しられている</rt></ruby>ため、<ruby>朝礼<rt>ちょうれい</rt></ruby>ではラジオ<ruby>体操<rt>たいそう</rt></ruby>が<ruby>行われます<rt>おこなわれます</rt></ruby>。<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>流さない<rt>ながさない</rt></ruby><ruby>場合<rt>ばあい</rt></ruby>もありますが、そのときは「1、2、3、4」としっかりと<ruby>声<rt>こえ</rt></ruby>を<ruby>出しながら<rt>だしながら</rt></ruby><ruby>体<rt>からだ</rt></ruby>を<ruby>動かします<rt>うごかします</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Pemanasan sebelum kerja adalah untuk <span class="highlight">membangunkan tubuh dan pikiran</span>, sehingga mencegah cedera. Di Jepang, "Radio Taisō" (senam radio) dengan musik dari radio sangat terkenal, sehingga chōrei dilakukan dengan Radio Taisō. Kadang musik tidak diputar, tetapi saat itu, tubuh digerakkan sambil bersuara "1, 2, 3, 4" dengan jelas.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poin 3 -->
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">③</span>
+        <span class="pc-title"><ruby>作業内容<rt>さぎょうないよう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby> (Konfirmasi Isi Pekerjaan)</span>
+    </div>
+    <div class="jp-block">
+        <p>その<ruby>日<rt>ひ</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>行う<rt>おこなう</rt></ruby><ruby>各職長<rt>かくしょくちょう</rt></ruby>が、その<ruby>日<rt>ひ</rt></ruby>の<ruby>作業内容<rt>さぎょうないよう</rt></ruby>や<ruby>人員<rt>じんいん</rt></ruby>を<ruby>全員<rt>ぜんいん</rt></ruby>に<ruby>伝えます<rt>つたえます</rt></ruby>。<ruby>現場<rt>げんば</rt></ruby>には、<ruby>異なる<rt>ことなる</rt></ruby><ruby>職種<rt>しょくしゅ</rt></ruby>の<ruby>作業員<rt>さぎょういん</rt></ruby>が<ruby>働いています<rt>はたらいています</rt></ruby>。<span class="highlight"><ruby>他<rt>ほか</rt></ruby>の<ruby>職種<rt>しょくしゅ</rt></ruby>の<ruby>作業者<rt>さぎょうしゃ</rt></ruby>が、その<ruby>日<rt>ひ</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby>する<ruby>内容<rt>ないよう</rt></ruby>を<ruby>知る<rt>しる</rt></ruby>ことは、<ruby>危険<rt>きけん</rt></ruby>を<ruby>防ぐ<rt>ふせぐ</rt></ruby>ために<ruby>大切<rt>たいせつ</rt></ruby></span>です。また、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>にどのように<ruby>影響<rt>えいきょう</rt></ruby>するのかを<ruby>知る<rt>しる</rt></ruby>こともできます。またこの<ruby>時<rt>とき</rt></ruby>に、その<ruby>日<rt>ひ</rt></ruby>に<ruby>新しく<rt>あたらしく</rt></ruby><ruby>入った<rt>はいった</rt></ruby><ruby>作業員<rt>さぎょういん</rt></ruby>（<span class="highlight"><ruby>新規入場者<rt>しんきにゅうじょうしゃ</rt></ruby></span>といいます）の<ruby>紹介<rt>しょうかい</rt></ruby>が<ruby>行われる<rt>おこなわれる</rt></ruby>こともあります。<ruby>自分<rt>じぶん</rt></ruby>が<ruby>新規入場者<rt>しんきにゅうじょうしゃ</rt></ruby>として<ruby>紹介される<rt>しょうかいされる</rt></ruby><ruby>場合<rt>ばあい</rt></ruby>は、<ruby>大きな<rt>おおきな</rt></ruby><ruby>声<rt>こえ</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>、<ruby>所属会社<rt>しょぞくがいしゃ</rt></ruby>などを、はっきりと<ruby>話す<rt>はなす</rt></ruby>ようにします。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Setiap mandor (shokuchō) yang akan bekerja hari itu menyampaikan isi pekerjaan dan personel kepada semua orang. Di lapangan, ada pekerja dari berbagai jenis pekerjaan. <span class="highlight">Mengetahui isi pekerjaan yang dilakukan oleh jenis pekerjaan lain sangat penting untuk mencegah bahaya</span>. Selain itu, kita juga bisa tahu bagaimana pengaruhnya terhadap pekerjaan kita. Pada saat ini, pekerja baru yang masuk hari itu (disebut <span class="highlight"><i>shinkin nyūjōsha</i></span>) juga diperkenalkan. Jika kita diperkenalkan sebagai pekerja baru, ucapkan nama dan nama perusahaan dengan suara keras dan jelas.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poin 4 -->
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">④</span>
+        <span class="pc-title"><ruby>危険予知活動<rt>きけんよちかつどう</rt></ruby>（KY<ruby>活動<rt>かつどう</rt></ruby>）</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>危険予知活動<rt>きけんよちかつどう</rt></ruby>は、KY（Kiken Yochi）<ruby>活動<rt>かつどう</rt></ruby>と<ruby>言われ<rt>いわれ</rt></ruby>、その<ruby>日<rt>ひ</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<span class="highlight"><ruby>事故<rt>じこ</rt></ruby>が<ruby>起こりそう<rt>おこりそう</rt></ruby>な<ruby>場面<rt>ばめん</rt></ruby>をイメージし</span>、<ruby>危険<rt>きけん</rt></ruby>を<span class="highlight"><ruby>察知<rt>さっち</rt></ruby></span>し、<ruby>事故<rt>じこ</rt></ruby>を<span class="highlight"><ruby>未然<rt>みぜん</rt></ruby>に<ruby>防ぐ<rt>ふせぐ</rt></ruby></span>ために<ruby>行います<rt>おこないます</rt></ruby>。特に、<ruby>建設資材<rt>けんせつしざい</rt></ruby>が<ruby>運ばれる<rt>はこばれる</rt></ruby>、<ruby>大型<rt>おおがた</rt></ruby>の<ruby>建設機械<rt>けんせつきかい</rt></ruby>が<ruby>動く<rt>うごく</rt></ruby>、<ruby>新<rt>あたら</rt></ruby>しい<ruby>職種<rt>しょくしゅ</rt></ruby>が<ruby>加わる<rt>くわわる</rt></ruby>など、それまでとは<ruby>異なる<rt>ことなる</rt></ruby><ruby>作業<rt>さぎょう</rt></ruby>が<ruby>行われる<rt>おこなわれる</rt></ruby>ときには、しっかりと<ruby>危険<rt>きけん</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>して、<ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>共有<rt>きょうゆう</rt></ruby>します。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>KY (Kiken Yochi) adalah aktivitas untuk <span class="highlight">membayangkan situasi yang mungkin menyebabkan kecelakaan</span> pada pekerjaan hari itu, <span class="highlight">mengantisipasi bahaya</span>, dan <span class="highlight">mencegah kecelakaan sebelum terjadi</span>. Terutama saat material konstruksi dibawa, alat berat besar bergerak, jenis pekerjaan baru ditambahkan, atau pekerjaan berbeda dari biasanya dilakukan, kita harus memprediksi bahaya dengan baik dan berbagi informasi dengan semua orang.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poin 5 -->
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">⑤</span>
+        <span class="pc-title"><ruby>安全事項<rt>あんぜんじこう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby> (Konfirmasi Keselamatan)</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>一般的<rt>いっぱんてき</rt></ruby>には<ruby>朝礼<rt>ちょうれい</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>に、2<ruby>人<rt>にん</rt></ruby>1<ruby>組<rt>くみ</rt></ruby>となって、<ruby>声<rt>こえ</rt></ruby>を<ruby>出しながら<rt>だしながら</rt></ruby>、<ruby>次<rt>つぎ</rt></ruby>のような<ruby>安全確認<rt>あんぜんかくにん</rt></ruby>を<ruby>行います<rt>おこないます</rt></ruby>。<br>
+        「<ruby>右<rt>みぎ</rt></ruby>はよ、<ruby>左<rt>ひだり</rt></ruby>はよ、<ruby>前方<rt>ぜんぽう</rt></ruby>はよ、<ruby>後方<rt>こうほう</rt></ruby>はよ、<ruby>頭上<rt>ずじょう</rt></ruby>はよ、<ruby>足元<rt>あしもと</rt></ruby>はよ、ヘルメットあごひもはよ、<ruby>服装<rt>ふくそう</rt></ruby><ruby>名札<rt>なふだ</rt></ruby>はよ」</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Umumnya, di akhir chōrei, dilakukan secara berpasangan (2 orang 1 tim) sambil bersuara, konfirmasi keselamatan seperti berikut:<br>
+            "Kanan OK! Kiri OK! Depan OK! Belakang OK! Atas OK! Bawah OK! Tali dagu helm OK! Pakaian &amp; name tag OK!"</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poin 6 -->
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">⑥</span>
+        <span class="pc-title">あいさつをして<ruby>作業開始<rt>さぎょうかいし</rt></ruby> (Salam dan Mulai Bekerja)</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>安全事項<rt>あんぜんじこう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>が<ruby>終わったら<rt>おわったら</rt></ruby>、<ruby>全員<rt>ぜんいん</rt></ruby>で「<span class="highlight"><ruby>今日<rt>きょう</rt></ruby>もご<ruby>安全<rt>あんぜん</rt></ruby>に！</span>」と<ruby>言って<rt>いって</rt></ruby>、<ruby>全体朝礼<rt>ぜんたいちょうれい</rt></ruby>を<ruby>終えて<rt>おえて</rt></ruby><ruby>作業<rt>さぎょう</rt></ruby>を<ruby>開始します<rt>かいしします</rt></ruby>。このあと、<ruby>職種<rt>しょくしゅ</rt></ruby>ごとに<ruby>分かれて<rt>わかれて</rt></ruby><ruby>朝礼<rt>ちょうれい</rt></ruby>を<ruby>行います<rt>おこないます</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Setelah konfirmasi keselamatan selesai, semua orang berkata <span class="highlight"><b>"Kyō mo go anzen ni!"</b></span> (Semoga selamat hari ini!) dan mengakhiri chōrei seluruh tim, lalu mulai bekerja. Setelah ini, chōrei per jenis pekerjaan dilakukan.</p>
+        </div>
+    </div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kalimat &amp; Kata Kunci</h4>
+<div class="analysis" style="background: var(--analysis-bg); border: 1px solid var(--analysis-border); padding: 15px; border-radius: 8px;">
+<p><span class="keyword"><ruby>現場監督<rt>げんばかんとく</rt></ruby>のあいさつ</span> – Tujuan: <b>meningkatkan rasa persatuan</b> dan membuat pekerjaan <b>aman &amp; nyaman</b>.</p>
+<p><span class="keyword">ラジオ<ruby>体操<rt>たいそう</rt></ruby></span> – Senam radio. Untuk <b>membangunkan tubuh &amp; pikiran</b>.</p>
+<p><span class="keyword"><ruby>作業内容<rt>さぎょうないよう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby></span> – Setiap mandor menyampaikan <b>isi pekerjaan &amp; personel</b>. Tujuannya: <b>mencegah bahaya</b>.</p>
+<p><span class="keyword"><ruby>新規入場者<rt>しんきにゅうじょうしゃ</rt></ruby></span> – Pekerja baru. Ucapkan <b>nama &amp; perusahaan</b> dengan <b>suara keras &amp; jelas</b>.</p>
+<p><span class="keyword"><ruby>危険予知活動<rt>きけんよちかつどう</rt></ruby></span> – KY活動. Tujuan: <b>membayangkan situasi berbahaya</b>, <b>mengantisipasi bahaya</b>, <b>mencegah kecelakaan</b>.</p>
+<p><span class="keyword"><ruby>安全事項<rt>あんぜんじこう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby></span> – Dilakukan <b>2 orang berpasangan</b> sambil bersuara.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kosakata Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>現場監督</td><td>げんばかんとく</td><td>Pengawas lapangan</td><td class="poin-cell"><div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>の<ruby>責任者<rt>せきにんしゃ</rt></ruby><span class="id-text">Penanggung jawab lapangan.</span></div></td></tr>
+<tr><td>一体感</td><td>いったいかん</td><td>Rasa persatuan</td><td class="poin-cell"><div class="poin-merged"><ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>一<rt>ひと</rt></ruby>つになる<ruby>感<rt>かん</rt></ruby>じ<span class="id-text">Perasaan semua orang menjadi satu.</span></div></td></tr>
+<tr><td>ラジオ体操</td><td>ラジオたいそう</td><td>Senam radio</td><td class="poin-cell"><div class="poin-merged"><ruby>体<rt>からだ</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かす<ruby>準備運動<rt>じゅんびうんどう</rt></ruby><span class="id-text">Pemanasan untuk menggerakkan tubuh.</span></div></td></tr>
+<tr><td>準備運動</td><td>じゅんびうんどう</td><td>Pemanasan</td><td class="poin-cell"><div class="poin-merged"><ruby>作業前<rt>さぎょうまえ</rt></ruby>の<ruby>運動<rt>うんどう</rt></ruby><span class="id-text">Olahraga sebelum bekerja.</span></div></td></tr>
+<tr><td>作業内容</td><td>さぎょうないよう</td><td>Isi pekerjaan</td><td class="poin-cell"><div class="poin-merged"><ruby>今日<rt>きょう</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby><span class="id-text">Isi pekerjaan hari ini.</span></div></td></tr>
+<tr><td>人員</td><td>じんいん</td><td>Personel</td><td class="poin-cell"><div class="poin-merged"><ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<ruby>数<rt>かず</rt></ruby><span class="id-text">Jumlah orang yang bekerja.</span></div></td></tr>
+<tr><td>新規入場者</td><td>しんきにゅうじょうしゃ</td><td>Pekerja baru</td><td class="poin-cell"><div class="poin-merged"><ruby>今日<rt>きょう</rt></ruby>から<ruby>入<rt>はい</rt></ruby>る<ruby>人<rt>ひと</rt></ruby><span class="id-text">Orang yang masuk mulai hari ini.</span></div></td></tr>
+<tr><td>危険予知活動</td><td>きけんよちかつどう</td><td>KY活動</td><td class="poin-cell"><div class="poin-merged"><ruby>危険<rt>きけん</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>する<ruby>活動<rt>かつどう</rt></ruby><span class="id-text">Aktivitas memprediksi bahaya.</span></div></td></tr>
+<tr><td>未然に防ぐ</td><td>みぜんにふせぐ</td><td>Mencegah sebelum terjadi</td><td class="poin-cell"><div class="poin-merged"><ruby>起<rt>お</rt></ruby>こる<ruby>前<rt>まえ</rt></ruby>に<ruby>防<rt>ふせ</rt></ruby>ぐ<span class="id-text">Mencegah sebelum terjadi.</span></div></td></tr>
+<tr><td>危険を察知する</td><td>きけんをさっちする</td><td>Mengantisipasi bahaya</td><td class="poin-cell"><div class="poin-merged"><ruby>危険<rt>きけん</rt></ruby>に<ruby>気<rt>き</rt></ruby>づく<span class="id-text">Menyadari bahaya.</span></div></td></tr>
+<tr><td>安全事項</td><td>あんぜんじこう</td><td>Hal-hal keselamatan</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>項目<rt>こうもく</rt></ruby><span class="id-text">Item terkait keselamatan.</span></div></td></tr>
+<tr><td>ヘルメット</td><td>ヘルメット</td><td>Helm</td><td class="poin-cell"><div class="poin-merged"><ruby>頭<rt>あたま</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>物<rt>もの</rt></ruby><span class="id-text">Alat pelindung kepala.</span></div></td></tr>
+<tr><td>あごひも</td><td>あごひも</td><td>Tali dagu</td><td class="poin-cell"><div class="poin-merged">ヘルメットを<ruby>固定<rt>こてい</rt></ruby>する<ruby>紐<rt>ひも</rt></ruby><span class="id-text">Tali untuk mengencangkan helm.</span></div></td></tr>
+<tr><td>名札</td><td>なふだ</td><td>Name tag</td><td class="poin-cell"><div class="poin-merged"><ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いた<ruby>札<rt>ふだ</rt></ruby><span class="id-text">Kartu bertuliskan nama.</span></div></td></tr>
+<tr><td>ご安全に</td><td>ごあんぜんに</td><td>Semoga selamat!</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>を<ruby>祈<rt>いの</rt></ruby>る<ruby>言葉<rt>ことば</rt></ruby><span class="id-text">Kata-kata doa untuk keselamatan.</span></div></td></tr>
+</table>
+</div>
+
+<div class="image-box">
+<span class="img-emoji">📷</span>
+<span class="img-title">図1-4: 朝礼のようす</span>
+Suasana <ruby>朝礼<rt>ちょうれい</rt></ruby> pagi. Para <ruby>作業員<rt>さぎょういん</rt></ruby> berdiri rapi sambil mendengarkan <ruby>現場監督<rt>げんばかんとく</rt></ruby>.<br>
+Contoh gerakan <ruby>安全確認<rt>あんぜんかくにん</rt></ruby>: <ruby>右<rt>みぎ</rt></ruby>はよ、<ruby>左<rt>ひだり</rt></ruby>はよ、<ruby>前方<rt>ぜんぽう</rt></ruby>はよ、<ruby>後方<rt>こうほう</rt></ruby>はよ、<ruby>頭上<rt>ずじょう</rt></ruby>はよ、<ruby>足元<rt>あしもと</rt></ruby>はよ、ヘルメットあごひもはよ、<ruby>服装名札<rt>ふくそうなふだ</rt></ruby>はよ.
+</div>
+
+</div>
+
+<!-- ==================== 1.5.2 職種ごとの朝礼 ==================== -->
+<h3><span class="h3-icon">👷</span>1.5.2 <ruby>職種<rt>しょくしゅ</rt></ruby>ごとの<ruby>朝礼<rt>ちょうれい</rt></ruby> (Upacara Pagi per Jenis Pekerjaan)</h3>
+
+<div class="section-box">
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>全体朝礼<rt>ぜんたいちょうれい</rt></ruby>の<ruby>後<rt>あと</rt></ruby>は、<ruby>職種<rt>しょくしゅ</rt></ruby>ごとに<ruby>朝礼<rt>ちょうれい</rt></ruby>が<ruby>行われます<rt>おこなわれます</rt></ruby>。</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Setelah chōrei seluruh tim, chōrei dilakukan per jenis pekerjaan.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poin 1: 安全唱和 -->
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">①</span>
+        <span class="pc-title"><ruby>安全唱和<rt>あんぜんしょうわ</rt></ruby>（タッチアンドコール）</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>安全<rt>あんぜん</rt></ruby>に関するスローガンを、<ruby>全員<rt>ぜんいん</rt></ruby>で<span class="highlight"><ruby>指さしながら<rt>ゆびさしながら</rt></ruby></span>、<ruby>声<rt>こえ</rt></ruby>に<ruby>出して<rt>だして</rt></ruby><ruby>言います<rt>いいます</rt></ruby>。<ruby>安全<rt>あんぜん</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>だけではなく、これもチームワークの<span class="highlight"><ruby>一体感<rt>いったいかん</rt></ruby>を<ruby>高める<rt>たかめる</rt></ruby></span>ために<ruby>行われます<rt>おこなわれます</rt></ruby>。たとえば、<ruby>次<rt>つぎ</rt></ruby>のようなことを、<ruby>唱和<rt>しょうわ</rt></ruby>します。<br>
+        「<span class="highlight">ゼロ<ruby>災<rt>さい</rt></ruby>で<ruby>行こう<rt>いこう</rt></ruby>、ヨシ!!</span>」</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Slogan tentang keselamatan diucapkan sambil <span class="highlight">menunjuk</span> dengan seluruh anggota dan bersuara. Ini bukan hanya konfirmasi keselamatan, tetapi juga dilakukan untuk <span class="highlight">meningkatkan rasa persatuan tim</span>. Contohnya, mengucapkan bersama:<br>
+            "<span class="highlight">Zero-sai de ikō, YOSHI!!</span>" (Ayo menuju nol kecelakaan, YOSHI!!)</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poin 2: KY活動 -->
+<div class="point-card">
+    <div class="pc-head">
+        <span class="pc-num">②</span>
+        <span class="pc-title"><ruby>危険予知活動<rt>きけんよちかつどう</rt></ruby>（KY<ruby>活動<rt>かつどう</rt></ruby>）</span>
+    </div>
+    <div class="jp-block">
+        <p><ruby>全体朝礼<rt>ぜんたいちょうれい</rt></ruby>では、<ruby>作業現場<rt>さぎょうげんば</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>に<ruby>関わる<rt>かかわる</rt></ruby>KY<ruby>活動<rt>かつどう</rt></ruby>が<ruby>行われます<rt>おこなわれます</rt></ruby>が、それぞれの<ruby>職種<rt>しょくしゅ</rt></ruby>においても<ruby>作業開始前<rt>さぎょうかいしまえ</rt></ruby>にKY<ruby>活動<rt>かつどう</rt></ruby>が<ruby>行われます<rt>おこなわれます</rt></ruby>。KY<ruby>活動<rt>かつどう</rt></ruby>は、<ruby>一般的<rt>いっぱんてき</rt></ruby>に<ruby>次<rt>つぎ</rt></ruby>の<ruby>手順<rt>てじゅん</rt></ruby>で<ruby>行われます<rt>おこなわれます</rt></ruby>。</p>
+        <p>【<span class="highlight"><ruby>危険<rt>きけん</rt></ruby>の<ruby>発見<rt>はっけん</rt></ruby></span>】<br>
+        「<span class="highlight"><ruby>危険<rt>きけん</rt></ruby>のポイント</span>」を<ruby>抽出<rt>ちゅうしゅつ</rt></ruby>します。<ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>作業内容<rt>さぎょうないよう</rt></ruby>に対して、<ruby>考えられる<rt>かんがえられる</rt></ruby><ruby>危険<rt>きけん</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>や<ruby>行動<rt>こうどう</rt></ruby>について、<ruby>作業<rt>さぎょう</rt></ruby>ごとに<span class="highlight"><ruby>自由<rt>じゆう</rt></ruby>に<ruby>発言<rt>はつげん</rt></ruby></span>させます。<ruby>指名<rt>しめい</rt></ruby>されて<ruby>発表<rt>はっぴょう</rt></ruby>することもありますが、これは<span class="highlight"><ruby>危ない<rt>あぶない</rt></ruby><ruby>経験<rt>けいけん</rt></ruby>をしたことの<ruby>共有<rt>きょうゆう</rt></ruby></span>と、一人ひとりが<ruby>自分<rt>じぶん</rt></ruby>の<ruby>事<rt>こと</rt></ruby>として<span class="highlight"><ruby>危険<rt>きけん</rt></ruby>に対する<ruby>感受性<rt>かんじゅせい</rt></ruby>を<ruby>高め<rt>たかめ</rt></ruby></span>、<ruby>事故<rt>じこ</rt></ruby>を<ruby>防止<rt>ぼうし</rt></ruby>することが<ruby>目的<rt>もくてき</rt></ruby>です。</p>
+        <p>【<span class="highlight"><ruby>対策<rt>たいさく</rt></ruby>の<ruby>検討<rt>けんとう</rt></ruby></span>】<br>
+        「<ruby>危険<rt>きけん</rt></ruby>のポイント」ごとに<ruby>対策<rt>たいさく</rt></ruby>を<ruby>話し合い<rt>はなしあい</rt></ruby>、<span class="highlight"><ruby>対策<rt>たいさく</rt></ruby>を<ruby>立てます<rt>たてます</rt></ruby></span>。<ruby>対策<rt>たいさく</rt></ruby>が<ruby>決まったら<rt>きまったら</rt></ruby>、<ruby>危険予知活動表<rt>きけんよちかつどうひょう</rt></ruby>に<ruby>書き込みます<rt>かきこみます</rt></ruby>。</p>
+        <p>【<span class="highlight"><ruby>行動目標<rt>こうどうもくひょう</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby></span>】<br>
+        特に<span class="highlight"><ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>事項<rt>じこう</rt></ruby></span>を<ruby>決めて<rt>きめて</rt></ruby>、<ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>とします。</p>
+        <p>【<span class="highlight">かけ<ruby>声<rt>こえ</rt></ruby>をかける</span>】<br>
+        <ruby>決定<rt>けってい</rt></ruby>した<ruby>行動目標<rt>こうどうもくひょう</rt></ruby>について、それを<ruby>書き込んだ<rt>かきこんだ</rt></ruby><span class="highlight">ＫＹボード</span>に<ruby>向かって<rt>むかって</rt></ruby>、<ruby>全員<rt>ぜんいん</rt></ruby>で「<span class="highlight"><ruby>指差呼称<rt>ゆびさしこしょう</rt></ruby></span>」をして、<ruby>次<rt>つぎ</rt></ruby>のように<span class="highlight"><ruby>復唱<rt>ふくしょう</rt></ruby></span>します。<br>
+        「○○○、<span class="highlight">ヨシ！</span>」「<ruby>今日<rt>きょう</rt></ruby>も<ruby>一日<rt>いちにち</rt></ruby><span class="highlight"><ruby>安全作業<rt>あんぜんさぎょう</rt></ruby></span>で<span class="highlight"><ruby>頑張ろう<rt>がんばろう</rt></ruby></span>！・・・<span class="highlight">オウッ！</span>」</p>
+    </div>
+    <button class="trans-toggle" type="button">
+        <span class="t-icon">🇮🇩</span>
+        <span class="t-label">Lihat Arti (インドネシア語訳)</span>
+        <span class="t-arrow">▼</span>
+    </button>
+    <div class="trans-panel">
+        <div class="trans-panel-inner">
+            <span class="id-tag">🇮🇩 INDONESIA</span>
+            <p>Dalam chōrei seluruh tim, KY kegiatan yang berkaitan dengan seluruh lokasi kerja dilakukan, tetapi juga untuk masing-masing jenis pekerjaan, KY dilakukan sebelum mulai bekerja. KY umumnya dilakukan dengan langkah berikut:</p>
+            <p><b>[<span class="highlight">Penemuan Bahaya (危険の発見)</span>]</b><br>
+            "<span class="highlight">Titik-titik bahaya</span>" diekstraksi. Terhadap isi pekerjaan hari itu, kita <span class="highlight">bebas berbicara</span> tentang kondisi atau tindakan berbahaya yang mungkin terjadi untuk setiap pekerjaan. Kadang ditunjuk untuk menyampaikan, tetapi ini bertujuan untuk <span class="highlight">berbagi pengalaman bahaya</span> yang pernah dialami dan <span class="highlight">meningkatkan kepekaan</span> setiap orang terhadap bahaya, serta mencegah kecelakaan.</p>
+            <p><b>[<span class="highlight">Pembahasan Tindakan (対策の検討)</span>]</b><br>
+            Untuk setiap "titik bahaya", diskusikan tindakan dan <span class="highlight">buat rencana tindakan</span>. Setelah tindakan ditentukan, tulis di lembar KY (危険予知活動表).</p>
+            <p><b>[<span class="highlight">Penentuan Tujuan Tindakan (行動目標の決定)</span>]</b><br>
+            Tentukan <span class="highlight">hal-hal penting</span> secara khusus dan jadikan sebagai tujuan hari itu.</p>
+            <p><b>[<span class="highlight">Bersorak (かけ声をかける)</span>]</b><br>
+            Tentang tujuan tindakan yang telah ditentukan, menghadap <span class="highlight">papan KY (ＫＹボード)</span>, semua orang melakukan <span class="highlight"><b>"yubi sashikoshō"</b></span> (menunjuk dan memanggil) dan <span class="highlight">mengulangi</span> seperti berikut:<br>
+            "○○○, <span class="highlight">YOSHI!</span>" (OK!) "<span class="highlight">Kyō mo ichinichi anzen sagyō de ganbarō!</span> ...<span class="highlight">Ō!</span>" (Hari ini juga kerja aman, semangat! ...Oh!)</p>
+        </div>
+    </div>
+</div>
+
+<!-- KYT 4 Steps Visual -->
+<h4><span class="h4-icon">🔄</span>KY 4 <ruby>手順<rt>てじゅん</rt></ruby> (4 Langkah KY)</h4>
+<div class="kyt-grid">
+    <div class="kyt-card">
+        <span class="kyt-num">1</span>
+        <span class="kyt-title"><ruby>危険<rt>きけん</rt></ruby>の<ruby>発見<rt>はっけん</rt></ruby></span>
+        <div class="kyt-id">
+            <b>Penemuan Bahaya</b><br>
+            Temukan titik bahaya dalam pekerjaan
+        </div>
+    </div>
+    <div class="kyt-card">
+        <span class="kyt-num">2</span>
+        <span class="kyt-title"><ruby>対策<rt>たいさく</rt></ruby>の<ruby>検討<rt>けんとう</rt></ruby></span>
+        <div class="kyt-id">
+            <b>Pembahasan Tindakan</b><br>
+            Diskusikan tindakan penanggulangan
+        </div>
+    </div>
+    <div class="kyt-card">
+        <span class="kyt-num">3</span>
+        <span class="kyt-title"><ruby>行動目標<rt>こうどうもくひょう</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby></span>
+        <div class="kyt-id">
+            <b>Penentuan Tujuan Tindakan</b><br>
+            Tentukan target tindakan hari ini
+        </div>
+    </div>
+    <div class="kyt-card">
+        <span class="kyt-num">4</span>
+        <span class="kyt-title">かけ<ruby>声<rt>こえ</rt></ruby>をかける</span>
+        <div class="kyt-id">
+            <b>Bersorak</b><br>
+            Ucapkan bersama dengan 指差呼称 (menunjuk + panggil)
+        </div>
+    </div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kalimat &amp; Kata Kunci</h4>
+<div class="analysis" style="background: var(--analysis-bg); border: 1px solid var(--analysis-border); padding: 15px; border-radius: 8px;">
+<p><span class="keyword"><ruby>安全唱和<rt>あんぜんしょうわ</rt></ruby></span> – Mengucapkan slogan keselamatan bersama-sama.</p>
+<p><span class="keyword">タッチアンドコール</span> – Sentuh dan panggil. Gerakan menunjuk sambil bersuara.</p>
+<p><span class="keyword"><ruby>指差呼称<rt>ゆびさしこしょう</rt></ruby></span> – Menunjuk dan memanggil dengan suara.</p>
+<p><span class="keyword">スローガン</span> – Slogan. Contoh: "ゼロ<ruby>災<rt>さい</rt></ruby>で<ruby>行<rt>い</rt></ruby>こう" (Menuju nol kecelakaan).</p>
+<p><span class="keyword">ゼロ<ruby>災<rt>さい</rt></ruby></span> – Zero accident (nol kecelakaan).</p>
+<p><span class="keyword"><ruby>危険<rt>きけん</rt></ruby>のポイント</span> – Titik-titik bahaya.</p>
+<p><span class="keyword"><ruby>抽出<rt>ちゅうしゅつ</rt></ruby></span> – Mengekstraksi / mengeluarkan (titik bahaya).</p>
+<p><span class="keyword"><ruby>感受性<rt>かんじゅせい</rt></ruby></span> – Kepekaan / sensitivitas.</p>
+<p><span class="keyword"><ruby>対策<rt>たいさく</rt></ruby></span> – Tindakan / langkah penanggulangan.</p>
+<p><span class="keyword"><ruby>行動目標<rt>こうどうもくひょう</rt></ruby></span> – Tujuan tindakan.</p>
+<p><span class="keyword">ＫＹボード</span> – Papan tulis khusus untuk KY.</p>
+<p><span class="keyword"><ruby>復唱<rt>ふくしょう</rt></ruby></span> – Mengulangi (dengan suara).</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kosakata Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>安全唱和</td><td>あんぜんしょうわ</td><td>Mengucapkan slogan keselamatan</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>のスローガンを<ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>唱<rt>とな</rt></ruby>える<span class="id-text">Mengucapkan slogan keselamatan bersama semua orang.</span></div></td></tr>
+<tr><td>タッチアンドコール</td><td>タッチアンドコール</td><td>Touch and call</td><td class="poin-cell"><div class="poin-merged"><ruby>指<rt>ゆび</rt></ruby>さして<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す<ruby>確認<rt>かくにん</rt></ruby><ruby>方法<rt>ほうほう</rt></ruby><span class="id-text">Metode konfirmasi dengan menunjuk dan bersuara.</span></div></td></tr>
+<tr><td>スローガン</td><td>スローガン</td><td>Slogan</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>びかける<ruby>言葉<rt>ことば</rt></ruby><span class="id-text">Kata-kata seruan keselamatan.</span></div></td></tr>
+<tr><td>ゼロ災</td><td>ゼロさい</td><td>Nol kecelakaan</td><td class="poin-cell"><div class="poin-merged"><ruby>事故<rt>じこ</rt></ruby>ゼロを<ruby>目指<rt>めざ</rt></ruby>すこと<span class="id-text">Bertujuan nol kecelakaan.</span></div></td></tr>
+<tr><td>ヨシ</td><td>ヨシ</td><td>"YOSHI!" / OK!</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>したときの<ruby>掛<rt>か</rt></ruby>け<ruby>声<rt>こえ</rt></ruby><span class="id-text">Seruan saat konfirmasi keselamatan.</span></div></td></tr>
+<tr><td>危険のポイント</td><td>きけんのポイント</td><td>Titik bahaya</td><td class="poin-cell"><div class="poin-merged"><ruby>危険<rt>きけん</rt></ruby>な<ruby>箇所<rt>かしょ</rt></ruby><span class="id-text">Bagian/tempat yang berbahaya.</span></div></td></tr>
+<tr><td>抽出</td><td>ちゅうしゅつ</td><td>Mengekstraksi</td><td class="poin-cell"><div class="poin-merged"><ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>すこと<span class="id-text">Mengeluarkan/mengambil.</span></div></td></tr>
+<tr><td>危険な状態</td><td>きけんなじょうたい</td><td>Kondisi berbahaya</td><td class="poin-cell"><div class="poin-merged"><ruby>危険<rt>きけん</rt></ruby>な<ruby>様子<rt>ようす</rt></ruby><span class="id-text">Keadaan yang berbahaya.</span></div></td></tr>
+<tr><td>自由に発言</td><td>じゆうにはつげん</td><td>Bebas berbicara</td><td class="poin-cell"><div class="poin-merged"><ruby>思<rt>おも</rt></ruby>ったことを<ruby>言<rt>い</rt></ruby>う<span class="id-text">Mengatakan apa yang dipikirkan.</span></div></td></tr>
+<tr><td>対策</td><td>たいさく</td><td>Penanggulangan</td><td class="poin-cell"><div class="poin-merged"><ruby>問題<rt>もんだい</rt></ruby>を<ruby>解決<rt>かいけつ</rt></ruby>する<ruby>方法<rt>ほうほう</rt></ruby><span class="id-text">Cara menyelesaikan masalah.</span></div></td></tr>
+<tr><td>行動目標</td><td>こうどうもくひょう</td><td>Tujuan tindakan</td><td class="poin-cell"><div class="poin-merged"><ruby>今日<rt>きょう</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>として<ruby>決<rt>き</rt></ruby>める<span class="id-text">Ditentukan sebagai target hari ini.</span></div></td></tr>
+<tr><td>ＫＹボード</td><td>ＫＹボード</td><td>Papan KY</td><td class="poin-cell"><div class="poin-merged"><ruby>危険予知<rt>きけんよち</rt></ruby>を<ruby>書<rt>か</rt></ruby>く<ruby>板<rt>いた</rt></ruby><span class="id-text">Papan untuk menulis prediksi bahaya.</span></div></td></tr>
+<tr><td>指差呼称</td><td>ゆびさしこしょう</td><td>Menunjuk &amp; memanggil</td><td class="poin-cell"><div class="poin-merged"><ruby>指<rt>ゆび</rt></ruby>さして<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>確認<rt>かくにん</rt></ruby>すること<span class="id-text">Konfirmasi dengan menunjuk dan bersuara.</span></div></td></tr>
+<tr><td>復唱</td><td>ふくしょう</td><td>Mengulangi</td><td class="poin-cell"><div class="poin-merged"><ruby>同<rt>おな</rt></ruby>じ<ruby>言葉<rt>ことば</rt></ruby>を<ruby>繰<rt>く</rt></ruby>り返す<span class="id-text">Mengulang kata yang sama.</span></div></td></tr>
+<tr><td>安全作業</td><td>あんぜんさぎょう</td><td>Pekerjaan aman</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby>すること<span class="id-text">Bekerja dengan aman.</span></div></td></tr>
+<tr><td>オウッ</td><td>オウッ</td><td>"Oh!"</td><td class="poin-cell"><div class="poin-merged"><ruby>最後<rt>さいご</rt></ruby>に<ruby>出<rt>だ</rt></ruby>す<ruby>声<rt>こえ</rt></ruby><span class="id-text">Seruan yang dikeluarkan di akhir.</span></div></td></tr>
+</table>
+</div>
+
+<div class="image-box">
+<span class="img-emoji">📷</span>
+<span class="img-title">タッチアンドコール &amp; KY活動のようす</span>
+Contoh <b>Touch and Call</b>: Para <ruby>作業員<rt>さぎょういん</rt></ruby> mengangkat tangan dan menunjuk bersama.<br>
+Suasana <b>KY<ruby>活動<rt>かつどう</rt></ruby></b>: Para <ruby>作業員<rt>さぎょういん</rt></ruby> berkumpul di depan papan KY sambil menunjuk.
+</div>
+
+</div>
+
+<!-- ==================== RINGKASAN ==================== -->
+<h2><span class="h2-icon">📝</span><span class="h2-text">RINGKASAN MATERI BAB 1 (Summary)</span></h2>
+
+<div class="section-box">
+<div class="table-wrap">
+<table>
+<tr><th>Topik</th><th>Poin Utama</th><th>Kata Kunci (Kana)</th></tr>
+<tr><td>1.1 Teamwork</td><td>Kerja sama tim antar kontraktor spesialis sangat penting. Senior membimbing junior.</td><td>チームワーク、しょくちょう、ぎのうしゃ</td></tr>
+<tr><td>1.2 Struktur</td><td>Ada pola untuk proyek besar (zenekon) dan kecil (kōmuten). Pemberi tugas = 発注者.</td><td>せこうたいせい、はっちゅうしゃ、もとうけ</td></tr>
+<tr><td>1.3 CCUS</td><td>Sistem pencatatan karir &amp; kualifikasi. 3 penilaian: pengalaman, keterampilan, manajemen. Mulai dari Level 1.</td><td>しゅうぎょうにっすう、ほゆうしかく、レベル</td></tr>
+<tr><td>1.4 Salam</td><td>Salam adalah hal paling dasar. Tujuan: cegah kecelakaan &amp; tingkatkan persatuan.</td><td>おはようございます、おつかれさまです、ごあんぜんに</td></tr>
+<tr><td>1.5.1 Chōrei Umum</td><td>6 kegiatan: salam pengawas, radio taisō, konfirmasi pekerjaan, KY, konfirmasi keselamatan, salam mulai.</td><td>ラジオたいそう、きけんよちかつどう、あんぜんじこうのかくにん</td></tr>
+<tr><td>1.5.2 Chōrei per Jenis</td><td>Safety shōwa (touch and call), KY dengan 4 langkah: temukan bahaya → diskusi → tujuan → sorak.</td><td>あんぜんしょうわ、ゆびさしこしょう、きけんのはっけん、たいさくのけんとう</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ==================== DAFTAR KOSAKATA LENGKAP ==================== -->
+<h2><span class="h2-icon">📚</span><span class="h2-text">DAFTAR KOSAKATA LENGKAP (Kotoba) – BAB 1</span></h2>
+
+<div class="section-box">
+<p style="font-size:10.5pt;color:var(--text-secondary);">
+    Semua kosakata penting dari materi yang di-highlight, tersusun untuk memudahkan belajar.<br>
+    <b>Poin Penting</b> berisi kalimat kunci dalam bahasa Jepang (dengan furigana), langsung diikuti artinya dalam bahasa Indonesia, serta <b>kata kunci</b> yang menjadi penanda jawaban saat ujian.
+</p>
+
+<div class="table-wrap">
+<table>
+<tr>
+    <th style="width:4%;">No.</th>
+    <th style="width:14%;">Kosakata</th>
+    <th style="width:11%;">よみかた</th>
+    <th style="width:16%;">Indonesia</th>
+    <th style="width:55%;">Poin Penting (Jepang + Arti + Kata Kunci)</th>
+</tr>
+
+<tr>
+    <td>1</td>
+    <td>あいさつ</td>
+    <td>あいさつ</td>
+    <td>Salam / greeting</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>基本<rt>きほん</rt></ruby>的<ruby>大切<rt>たいせつ</rt></ruby><span class="id-text">Paling dasar dan penting di lapangan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>現場<rt>げんば</rt></ruby></span> <span class="kw-tag"><ruby>基本<rt>きほん</rt></ruby></span> <span class="kw-tag"><ruby>大切<rt>たいせつ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>2</td>
+    <td>安全朝礼</td>
+    <td>あんぜんちょうれい</td>
+    <td>Rapat keselamatan pagi</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する<ruby>朝礼<rt>ちょうれい</rt></ruby><span class="id-text">Rapat pagi untuk memastikan keselamatan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>安全<rt>あんぜん</rt></ruby></span> <span class="kw-tag"><ruby>朝礼<rt>ちょうれい</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>3</td>
+    <td>安全事項の確認</td>
+    <td>あんぜんじこうのかくにん</td>
+    <td>Konfirmasi keselamatan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>朝礼<rt>ちょうれい</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>に2<ruby>人<rt>にん</rt></ruby>1<ruby>組<rt>くみ</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>う<span class="id-text">Dilakukan berpasangan di akhir chōrei.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>最後<rt>さいご</rt></ruby></span> <span class="kw-tag">2<ruby>人<rt>にん</rt></ruby>1<ruby>組<rt>くみ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>4</td>
+    <td>安全唱和</td>
+    <td>あんぜんしょうわ</td>
+    <td>Mengucapkan slogan keselamatan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>指<rt>ゆび</rt></ruby>さしながら<ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す<span class="id-text">Semua orang bersuara sambil menunjuk.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>指<rt>ゆび</rt></ruby>さし</span> <span class="kw-tag"><ruby>全員<rt>ぜんいん</rt></ruby></span> <span class="kw-tag"><ruby>声<rt>こえ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>5</td>
+    <td>一体感</td>
+    <td>いったいかん</td>
+    <td>Rasa persatuan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>一<rt>ひと</rt></ruby>つになった<ruby>感<rt>かん</rt></ruby>じ<span class="id-text">Perasaan semua orang menjadi satu.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>全員<rt>ぜんいん</rt></ruby></span> <span class="kw-tag"><ruby>一<rt>ひと</rt></ruby>つ</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>6</td>
+    <td>請け負う</td>
+    <td>うけおう</td>
+    <td>Menerima kontrak kerja</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>仕事<rt>しごと</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けること<span class="id-text">Menerima pekerjaan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>仕事<rt>しごと</rt></ruby></span> <span class="kw-tag"><ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>ける</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>7</td>
+    <td>おはようございます</td>
+    <td>おはようございます</td>
+    <td>Selamat pagi</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>朝<rt>あさ</rt></ruby>の<ruby>挨拶<rt>あいさつ</rt></ruby><span class="id-text">Salam pada pagi hari.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>朝<rt>あさ</rt></ruby></span> <span class="kw-tag"><ruby>挨拶<rt>あいさつ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>8</td>
+    <td>おつかれさまです</td>
+    <td>おつかれさまです</td>
+    <td>Terima kasih atas kerja keras</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>夕方<rt>ゆうがた</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>の<ruby>後<rt>あと</rt></ruby>の<ruby>挨拶<rt>あいさつ</rt></ruby><span class="id-text">Salam pada sore hari / setelah bekerja.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>夕方<rt>ゆうがた</rt></ruby></span> <span class="kw-tag"><ruby>仕事<rt>しごと</rt></ruby>の<ruby>後<rt>あと</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>9</td>
+    <td>建設キャリアアップシステム</td>
+    <td>けんせつきゃりああっぷしすてむ</td>
+    <td>Sistem Karir Konstruksi</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>技能者<rt>ぎのうしゃ</rt></ruby>の<ruby>実績<rt>じっせき</rt></ruby>を<ruby>登録<rt>とうろく</rt></ruby>する<ruby>仕組<rt>しく</rt></ruby>み<span class="id-text">Sistem untuk mendaftarkan riwayat pekerja.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>技能者<rt>ぎのうしゃ</rt></ruby></span> <span class="kw-tag"><ruby>実績<rt>じっせき</rt></ruby></span> <span class="kw-tag"><ruby>登録<rt>とうろく</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>10</td>
+    <td>現場監督</td>
+    <td>げんばかんとく</td>
+    <td>Pengawas lapangan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>の<ruby>管理<rt>かんり</rt></ruby>をする<ruby>責任者<rt>せきにんしゃ</rt></ruby><span class="id-text">Penanggung jawab pengelolaan lapangan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>現場<rt>げんば</rt></ruby></span> <span class="kw-tag"><ruby>管理<rt>かんり</rt></ruby></span> <span class="kw-tag"><ruby>責任者<rt>せきにんしゃ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>11</td>
+    <td>危険予知活動</td>
+    <td>きけんよちかつどう</td>
+    <td>KY活動 (Aktivitas prediksi bahaya)</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>危険<rt>きけん</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>する<ruby>活動<rt>かつどう</rt></ruby><span class="id-text">Aktivitas untuk memprediksi bahaya.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>危険<rt>きけん</rt></ruby></span> <span class="kw-tag"><ruby>予測<rt>よそく</rt></ruby></span> <span class="kw-tag"><ruby>活動<rt>かつどう</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>12</td>
+    <td>技能者</td>
+    <td>ぎのうしゃ</td>
+    <td>Pekerja terampil</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>労働者<rt>ろうどうしゃ</rt></ruby><span class="id-text">Pekerja yang memiliki keterampilan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>技術<rt>ぎじゅつ</rt></ruby></span> <span class="kw-tag"><ruby>労働者<rt>ろうどうしゃ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>13</td>
+    <td>元請け</td>
+    <td>もとうけ</td>
+    <td>Kontraktor utama</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>施主<rt>せしゅ</rt></ruby>から<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>う<ruby>会社<rt>かいしゃ</rt></ruby><span class="id-text">Perusahaan yang menerima langsung dari pemilik.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>施主<rt>せしゅ</rt></ruby></span> <span class="kw-tag"><ruby>直接<rt>ちょくせつ</rt></ruby></span> <span class="kw-tag"><ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>う</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>14</td>
+    <td>工務店</td>
+    <td>こうむてん</td>
+    <td>Kontraktor kecil</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>住宅<rt>じゅうたく</rt></ruby><ruby>工事<rt>こうじ</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<ruby>店<rt>みせ</rt></ruby><span class="id-text">Usaha yang mengerjakan konstruksi rumah tinggal.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>住宅<rt>じゅうたく</rt></ruby><ruby>工事<rt>こうじ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>15</td>
+    <td>工程</td>
+    <td>こうてい</td>
+    <td>Proses / tahapan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>完成<rt>かんせい</rt></ruby>までにたくさんの<ruby>工程<rt>こうてい</rt></ruby>がある<span class="id-text">Ada banyak tahapan sampai selesai.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>完成<rt>かんせい</rt></ruby></span> <span class="kw-tag">たくさん</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>16</td>
+    <td>行動目標</td>
+    <td>こうどうもくひょう</td>
+    <td>Tujuan tindakan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>今日<rt>きょう</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>として<ruby>決<rt>き</rt></ruby>める<span class="id-text">Ditentukan sebagai target hari ini.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>今日<rt>きょう</rt></ruby></span> <span class="kw-tag"><ruby>目標<rt>もくひょう</rt></ruby></span> <span class="kw-tag"><ruby>決<rt>き</rt></ruby>める</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>17</td>
+    <td>指差呼称</td>
+    <td>ゆびさしこしょう</td>
+    <td>Menunjuk &amp; memanggil</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>指<rt>ゆび</rt></ruby>さして<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>確認<rt>かくにん</rt></ruby>する<span class="id-text">Konfirmasi dengan menunjuk dan bersuara.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>指<rt>ゆび</rt></ruby>さし</span> <span class="kw-tag"><ruby>声<rt>こえ</rt></ruby></span> <span class="kw-tag"><ruby>確認<rt>かくにん</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>18</td>
+    <td>施工体制</td>
+    <td>せこうたいせい</td>
+    <td>Struktur pelaksanaan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>の<ruby>進<rt>すす</rt></ruby>め<ruby>方<rt>かた</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>み<span class="id-text">Sistem cara memajukan pekerjaan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>工事<rt>こうじ</rt></ruby></span> <span class="kw-tag"><ruby>進<rt>すす</rt></ruby>め<ruby>方<rt>かた</rt></ruby></span> <span class="kw-tag"><ruby>仕組<rt>しく</rt></ruby>み</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>19</td>
+    <td>新規入場者</td>
+    <td>しんきにゅうじょうしゃ</td>
+    <td>Pekerja baru</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>今日<rt>きょう</rt></ruby>から<ruby>入<rt>はい</rt></ruby>る<ruby>人<rt>ひと</rt></ruby><span class="id-text">Orang yang masuk mulai hari ini.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>今日<rt>きょう</rt></ruby></span> <span class="kw-tag"><ruby>入<rt>はい</rt></ruby>る</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>20</td>
+    <td>職長</td>
+    <td>しょくちょう</td>
+    <td>Mandor</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>で<ruby>作業員<rt>さぎょういん</rt></ruby>を<ruby>指揮<rt>しき</rt></ruby>する<span class="id-text">Memimpin pekerja di lapangan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>現場<rt>げんば</rt></ruby></span> <span class="kw-tag"><ruby>作業員<rt>さぎょういん</rt></ruby></span> <span class="kw-tag"><ruby>指揮<rt>しき</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>21</td>
+    <td>就業日数</td>
+    <td>しゅうぎょうにっすう</td>
+    <td>Jumlah hari kerja</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>働<rt>はたら</rt></ruby>いた<ruby>日数<rt>にっすう</rt></ruby><span class="id-text">Jumlah hari bekerja.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>働<rt>はたら</rt></ruby>いた</span> <span class="kw-tag"><ruby>日数<rt>にっすう</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>22</td>
+    <td>施主</td>
+    <td>せしゅ</td>
+    <td>Pemilik bangunan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>建物<rt>たてもの</rt></ruby>を<ruby>建<rt>た</rt></ruby>てる<ruby>発注者<rt>はっちゅうしゃ</rt></ruby><span class="id-text">Pemberi tugas yang membangun bangunan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>建物<rt>たてもの</rt></ruby></span> <span class="kw-tag"><ruby>建<rt>た</rt></ruby>てる</span> <span class="kw-tag"><ruby>発注者<rt>はっちゅうしゃ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>23</td>
+    <td>ゼネコン</td>
+    <td>ゼネコン</td>
+    <td>Kontraktor umum</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>一般<rt>いっぱん</rt></ruby>に<ruby>大規模<rt>だいきぼ</rt></ruby><ruby>工事<rt>こうじ</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<span class="id-text">Umumnya mengerjakan konstruksi skala besar.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>大規模<rt>だいきぼ</rt></ruby></span> <span class="kw-tag"><ruby>工事<rt>こうじ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>24</td>
+    <td>ゼロ災</td>
+    <td>ゼロさい</td>
+    <td>Nol kecelakaan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>事故<rt>じこ</rt></ruby>ゼロを<ruby>目指<rt>めざ</rt></ruby>すこと<span class="id-text">Bertujuan nol kecelakaan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>事故<rt>じこ</rt></ruby></span> <span class="kw-tag">ゼロ</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>25</td>
+    <td>専門工事業者</td>
+    <td>せんもんこうじぎょうしゃ</td>
+    <td>Kontraktor spesialis</td>
+    <td class="poin-cell">
+        <div class="poin-merged">ゼネコンから<ruby>仕事<rt>しごと</rt></ruby>を<ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>う<span class="id-text">Menerima pekerjaan dari zenekon.</span></div>
+        <div class="poin-key"><span class="kw-tag">ゼネコン</span> <span class="kw-tag"><ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>う</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>26</td>
+    <td>対策</td>
+    <td>たいさく</td>
+    <td>Penanggulangan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>問題<rt>もんだい</rt></ruby>を<ruby>解決<rt>かいけつ</rt></ruby>する<ruby>方法<rt>ほうほう</rt></ruby><span class="id-text">Cara menyelesaikan masalah.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>問題<rt>もんだい</rt></ruby></span> <span class="kw-tag"><ruby>解決<rt>かいけつ</rt></ruby></span> <span class="kw-tag"><ruby>方法<rt>ほうほう</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>27</td>
+    <td>チームワーク</td>
+    <td>チームワーク</td>
+    <td>Kerja sama tim</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めるために<ruby>最<rt>もっと</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby><span class="id-text">Paling penting untuk memajukan pekerjaan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>工事<rt>こうじ</rt></ruby></span> <span class="kw-tag"><ruby>最<rt>もっと</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>28</td>
+    <td>発注</td>
+    <td>はっちゅう</td>
+    <td>Pemesanan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>業者<rt>ぎょうしゃ</rt></ruby>に<ruby>工事<rt>こうじ</rt></ruby>を<ruby>注文<rt>ちゅうもん</rt></ruby>すること<span class="id-text">Memesan pekerjaan kepada kontraktor.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>業者<rt>ぎょうしゃ</rt></ruby></span> <span class="kw-tag"><ruby>工事<rt>こうじ</rt></ruby></span> <span class="kw-tag"><ruby>注文<rt>ちゅうもん</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>29</td>
+    <td>発注者</td>
+    <td>はっちゅうしゃ</td>
+    <td>Pemberi tugas</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>を<ruby>注文<rt>ちゅうもん</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>や<ruby>会社<rt>かいしゃ</rt></ruby><span class="id-text">Orang atau perusahaan yang memesan pekerjaan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>工事<rt>こうじ</rt></ruby></span> <span class="kw-tag"><ruby>注文<rt>ちゅうもん</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>30</td>
+    <td>ラジオ体操</td>
+    <td>ラジオたいそう</td>
+    <td>Senam radio</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>体<rt>からだ</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かす<ruby>準備運動<rt>じゅんびうんどう</rt></ruby><span class="id-text">Pemanasan untuk menggerakkan tubuh.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>体<rt>からだ</rt></ruby></span> <span class="kw-tag"><ruby>準備運動<rt>じゅんびうんどう</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>31</td>
+    <td>レベル</td>
+    <td>レベル</td>
+    <td>Level</td>
+    <td class="poin-cell">
+        <div class="poin-merged">レベル1からスタートする<span class="id-text">Mulai dari Level 1.</span></div>
+        <div class="poin-key"><span class="kw-tag">レベル1</span> <span class="kw-tag">スタート</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>32</td>
+    <td>ご安全に</td>
+    <td>ごあんぜんに</td>
+    <td>Semoga selamat!</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>を<ruby>祈<rt>いの</rt></ruby>る<ruby>言葉<rt>ことば</rt></ruby><span class="id-text">Kata-kata doa untuk keselamatan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>安全<rt>あんぜん</rt></ruby></span> <span class="kw-tag"><ruby>祈<rt>いの</rt></ruby>る</span> <span class="kw-tag"><ruby>言葉<rt>ことば</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>33</td>
+    <td>朝礼</td>
+    <td>ちょうれい</td>
+    <td>Rapat pagi</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>毎朝<rt>まいあさ</rt></ruby><ruby>行<rt>おこな</rt></ruby>われる<ruby>集合<rt>しゅうごう</rt></ruby><span class="id-text">Pertemuan yang dilakukan setiap pagi.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>毎朝<rt>まいあさ</rt></ruby></span> <span class="kw-tag"><ruby>集合<rt>しゅうごう</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>34</td>
+    <td>全体朝礼</td>
+    <td>ぜんたいちょうれい</td>
+    <td>Rapat seluruh tim</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まる<ruby>朝礼<rt>ちょうれい</rt></ruby><span class="id-text">Chōrei di mana semua orang berkumpul.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>全員<rt>ぜんいん</rt></ruby></span> <span class="kw-tag"><ruby>集<rt>あつ</rt></ruby>まる</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>35</td>
+    <td>職種ごと</td>
+    <td>しょくしゅごと</td>
+    <td>Per jenis pekerjaan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>職種<rt>しょくしゅ</rt></ruby>ごとに<ruby>分<rt>わ</rt></ruby>かれて<ruby>行<rt>おこな</rt></ruby>う<span class="id-text">Dilakukan dengan dibagi per jenis pekerjaan.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>分<rt>わ</rt></ruby>かれて</span> <span class="kw-tag"><ruby>行<rt>おこな</rt></ruby>う</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>36</td>
+    <td>危険のポイント</td>
+    <td>きけんのポイント</td>
+    <td>Titik bahaya</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>危険<rt>きけん</rt></ruby>な<ruby>箇所<rt>かしょ</rt></ruby><span class="id-text">Bagian/tempat yang berbahaya.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>危険<rt>きけん</rt></ruby></span> <span class="kw-tag"><ruby>箇所<rt>かしょ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>37</td>
+    <td>KYボード</td>
+    <td>ＫＹボード</td>
+    <td>Papan KY</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>危険予知<rt>きけんよち</rt></ruby>を<ruby>書<rt>か</rt></ruby>く<ruby>板<rt>いた</rt></ruby><span class="id-text">Papan untuk menulis prediksi bahaya.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>危険予知<rt>きけんよち</rt></ruby></span> <span class="kw-tag"><ruby>書<rt>か</rt></ruby>く</span> <span class="kw-tag"><ruby>板<rt>いた</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>38</td>
+    <td>復唱</td>
+    <td>ふくしょう</td>
+    <td>Mengulangi</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>同<rt>おな</rt></ruby>じ<ruby>言葉<rt>ことば</rt></ruby>を<ruby>繰<rt>く</rt></ruby>り返す<span class="id-text">Mengulang kata yang sama.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>同<rt>おな</rt></ruby>じ</span> <span class="kw-tag"><ruby>言葉<rt>ことば</rt></ruby></span> <span class="kw-tag"><ruby>繰<rt>く</rt></ruby>り返す</span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>39</td>
+    <td>ゼロ災で行こう</td>
+    <td>ゼロさいでいこう</td>
+    <td>Ayo menuju nol kecelakaan</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>皆<rt>みな</rt></ruby>で<ruby>出<rt>だ</rt></ruby>す<ruby>掛<rt>か</rt></ruby>け<ruby>声<rt>こえ</rt></ruby><span class="id-text">Sorakan yang dikeluarkan semua orang.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>皆<rt>みな</rt></ruby></span> <span class="kw-tag"><ruby>掛<rt>か</rt></ruby>け<ruby>声<rt>こえ</rt></ruby></span></div>
+    </td>
+</tr>
+
+<tr>
+    <td>40</td>
+    <td>安全作業</td>
+    <td>あんぜんさぎょう</td>
+    <td>Pekerjaan aman</td>
+    <td class="poin-cell">
+        <div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby>すること<span class="id-text">Bekerja dengan aman.</span></div>
+        <div class="poin-key"><span class="kw-tag"><ruby>安全<rt>あんぜん</rt></ruby></span> <span class="kw-tag"><ruby>作業<rt>さぎょう</rt></ruby></span></div>
+    </td>
+</tr>
+
+</table>
+</div>
+</div>
+
+<!-- ==================== TIPS UJIAN ==================== -->
+<h2><span class="h2-icon">🎯</span><span class="h2-text">TIPS MENGHADAPI UJIAN SSW KENSETSU</span></h2>
+
+<div class="section-box">
+<ul>
+<li><b>Fokus pada あいさつ (aisatsu)</b>: "<ruby>朝<rt>あさ</rt></ruby>は おはようございます" (pagi), "<ruby>夕方<rt>ゆうがた</rt></ruby>は おつかれさまです" (sore), "<ruby>ご安全<rt>ごあんぜん</rt></ruby>に" (khas konstruksi) – sering muncul di soal.</li>
+<li><b>CCUS Level</b>: Level 1 (<ruby>白<rt>しろ</rt></ruby>, pemula), Level 2 (<ruby>青<rt>あお</rt></ruby>, 645 <ruby>日<rt>にち</rt></ruby>), Level 3 (<ruby>銀<rt>ぎん</rt></ruby>, mandor), Level 4 (<ruby>金<rt>きん</rt></ruby>, manajemen).</li>
+<li><b>Urutan Chōrei</b>: ①Salam pengawas → ②Radio taisō → ③Konfirmasi pekerjaan → ④KY → ⑤Konfirmasi keselamatan → ⑥Salam &amp; mulai kerja.</li>
+<li><b>KY 4 Langkah</b>: ①Temukan bahaya (<ruby>危険<rt>きけん</rt></ruby>の<ruby>発見<rt>はっけん</rt></ruby>) → ②Diskusi tindakan (<ruby>対策<rt>たいさく</rt></ruby>の<ruby>検討<rt>けんとう</rt></ruby>) → ③Tentukan tujuan (<ruby>行動目標<rt>こうどうもくひょう</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby>) → ④Bersorak (かけ<ruby>声<rt>こえ</rt></ruby>をかける).</li>
+<li><b><ruby>安全確認<rt>あんぜんかくにん</rt></ruby></b>: "<ruby>右<rt>みぎ</rt></ruby>はよ、<ruby>左<rt>ひだり</rt></ruby>はよ..." – hafalkan urutannya!</li>
+</ul>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+    <p style="font-weight: 700; color: var(--text); font-size: 11pt; letter-spacing: 1px; margin: 0 0 6px 0;">
+        ⚡ REY KENSETSU – LIFELINE ⚡
+    </p>
+    <p style="font-size: 10pt; color: var(--text); margin: 0 0 4px 0;">
+        Disusun khusus oleh <b>Rey</b> untuk pendalaman materi <b>SSW Kensetsu Bab 1</b><br>
+        Referensi belajar mandiri – fokus pada keselamatan dan budaya kerja Jepang
+    </p>
+    <p style="font-size: 10pt; color: var(--h4-color); margin: 0 0 4px 0;">
+        📱 Ikuti kami di Instagram: 
+        <a href="https://instagram.com/san.aelah" target="_blank" rel="noopener noreferrer" style="color: var(--h4-color); text-decoration: none; font-weight: 700;">
+            <b>@san.aelah</b>
+        </a>
+    </p>
+    <p style="font-size: 9pt; color: var(--text-secondary); margin: 5px 0 0 0;">
+        <ruby>年<rt>とし</rt></ruby>2026 – <ruby>安全第一<rt>あんぜんだいいち</rt></ruby>！ (Utamakan Keselamatan!) 🦺
+    </p>
+</div>
+
+</div><!-- /.container -->
+
+<script>
+    (function () {
+        var toggle = document.getElementById('themeToggle');
+        var icon = document.getElementById('themeIcon');
+        var root = document.documentElement;
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                root.setAttribute('data-theme', 'dark');
+                icon.textContent = '☀️';
+                toggle.setAttribute('aria-label', 'Switch to light mode');
+                toggle.setAttribute('title', 'Mode Terang');
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', '#0b1220');
+            } else {
+                root.removeAttribute('data-theme');
+                icon.textContent = '🌙';
+                toggle.setAttribute('aria-label', 'Switch to dark mode');
+                toggle.setAttribute('title', 'Mode Gelap');
+                var meta2 = document.querySelector('meta[name="theme-color"]');
+                if (meta2) meta2.setAttribute('content', '#0f172a');
+            }
+        }
+
+        var currentTheme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(currentTheme);
+
+        toggle.addEventListener('click', function () {
+            var isDark = root.getAttribute('data-theme') === 'dark';
+            var newTheme = isDark ? 'light' : 'dark';
+            applyTheme(newTheme);
+            try { localStorage.setItem('ssw-theme-bab1', newTheme); } catch (e) {}
+        });
+    })();
+
+    // Toggle untuk setiap tombol dropdown arti
+    (function () {
+        document.querySelectorAll('.trans-toggle').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var panel = btn.nextElementSibling;
+                if (!panel || !panel.classList.contains('trans-panel')) return;
+                var isOpen = panel.classList.contains('open');
+                if (isOpen) {
+                    panel.classList.remove('open');
+                    btn.classList.remove('open');
+                    btn.querySelector('.t-label').textContent = 'Lihat Arti (インドネシア語訳)';
+                    btn.querySelector('.t-icon').textContent = '🇮🇩';
+                } else {
+                    panel.classList.add('open');
+                    btn.classList.add('open');
+                    btn.querySelector('.t-label').textContent = 'Tutup Arti (閉じる)';
+                    btn.querySelector('.t-icon').textContent = '📖';
+                }
+            });
+        });
+    })();
+
+    (function () {
+        function wrapTables() {
+            document.querySelectorAll('table').forEach(function (t) {
+                if (!t.parentElement.classList.contains('table-wrap')) {
+                    var wrap = document.createElement('div');
+                    wrap.className = 'table-wrap';
+                    t.parentNode.insertBefore(wrap, t);
+                    wrap.appendChild(t);
+                }
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', wrapTables);
+        } else {
+            wrapTables();
+        }
+    })();
+
+    (function () {
+        function buildTOC() {
+            var tocList = document.getElementById('tocList');
+            if (!tocList) return;
+
+            var headings = document.querySelectorAll('h2, h3');
+            headings.forEach(function (h, i) {
+                var id = 'section-' + i;
+                h.id = id;
+
+                var icon = h.querySelector('.h2-icon, .h3-icon');
+                var iconText = icon ? icon.textContent : '📄';
+
+                var text = h.querySelector('.h2-text') ?
+                    h.querySelector('.h2-text').textContent.trim().replace(/\s+/g, ' ') :
+                    h.textContent.trim().replace(/\s+/g, ' ');
+
+                if (text.length > 50) text = text.substring(0, 50) + '…';
+
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + id;
+                a.innerHTML = '<span class="toc-icon">' + iconText + '</span>' + text;
+                if (h.tagName === 'H3') {
+                    a.style.paddingLeft = '26px';
+                    a.style.fontSize = '9.5pt';
+                }
+                a.addEventListener('click', function () {
+                    document.getElementById('tocPanel').classList.remove('open');
+                });
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', buildTOC);
+        } else {
+            buildTOC();
+        }
+    })();
+
+    (function () {
+        var tocToggle = document.getElementById('tocToggle');
+        var tocPanel = document.getElementById('tocPanel');
+        if (tocToggle && tocPanel) {
+            tocToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                tocPanel.classList.toggle('open');
+            });
+            document.addEventListener('click', function (e) {
+                if (!tocPanel.contains(e.target) && e.target !== tocToggle) {
+                    tocPanel.classList.remove('open');
+                }
+            });
+        }
+    })();
+
+    (function () {
+        var backTop = document.getElementById('backTop');
+        if (!backTop) return;
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 400) {
+                backTop.classList.add('visible');
+            } else {
+                backTop.classList.remove('visible');
+            }
+        });
+        backTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    })();
+
+    (function () {
+        var bar = document.getElementById('progressBar');
+        if (!bar) return;
+        function updateProgress() {
+            var scrollTop = window.scrollY;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            bar.style.width = progress + '%';
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        updateProgress();
+    })();
+</script>
+
+</body>
+</html>

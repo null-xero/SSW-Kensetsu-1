@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>SSW Kensetsu Bab 2 - Lifeline (法令)</title>
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('ssw-theme-bab2');
+                if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+    <style>
+        @page { size: A4; margin: 15mm 15mm 20mm 15mm; }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+        /* ===================== THEME VARIABLES ===================== */
+        :root {
+            --bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+
+            --section-bg: #ffffff;
+            --section-border: #e2e8f0;
+
+            --jp-bg: #fffbea;
+            --jp-border: #f59e0b;
+            --id-bg: #f0fdf4;
+            --id-border: #22c55e;
+            --analysis-bg: #eff6ff;
+            --analysis-border: #bfdbfe;
+
+            --table-th-bg: #0f172a;
+            --table-th-color: #ffffff;
+            --table-border: #cbd5e1;
+            --table-td-border: #e2e8f0;
+            --table-even-bg: #f8fafc;
+            --table-hover-bg: #f1f5f9;
+
+            --highlight-bg: #ffff00;
+            --highlight-text: #0f172a;
+
+            --keyword-bg: #fee2e2;
+            --keyword-color: #b91c1c;
+
+            --image-box-bg: #f8fafc;
+            --image-box-border: #94a3b8;
+            --image-box-text: #475569;
+
+            --note-bg: #fdf2e9;
+            --note-border: #e67e22;
+
+            --h1-from: #0f172a;
+            --h1-to: #1e3a8a;
+            --h2-bg: #1e3a8a;
+            --h2-border: #3b82f6;
+            --h3-bg: #0d9488;
+            --h3-border: #14b8a6;
+            --h4-color: #1e3a8a;
+            --h4-border: #cbd5e1;
+
+            --poin-jp-bg: #fffbea;
+            --poin-jp-border: #f59e0b;
+            --poin-id-bg: #f0fdf4;
+            --poin-id-border: #22c55e;
+            --poin-id-color: #14532d;
+
+            --kw-tag-bg: #fee2e2;
+            --kw-tag-color: #b91c1c;
+            --kw-tag-border: #fecaca;
+
+            --rt-default: #1e40af;
+            --rt-header: #fde047;
+            --rt-highlight: #7f1d1d;
+            --rt-keyword: #7f1d1d;
+            --rt-analysis: #1e3a8a;
+            --rt-footer: #1e40af;
+
+            --toggle-bg: #1e3a8a;
+            --toggle-color: #ffffff;
+            --toggle-shadow: rgba(0,0,0,0.25);
+
+            --warn-bg: #fef2f2;
+            --warn-border: #ef4444;
+            --warn-text: #991b1b;
+            --info-bg: #eff6ff;
+            --info-border: #3b82f6;
+            --info-text: #1e40af;
+            --danger-color: #b91c1c;
+            --success-color: #15803d;
+
+            --card-shadow: 0 4px 16px rgba(15,23,42,0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1220;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+
+            --section-bg: #131c2e;
+            --section-border: #2a3855;
+
+            --jp-bg: #1e1a12;
+            --jp-border: #d97706;
+            --id-bg: #052e16;
+            --id-border: #16a34a;
+            --analysis-bg: #14213d;
+            --analysis-border: #1e40af;
+
+            --table-th-bg: #020617;
+            --table-th-color: #f8fafc;
+            --table-border: #2a3855;
+            --table-td-border: #2a3855;
+            --table-even-bg: #182238;
+            --table-hover-bg: #223052;
+
+            --highlight-bg: #facc15;
+            --highlight-text: #0f172a;
+
+            --keyword-bg: #7f1d1d;
+            --keyword-color: #fecaca;
+
+            --image-box-bg: #182238;
+            --image-box-border: #475569;
+            --image-box-text: #cbd5e1;
+
+            --note-bg: #3b2208;
+            --note-border: #d97706;
+
+            --h1-from: #020617;
+            --h1-to: #1e3a8a;
+            --h2-bg: #1e3a8a;
+            --h2-border: #3b82f6;
+            --h3-bg: #0f766e;
+            --h3-border: #14b8a6;
+            --h4-color: #93c5fd;
+            --h4-border: #2a3855;
+
+            --poin-jp-bg: #1e1a12;
+            --poin-jp-border: #d97706;
+            --poin-id-bg: #052e16;
+            --poin-id-border: #16a34a;
+            --poin-id-color: #bbf7d0;
+
+            --kw-tag-bg: #7f1d1d;
+            --kw-tag-color: #fecaca;
+            --kw-tag-border: #991b1b;
+
+            --rt-default: #93c5fd;
+            --rt-header: #fde047;
+            --rt-highlight: #7f1d1d;
+            --rt-keyword: #fecaca;
+            --rt-analysis: #93c5fd;
+            --rt-footer: #93c5fd;
+
+            --toggle-bg: #fde047;
+            --toggle-color: #0f172a;
+            --toggle-shadow: rgba(0,0,0,0.5);
+
+            --warn-bg: #3b0a0a;
+            --warn-border: #ef4444;
+            --warn-text: #fecaca;
+            --info-bg: #14213d;
+            --info-border: #3b82f6;
+            --info-text: #bfdbfe;
+            --danger-color: #fca5a5;
+            --success-color: #86efac;
+
+            --card-shadow: 0 4px 16px rgba(0,0,0,0.35);
+        }
+
+        /* ===================== BASE ===================== */
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body {
+            font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Segoe UI', 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            font-size: 12pt;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            -webkit-text-size-adjust: 100%;
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 72px 20px 20px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, var(--h1-from), var(--h1-to));
+            color: #ffffff;
+            padding: 22px 20px;
+            border-radius: 12px;
+            font-size: 22pt;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px var(--toggle-shadow);
+            page-break-after: avoid;
+            line-height: 1.4;
+            position: relative;
+            overflow: hidden;
+            word-break: break-word;
+        }
+        h1::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+            animation: h1Shine 8s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes h1Shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h2 {
+            background: var(--h2-bg);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-top: 34px;
+            font-size: 16pt;
+            font-weight: 800;
+            border-left: 8px solid var(--h2-border);
+            page-break-after: avoid;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 3px 12px rgba(30,58,138,0.25);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            word-break: break-word;
+        }
+        h2:hover { transform: translateX(4px); }
+        h2 .h2-icon {
+            font-size: 20pt;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+            flex-shrink: 0;
+        }
+        h2 .h2-text { flex: 1; }
+
+        h3 {
+            background: var(--h3-bg);
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 13pt;
+            font-weight: 800;
+            margin-top: 28px;
+            border-left: 6px solid var(--h3-border);
+            page-break-after: avoid;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(13,148,136,0.22);
+            word-break: break-word;
+        }
+        h3 .h3-icon { font-size: 15pt; flex-shrink: 0; }
+
+        h4 {
+            color: var(--h4-color);
+            font-size: 12pt;
+            font-weight: 700;
+            margin-top: 22px;
+            border-bottom: 2px solid var(--h4-border);
+            padding-bottom: 6px;
+            page-break-after: avoid;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        h4 .h4-icon { font-size: 14pt; }
+
+        .section-box {
+            background: var(--section-bg);
+            border: 1px solid var(--section-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: var(--card-shadow);
+            page-break-inside: avoid;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* ===================== JP / ID DROPDOWN ===================== */
+        .trans-block {
+            margin: 14px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--jp-border);
+            background: var(--jp-bg);
+            box-shadow: 0 2px 10px rgba(245,158,11,0.12);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .trans-block:hover {
+            box-shadow: 0 6px 20px rgba(245,158,11,0.22);
+        }
+        .trans-block.open {
+            border-color: var(--id-border);
+            box-shadow: 0 6px 20px rgba(34,197,94,0.22);
+        }
+
+        .trans-jp {
+            padding: 14px 16px;
+            font-size: 12pt;
+            line-height: 2.2;
+            background: var(--jp-bg);
+            border-left: 5px solid var(--jp-border);
+            transition: background-color 0.3s ease;
+        }
+        .trans-jp p { margin: 6px 0; }
+        .trans-jp ul { margin: 8px 0 8px 0; padding-left: 22px; }
+        .trans-jp li { margin-bottom: 5px; }
+
+        .trans-toggle {
+            width: 100%;
+            padding: 11px 16px;
+            background: linear-gradient(90deg, var(--jp-border), #ea580c);
+            color: #ffffff;
+            border: none;
+            font-family: inherit;
+            font-size: 10.5pt;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+            transition: filter 0.2s ease, transform 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .trans-toggle:hover { filter: brightness(1.1); }
+        .trans-toggle:active { transform: scale(0.99); }
+        .trans-toggle .t-icon { font-size: 13pt; }
+        .trans-toggle .t-label { flex: 1; text-align: left; }
+        .trans-toggle .t-arrow {
+            font-size: 11pt;
+            transition: transform 0.4s ease;
+        }
+        .trans-toggle.open .t-arrow { transform: rotate(180deg); }
+
+        .trans-panel {
+            max-height: 0;
+            overflow: hidden;
+            background: var(--id-bg);
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .trans-panel.open { max-height: 3000px; }
+        .trans-panel-inner {
+            padding: 14px 16px;
+            font-size: 11pt;
+            line-height: 1.9;
+            color: var(--text);
+            border-left: 5px solid var(--id-border);
+        }
+        .trans-panel-inner p { margin: 6px 0; }
+        .trans-panel-inner ul { padding-left: 22px; margin: 8px 0; }
+        .trans-panel-inner li { margin-bottom: 5px; }
+        .trans-panel-inner .id-tag {
+            display: inline-block;
+            background: var(--id-border);
+            color: #ffffff;
+            font-size: 8.5pt;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-right: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===================== KEYWORD / HIGHLIGHT ===================== */
+        .keyword {
+            color: var(--keyword-color);
+            font-weight: 800;
+            background: var(--keyword-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11pt;
+        }
+        .highlight {
+            background-color: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 2px 4px;
+            border-radius: 2px;
+            font-weight: 700;
+        }
+
+        /* ===================== TABLES ===================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border: 1px solid var(--table-border);
+            border-radius: 6px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        th {
+            background: var(--table-th-bg);
+            color: var(--table-th-color);
+            padding: 10px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 10pt;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        td {
+            border-bottom: 1px solid var(--table-td-border);
+            padding: 10px;
+            font-size: 10.5pt;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: var(--table-even-bg); }
+        tr:hover { background: var(--table-hover-bg); }
+
+        /* ===== KOLOM よみかた: 1 BARIS & BISA DI-SCROLL HORIZONTAL ===== */
+        .table-wrap table th:nth-child(2),
+        .table-wrap table td:nth-child(2) {
+            white-space: nowrap;
+            min-width: 110px;
+        }
+        .table-wrap table th:nth-child(1),
+        .table-wrap table td:nth-child(1) {
+            white-space: nowrap;
+        }
+
+        /* ===================== FURIGANA ===================== */
+        ruby { ruby-align: center; }
+        rt {
+            font-size: 0.55em;
+            color: var(--rt-default);
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+        h1 rt, h2 rt, h3 rt { color: var(--rt-header); }
+        .highlight rt { color: var(--rt-highlight); }
+        th rt { color: var(--rt-header); }
+        .keyword rt { color: var(--rt-keyword); }
+        .analysis rt { color: var(--rt-analysis); }
+        .footer rt { color: var(--rt-footer); }
+        .trans-jp rt { color: var(--rt-default); }
+
+        .image-box {
+            text-align: center;
+            background: var(--image-box-bg);
+            border: 2px dashed var(--image-box-border);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: var(--image-box-text);
+            font-weight: 600;
+            page-break-inside: avoid;
+            transition: background-color 0.3s ease;
+        }
+        .note {
+            background: var(--note-bg);
+            border-left: 5px solid var(--note-border);
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 11pt;
+        }
+        .warn {
+            background: var(--warn-bg);
+            border-left: 5px solid var(--warn-border);
+            padding: 12px 14px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 11pt;
+            color: var(--warn-text);
+        }
+        .info {
+            background: var(--info-bg);
+            border-left: 5px solid var(--info-border);
+            padding: 12px 14px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 11pt;
+            color: var(--info-text);
+        }
+        p { margin-bottom: 10px; text-align: justify; }
+        ul { padding-left: 20px; font-size: 11pt; }
+        ol { padding-left: 22px; font-size: 11pt; }
+        li { margin-bottom: 6px; }
+
+        /* ===================== POIN PENTING ===================== */
+        .poin-cell { padding: 8px !important; }
+        .poin-merged {
+            background: var(--poin-jp-bg);
+            border-left: 3px solid var(--poin-jp-border);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 10pt;
+            line-height: 2.0;
+            margin-bottom: 4px;
+        }
+        .poin-merged .id-text {
+            display: block;
+            color: var(--poin-id-color);
+            background: var(--poin-id-bg);
+            border-left: 3px solid var(--poin-id-border);
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-size: 9.5pt;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        .poin-merged .id-text rt { color: var(--rt-default); }
+        .poin-key {
+            font-size: 9pt;
+            line-height: 1.6;
+        }
+        .kw-tag {
+            display: inline-block;
+            background: var(--kw-tag-bg);
+            color: var(--kw-tag-color);
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin: 2px 3px 2px 0;
+            border: 1px solid var(--kw-tag-border);
+            font-size: 9pt;
+        }
+        .kw-tag rt { color: var(--rt-keyword); }
+
+        /* ===================== FOOTER ===================== */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid var(--section-border);
+            padding-top: 15px;
+            width: 100%;
+        }
+        .footer p { text-align: center; margin: 4px 0; }
+        .footer a { color: var(--h4-color); text-decoration: none; font-weight: 700; transition: color 0.2s; }
+        .footer a:hover { color: #3b82f6; text-decoration: underline; }
+        .footer rt { color: var(--rt-footer); }
+
+        /* ===================== TABLE WRAPPER ===================== */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 15px 0;
+            border-radius: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--h3-border) transparent;
+        }
+        .table-wrap::-webkit-scrollbar { height: 8px; }
+        .table-wrap::-webkit-scrollbar-track {
+            background: var(--table-even-bg);
+            border-radius: 4px;
+        }
+        .table-wrap::-webkit-scrollbar-thumb {
+            background: var(--h3-border);
+            border-radius: 4px;
+        }
+        .table-wrap::-webkit-scrollbar-thumb:hover { background: var(--h3-bg); }
+        .table-wrap table { margin: 0; min-width: 100%; }
+
+        /* ============================================================
+           FLOATING BUTTONS (FIXED FOR MOBILE)
+           ============================================================ */
+        .theme-toggle,
+        .toc-toggle {
+            position: fixed;
+            z-index: 9999;
+            background: var(--toggle-bg);
+            color: var(--toggle-color);
+            border: 2px solid rgba(255,255,255,0.18);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 3px 12px var(--toggle-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+            padding: 0;
+            line-height: 1;
+            -webkit-tap-highlight-color: transparent;
+
+            /* === AUTO SIZE: mengecil otomatis di HP, maksimal 48px di desktop === */
+            width: clamp(34px, 9vw, 48px);
+            height: clamp(34px, 9vw, 48px);
+            font-size: clamp(13px, 3.4vw, 20px);
+
+            /* === POSISI AMAN (anti-notch) === */
+            top: max(8px, env(safe-area-inset-top, 0px));
+        }
+
+        .theme-toggle {
+            right: max(8px, env(safe-area-inset-right, 0px));
+        }
+
+        .toc-toggle {
+            right: max(50px, calc(env(safe-area-inset-right, 0px) + 42px));
+        }
+
+        .theme-toggle:hover { transform: scale(1.1) rotate(8deg); }
+        .theme-toggle:active { transform: scale(0.95); }
+        .toc-toggle:hover { transform: scale(1.1); }
+        .toc-toggle:active { transform: scale(0.95); }
+        .theme-toggle .icon,
+        .toc-toggle .icon { pointer-events: none; }
+
+        /* ===================== FLOATING TOC PANEL ===================== */
+        .toc-panel {
+            position: fixed;
+            z-index: 9998;
+            background: var(--section-bg);
+            border: 2px solid var(--section-border);
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-12px) scale(0.98);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+
+            /* Posisi panel: di bawah tombol */
+            top: max(56px, calc(env(safe-area-inset-top, 0px) + 48px));
+            left: 12px;
+            right: 12px;
+            max-width: 360px;
+            margin-left: auto;
+            max-height: 70vh;
+        }
+        .toc-panel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .toc-header {
+            background: linear-gradient(135deg, var(--h1-from), var(--h1-to));
+            color: #ffffff;
+            padding: 12px 16px;
+            font-weight: 800;
+            font-size: 11pt;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toc-list {
+            list-style: none;
+            padding: 8px;
+            margin: 0;
+            max-height: calc(70vh - 48px);
+            overflow-y: auto;
+        }
+        .toc-list li { margin: 0; }
+        .toc-list a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 10pt;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+            font-weight: 600;
+            word-break: break-word;
+        }
+        .toc-list a:hover {
+            background: var(--table-hover-bg);
+            color: var(--h4-color);
+            padding-left: 18px;
+        }
+        .toc-list a .toc-icon {
+            margin-right: 6px;
+            display: inline-block;
+            width: 18px;
+        }
+
+        /* ===================== BACK TO TOP ===================== */
+        .back-top {
+            position: fixed;
+            z-index: 9997;
+            border-radius: 50%;
+            background: var(--h3-bg);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(13,148,136,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+
+            bottom: max(16px, env(safe-area-inset-bottom, 0px));
+            right: max(16px, env(safe-area-inset-right, 0px));
+            width: clamp(38px, 10vw, 48px);
+            height: clamp(38px, 10vw, 48px);
+            font-size: clamp(15px, 4vw, 20px);
+        }
+        .back-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-top:hover { transform: translateY(-3px) scale(1.05); }
+
+        /* ===================== READING PROGRESS ===================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #14b8a6, #f59e0b);
+            width: 0%;
+            z-index: 10000;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(59,130,246,0.5);
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media screen and (max-width: 900px) {
+            .container { padding: 64px 14px 14px 14px; }
+            h1 { font-size: 18pt; padding: 18px; }
+            h2 { font-size: 14pt; padding: 11px 16px; }
+            h3 { font-size: 12pt; padding: 9px 14px; }
+            .section-box { padding: 14px; }
+            .trans-jp { padding: 12px; font-size: 11.5pt; line-height: 2.1; }
+            .trans-panel-inner { font-size: 10.5pt; }
+            th, td { padding: 8px; font-size: 9.5pt; }
+        }
+
+        @media screen and (max-width: 640px) {
+            body { font-size: 11pt; line-height: 1.75; }
+            .container { padding: 58px 10px 10px 10px; }
+            h1 { font-size: 15pt; padding: 14px 10px; border-radius: 10px; }
+            h1 span { font-size: 11pt !important; }
+            h2 { font-size: 12.5pt; padding: 10px 12px; border-left-width: 6px; gap: 8px; }
+            h2 .h2-icon { font-size: 16pt; }
+            h3 { font-size: 11pt; padding: 8px 12px; border-left-width: 4px; margin-top: 18px; gap: 6px; }
+            h3 .h3-icon { font-size: 13pt; }
+            h4 { font-size: 11pt; }
+            .section-box { padding: 10px; border-radius: 10px; }
+            .trans-jp { padding: 10px; font-size: 11pt; line-height: 2; }
+            .trans-panel-inner { font-size: 10pt; padding: 12px; }
+            .trans-toggle { font-size: 10pt; padding: 10px 12px; }
+            .keyword { font-size: 10pt; }
+            th, td { padding: 6px; font-size: 9pt; }
+            th { font-size: 8.5pt; }
+            .poin-merged { font-size: 9.5pt; padding: 5px 8px; }
+            .poin-merged .id-text { font-size: 9pt; padding: 3px 6px; }
+            .kw-tag { font-size: 8pt; padding: 1px 6px; }
+            .image-box { padding: 14px; font-size: 10pt; }
+            ul, ol { font-size: 10pt; padding-left: 18px; }
+            .toc-list a { padding: 7px 10px; font-size: 9.5pt; }
+        }
+
+        @media screen and (max-width: 400px) {
+            body { font-size: 10.5pt; }
+            h1 { font-size: 13.5pt; }
+            h2 { font-size: 11.5pt; }
+            h3 { font-size: 10.5pt; }
+            .trans-jp { font-size: 10.5pt; }
+            th, td { font-size: 8.5pt; padding: 5px; }
+            .container { padding: 54px 8px 8px 8px; }
+        }
+
+        /* ===================== PRINT ===================== */
+        @media print {
+            body { font-size: 11pt; background: #fff !important; color: #000 !important; }
+            .container { padding: 0; max-width: 100%; }
+            .section-box { box-shadow: none; border: 1px solid #ddd; }
+            h1 { box-shadow: none; }
+            .footer a { color: #1e3a8a; text-decoration: none; }
+            .theme-toggle, .toc-toggle, .toc-panel, .back-top, .progress-bar { display: none !important; }
+            .table-wrap { overflow: visible !important; }
+            .trans-panel { max-height: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- PASTE TEPAT SETELAH TAG <body> -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/guard.js"></script>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Ganti Mode Gelap/Terang">
+    <span class="icon" id="themeIcon">🌙</span>
+</button>
+
+<button class="toc-toggle" id="tocToggle" type="button" aria-label="Daftar Isi" title="Daftar Isi">
+    <span class="icon">📑</span>
+</button>
+
+<div class="toc-panel" id="tocPanel">
+    <div class="toc-header"><span>📑</span><span>Daftar Isi (目次)</span></div>
+    <ul class="toc-list" id="tocList"></ul>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <span>⬆️</span>
+</button>
+
+<div class="container">
+
+<h1>📘 SSW KENSETSU – BAB 2<br><ruby>日本<rt>にほん</rt></ruby>の<ruby>現場<rt>げんば</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>上<rt>うえ</rt></ruby>で<ruby>守<rt>まも</rt></ruby>らなければならない<ruby>法令<rt>ほうれい</rt></ruby><br><span style="font-size:14pt;">(Peraturan yang Harus Dipatuhi Saat Bekerja di Lapangan Jepang)</span></h1>
+
+<p style="text-align:center; font-weight: 700; color: var(--h4-color); background: var(--section-border); padding: 10px; border-radius: 6px; font-size: 11pt;">
+    Materi Lengkap untuk Ujian SSW Kensetsu - Bab 2
+</p>
+
+<!-- ==================== 2.1 労働法 ==================== -->
+<h2><span class="h2-icon">⚖️</span><span class="h2-text">2.1 <ruby>労働法<rt>ろうどうほう</rt></ruby> - Hukum Ketenagakerjaan</span></h2>
+
+<!-- ==================== 2.1.1 労働基準法 ==================== -->
+<h3><span class="h3-icon">📜</span>2.1.1 <ruby>労働基準法<rt>ろうどうきじゅんほう</rt></ruby> - UU Standar Ketenagakerjaan</h3>
+
+<div class="section-box">
+
+<h4><span class="h4-icon">📖</span>① <ruby>概要<rt>がいよう</rt></ruby> - Ringkasan</h4>
+<div class="jp">
+<p><ruby>労働基準法<rt>ろうどうきじゅんほう</rt></ruby>では、<span class="highlight"><ruby>最低<rt>さいてい</rt></ruby>の<ruby>労働条件<rt>ろうどうじょうけん</rt></ruby></span>が<ruby>決<rt>き</rt></ruby>められ、<span class="highlight"><ruby>基準<rt>きじゅん</rt></ruby>に<ruby>達<rt>たっ</rt></ruby>してない<ruby>部分<rt>ぶぶん</rt></ruby>は、<ruby>労働基準法<rt>ろうどうきじゅんほう</rt></ruby>の<ruby>規定<rt>きてい</rt></ruby>が<ruby>適用<rt>てきよう</rt></ruby>されます</span>。</p>
+<p><ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>とは、<span class="highlight"><ruby>賃金<rt>ちんぎん</rt></ruby>、<ruby>労働時間<rt>ろうどうじかん</rt></ruby>、<ruby>解雇<rt>かいこ</rt></ruby>、<ruby>災害補償<rt>さいがいほしょう</rt></ruby>、<ruby>安全衛生<rt>あんぜんえいせい</rt></ruby>、<ruby>寄宿舎等<rt>きしゅくしゃとう</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>む<ruby>職場<rt>しょくば</rt></ruby>における<ruby>一切<rt>いっさい</rt></ruby>の<ruby>待遇<rt>たいぐう</rt></ruby></span>をいいます。</p>
+</div>
+<div class="id">
+<p>Dalam UU Standar Ketenagakerjaan, ditetapkan <span class="highlight">standar minimum kondisi kerja</span>, dan <span class="highlight">bagian yang tidak memenuhi standar akan dikenakan ketentuan UU Standar Ketenagakerjaan</span>.</p>
+<p>Kondisi kerja adalah <span class="highlight">segala perlakuan di tempat kerja termasuk kondisi terkait upah, jam kerja, PHK, kompensasi bencana, keselamatan &amp; kesehatan, asrama, dll</span>.</p>
+</div>
+
+<h4><span class="h4-icon">🎯</span>② ポイント - Poin-Poin Penting</h4>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby></span></p>
+<p><ruby>労働者<rt>ろうどうしゃ</rt></ruby>と<ruby>使用者<rt>しようしゃ</rt></ruby>は、<span class="highlight"><ruby>約束事<rt>やくそくごと</rt></ruby>をきちんと<ruby>守<rt>まも</rt></ruby>る</span>ことが<ruby>必要<rt>ひつよう</rt></ruby>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Penentuan Kondisi Kerja</span></p>
+<p>Pekerja dan pengguna <span class="highlight">harus mematuhi janji/kesepakatan</span> dengan baik.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>機会均等<rt>きかいきんとう</rt></ruby>の<ruby>原則<rt>げんそく</rt></ruby></span></p>
+<p><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<span class="highlight"><ruby>国籍<rt>こくせき</rt></ruby>、<ruby>信条<rt>しんじょう</rt></ruby>または<ruby>社会的<rt>しゃかいてき</rt></ruby><ruby>身分<rt>みぶん</rt></ruby></span>を<ruby>理由<rt>りゆう</rt></ruby>として、<ruby>賃金<rt>ちんぎん</rt></ruby>、<ruby>労働時間<rt>ろうどうじかん</rt></ruby>その<ruby>他<rt>ほか</rt></ruby>の<ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>について、<span class="highlight"><ruby>差別的取扱<rt>さべつてきとりあつかい</rt></ruby>をしてはならない</span>。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Prinsip Kesetaraan Kesempatan</span></p>
+<p><span class="highlight">Tidak boleh melakukan perlakuan diskriminatif</span> dalam hal upah, jam kerja, dan kondisi kerja lainnya dengan alasan <span class="highlight">kewarganegaraan, keyakinan, atau status sosial</span> pekerja.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>強制労働<rt>きょうせいろうどう</rt></ruby>の<ruby>禁止<rt>きんし</rt></ruby></span></p>
+<p><span class="highlight"><ruby>暴行<rt>ぼうこう</rt></ruby>、<ruby>脅迫<rt>きょうはく</rt></ruby>、<ruby>監禁<rt>かんきん</rt></ruby>その<ruby>他<rt>ほか</rt></ruby><ruby>精神<rt>せいしん</rt></ruby>または<ruby>身体<rt>しんたい</rt></ruby>の<ruby>自由<rt>じゆう</rt></ruby>を<ruby>不当<rt>ふとう</rt></ruby>に<ruby>拘束<rt>こうそく</rt></ruby>する<ruby>手段<rt>しゅだん</rt></ruby></span>によって、<span class="highlight"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>意思<rt>いし</rt></ruby>に<ruby>反<rt>はん</rt></ruby>して<ruby>労働<rt>ろうどう</rt></ruby>を<ruby>強制<rt>きょうせい</rt></ruby>してはならない</span>。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Larangan Kerja Paksa</span></p>
+<p><span class="highlight">Tidak boleh memaksa pekerja bekerja</span> dengan menggunakan <span class="highlight">kekerasan, ancaman, penahanan, atau cara-cara lain yang secara tidak sah membatasi kebebasan mental atau fisik</span>, <span class="highlight">bertentangan dengan keinginan</span> pekerja.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ パワー・ハラスメントの<ruby>防止<rt>ぼうし</rt></ruby></span></p>
+<p>パワー・ハラスメントとは、<span class="highlight"><ruby>職場内<rt>しょくばない</rt></ruby>での<ruby>優位性<rt>ゆういせい</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>して、<ruby>業務<rt>ぎょうむ</rt></ruby>の<ruby>適正<rt>てきせい</rt></ruby>な<ruby>範囲<rt>はんい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えて、<ruby>精神<rt>せいしん</rt></ruby>・<ruby>肉体<rt>にくたい</rt></ruby>に<ruby>苦痛<rt>くつう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える、または<ruby>職場環境<rt>しょくばかんきょう</rt></ruby>を<ruby>悪化<rt>あっか</rt></ruby>させる<ruby>行為<rt>こうい</rt></ruby></span>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Pencegahan Power Harassment</span></p>
+<p>Power harassment adalah <span class="highlight">tindakan yang menggunakan posisi lebih tinggi di tempat kerja, melampaui batas wajar pekerjaan, dan menimbulkan penderitaan mental/fisik atau memperburuk lingkungan kerja</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>の<ruby>明示<rt>めいじ</rt></ruby></span></p>
+<p><span class="highlight"><ruby>次<rt>つぎ</rt></ruby>の6<ruby>項目<rt>こうもく</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>明示<rt>めいじ</rt></ruby>しなければならない</span>とされています。</p>
+<ul>
+<li><span class="highlight">(1) <ruby>労働契約<rt>ろうどうけいやく</rt></ruby>の<ruby>期間<rt>きかん</rt></ruby></span></li>
+<li><span class="highlight">(2) <ruby>定<rt>さだ</rt></ruby>めのある<ruby>労働契約<rt>ろうどうけいやく</rt></ruby>を<ruby>更新<rt>こうしん</rt></ruby>する<ruby>場合<rt>ばあい</rt></ruby>の<ruby>基準<rt>きじゅん</rt></ruby></span></li>
+<li><span class="highlight">(3) <ruby>就業場所<rt>しゅうぎょうばしょ</rt></ruby>および<ruby>従事<rt>じゅうじ</rt></ruby>する<ruby>業務<rt>ぎょうむ</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby></span></li>
+<li><span class="highlight">(4) <ruby>終業<rt>しゅうぎょう</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>、<ruby>残業<rt>ざんぎょう</rt></ruby>の<ruby>有無<rt>うむ</rt></ruby>、<ruby>休憩時間<rt>きゅうけいじかん</rt></ruby>、<ruby>休日<rt>きゅうじつ</rt></ruby>、<ruby>休暇<rt>きゅうか</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>事項<rt>じこう</rt></ruby></span></li>
+<li><span class="highlight">(5) <ruby>賃金<rt>ちんぎん</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby>、<ruby>支払方法<rt>しはらいほうほう</rt></ruby>、<ruby>締<rt>し</rt></ruby>め<ruby>日<rt>び</rt></ruby>、<ruby>支払日<rt>しはらいび</rt></ruby>、<ruby>昇給<rt>しょうきゅう</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>事項<rt>じこう</rt></ruby></span></li>
+<li><span class="highlight">(6) <ruby>退職<rt>たいしょく</rt></ruby>および<ruby>解雇<rt>かいこ</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>事項<rt>じこう</rt></ruby></span></li>
+</ul>
+</div>
+<div class="id">
+<p><span class="highlight">□ Penjelasan Kondisi Kerja</span></p>
+<p><span class="highlight">6 item berikut WAJIB dijelaskan</span>:</p>
+<ul>
+<li><span class="highlight">(1) Periode kontrak kerja</span></li>
+<li><span class="highlight">(2) Kriteria pembaruan kontrak kerja yang memiliki ketentuan</span></li>
+<li><span class="highlight">(3) Tempat kerja dan isi pekerjaan yang dilakukan</span></li>
+<li><span class="highlight">(4) Jam selesai kerja, ada/tidaknya lembur, waktu istirahat, hari libur, cuti</span></li>
+<li><span class="highlight">(5) Penentuan upah, metode pembayaran, tanggal pemotongan, tanggal pembayaran, kenaikan gaji</span></li>
+<li><span class="highlight">(6) Pengunduran diri dan pemutusan hubungan kerja</span></li>
+</ul>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>賠償予定<rt>ばいしょうよてい</rt></ruby>の<ruby>禁止<rt>きんし</rt></ruby></span></p>
+<p><ruby>労働契約<rt>ろうどうけいやく</rt></ruby>の<ruby>不履行<rt>ふりこう</rt></ruby>について<span class="highlight"><ruby>違約金<rt>いやくきん</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>めたり、<ruby>損害賠償額<rt>そんがいばいしょうがく</rt></ruby>を<ruby>予定<rt>よてい</rt></ruby>する<ruby>契約<rt>けいやく</rt></ruby>をしてはならない</span>。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Larangan Perjanjian Ganti Rugi</span></p>
+<p><span class="highlight">Tidak boleh membuat kontrak yang menetapkan denda atau memperkirakan jumlah ganti rugi</span> untuk pelanggaran kontrak kerja.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>解雇制限<rt>かいこせいげん</rt></ruby></span></p>
+<p><ruby>労働者<rt>ろうどうしゃ</rt></ruby>が<span class="highlight"><ruby>業務上<rt>ぎょうむじょう</rt></ruby><ruby>負傷<rt>ふしょう</rt></ruby>し、または<ruby>病気<rt>びょうき</rt></ruby>にかかり<ruby>療養<rt>りょうよう</rt></ruby>のため<ruby>休業<rt>きゅうぎょう</rt></ruby>する<ruby>期間<rt>きかん</rt></ruby>およびその後30<ruby>日間<rt>にちかん</rt></ruby></span>は<ruby>解雇<rt>かいこ</rt></ruby>してはならない。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Pembatasan PHK</span></p>
+<p><span class="highlight">Selama masa cuti karena perawatan</span> karena cedera akibat kerja atau sakit, dan <span class="highlight">30 hari setelahnya</span>, pekerja <span class="highlight">tidak boleh di-PHK</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>解雇予告<rt>かいこよこく</rt></ruby></span></p>
+<p><ruby>労働者<rt>ろうどうしゃ</rt></ruby>を<ruby>解雇<rt>かいこ</rt></ruby>しようとする<ruby>場合<rt>ばあい</rt></ruby>は、<span class="highlight">30<ruby>日前<rt>にちまえ</rt></ruby>に<ruby>予告<rt>よこく</rt></ruby>をしなければならない</span>。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Pemberitahuan PHK</span></p>
+<p>Jika akan memberhentikan pekerja, harus memberikan <span class="highlight">pemberitahuan 30 hari sebelumnya</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>賃金<rt>ちんぎん</rt></ruby></span></p>
+<p>(1)<span class="highlight"><ruby>通貨<rt>つうか</rt></ruby></span>で、(2)<span class="highlight"><ruby>直接<rt>ちょくせつ</rt></ruby></span><ruby>労働者<rt>ろうどうしゃ</rt></ruby>に、(3)<span class="highlight"><ruby>全額<rt>ぜんがく</rt></ruby></span>を、(4)<span class="highlight"><ruby>毎月<rt>まいつき</rt></ruby>1<ruby>回<rt>かい</rt></ruby><ruby>以上<rt>いじょう</rt></ruby></span>、(5)<span class="highlight"><ruby>一定<rt>いってい</rt></ruby>の<ruby>期日<rt>きじつ</rt></ruby></span>を<ruby>定<rt>さだ</rt></ruby>めて<ruby>支払<rt>しはら</rt></ruby>わなければならない。（<ruby>賃金支払<rt>ちんぎんしはらい</rt></ruby>の5<ruby>原則<rt>げんそく</rt></ruby>）</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Upah</span></p>
+<p>Harus dibayar dengan (1)<span class="highlight">mata uang</span>, (2)<span class="highlight">langsung</span> kepada pekerja, (3)<span class="highlight">seluruh jumlah</span>, (4)<span class="highlight">minimal sebulan sekali</span>, (5)pada <span class="highlight">tanggal yang telah ditentukan</span>. (5 Prinsip Pembayaran Upah)</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>法定労働時間<rt>ほうていろうどうじかん</rt></ruby></span></p>
+<p><ruby>原則<rt>げんそく</rt></ruby>、<span class="highlight"><ruby>週<rt>しゅう</rt></ruby>40<ruby>時間<rt>じかん</rt></ruby>、1<ruby>日<rt>にち</rt></ruby>について8<ruby>時間<rt>じかん</rt></ruby></span>を<ruby>超<rt>こ</rt></ruby>えて<ruby>労働<rt>ろうどう</rt></ruby>させてはならない。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Jam Kerja Resmi</span></p>
+<p>Pada prinsipnya, <span class="highlight">tidak boleh</span> mempekerjakan melebihi <span class="highlight">40 jam per minggu, 8 jam per hari</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>休憩<rt>きゅうけい</rt></ruby></span></p>
+<p><ruby>労働時間<rt>ろうどうじかん</rt></ruby>が<span class="highlight">6<ruby>時間<rt>じかん</rt></ruby>を<ruby>超<rt>こ</rt></ruby>える<ruby>場合<rt>ばあい</rt></ruby></span>においては<span class="highlight">45<ruby>分<rt>ふん</rt></ruby></span>、<span class="highlight">8<ruby>時間<rt>じかん</rt></ruby>を<ruby>超<rt>こ</rt></ruby>える<ruby>場合<rt>ばあい</rt></ruby></span>においては<span class="highlight">1<ruby>時間<rt>じかん</rt></ruby></span>の<ruby>休憩時間<rt>きゅうけいじかん</rt></ruby>を<span class="highlight"><ruby>労働時間<rt>ろうどうじかん</rt></ruby>の<ruby>途中<rt>とちゅう</rt></ruby>に、<ruby>一斉<rt>いっせい</rt></ruby>に、<ruby>与<rt>あた</rt></ruby>え</span>なければならない。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Waktu Istirahat</span></p>
+<p>Jika jam kerja <span class="highlight">melebihi 6 jam</span>, harus diberikan istirahat <span class="highlight">45 menit</span>; jika <span class="highlight">melebihi 8 jam</span>, istirahat <span class="highlight">1 jam</span>. Istirahat harus diberikan <span class="highlight">di tengah-tengah jam kerja, secara bersamaan</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>法定休日<rt>ほうていきゅうじつ</rt></ruby></span></p>
+<p><span class="highlight"><ruby>毎週<rt>まいしゅう</rt></ruby><ruby>少<rt>すく</rt></ruby>なくとも1<ruby>回<rt>かい</rt></ruby></span>の<ruby>休日<rt>きゅうじつ</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えなければならない。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Hari Libur Resmi</span></p>
+<p>Harus diberikan libur <span class="highlight">minimal 1 hari per minggu</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>時間外労働<rt>じかんがいろうどう</rt></ruby>・<ruby>休日労働<rt>きゅうじつろうどう</rt></ruby></span></p>
+<p><ruby>時間外労働<rt>じかんがいろうどう</rt></ruby>（<ruby>残業<rt>ざんぎょう</rt></ruby>）は、<span class="highlight"><ruby>定<rt>さだ</rt></ruby>められた<ruby>割増賃金<rt>わりましちんぎん</rt></ruby>を<ruby>支払<rt>しはら</rt></ruby>わなければならない</span>。</p>
+<p><ruby>時間外労働<rt>じかんがいろうどう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>の<span class="highlight"><ruby>上限時間<rt>じょうげんじかん</rt></ruby></span>は、<span class="highlight">1<ruby>月<rt>つき</rt></ruby>につき45<ruby>時間<rt>じかん</rt></ruby>、1<ruby>年<rt>ねん</rt></ruby>につき360<ruby>時間<rt>じかん</rt></ruby></span>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Kerja Lembur &amp; Kerja Hari Libur</span></p>
+<p>Kerja lembur (残業) <span class="highlight">harus membayar upah lembur yang telah ditentukan</span>.</p>
+<p><span class="highlight">Batas atas jam lembur</span>: <span class="highlight">45 jam per bulan, 360 jam per tahun</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>年次有給休暇<rt>ねんじゆうきゅうきゅうか</rt></ruby></span></p>
+<p><ruby>雇入<rt>やとい</rt></ruby>れの<ruby>日<rt>ひ</rt></ruby>から<ruby>起算<rt>きさん</rt></ruby>して<span class="highlight">6<ruby>か月<rt>げつ</rt></ruby><ruby>間<rt>かん</rt></ruby><ruby>継続勤務<rt>けいぞくきんむ</rt></ruby></span>し、<span class="highlight"><ruby>全労働日<rt>ぜんろうどうび</rt></ruby>の8<ruby>割<rt>わり</rt></ruby><ruby>以上<rt>いじょう</rt></ruby><ruby>出勤<rt>しゅっきん</rt></ruby></span>した<ruby>労働者<rt>ろうどうしゃ</rt></ruby>に対して、<span class="highlight">10<ruby>労働日<rt>ろうどうび</rt></ruby>の<ruby>年次有給休暇<rt>ねんじゆうきゅうきゅうか</rt></ruby></span>を<ruby>与<rt>あた</rt></ruby>え、<span class="highlight">1<ruby>年<rt>ねん</rt></ruby><ruby>間<rt>かん</rt></ruby><ruby>継続<rt>けいぞく</rt></ruby>するたびに1<ruby>労働日<rt>ろうどうび</rt></ruby></span>が<ruby>加算<rt>かさん</rt></ruby>され、<span class="highlight">2<ruby>年<rt>ねん</rt></ruby>6<ruby>か月<rt>げつ</rt></ruby><ruby>経過<rt>けいか</rt></ruby><ruby>後<rt>ご</rt></ruby></span>は、<span class="highlight">1<ruby>年<rt>ねん</rt></ruby><ruby>間<rt>かん</rt></ruby><ruby>継続<rt>けいぞく</rt></ruby>するたびに2<ruby>労働日<rt>ろうどうび</rt></ruby></span>が<ruby>加算<rt>かさん</rt></ruby>され、<span class="highlight">20<ruby>労働日<rt>ろうどうび</rt></ruby></span>が<ruby>上限<rt>じょうげん</rt></ruby>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Cuti Berbayar Tahunan</span></p>
+<p>Pekerja yang telah <span class="highlight">bekerja terus menerus selama 6 bulan</span> terhitung dari tanggal mulai bekerja, dan <span class="highlight">hadir 80% atau lebih dari total hari kerja</span>, diberikan <span class="highlight">10 hari cuti berbayar tahunan</span>. Setiap <span class="highlight">1 tahun bertambah 1 hari</span>, dan setelah <span class="highlight">2,5 tahun</span>, setiap <span class="highlight">1 tahun bertambah 2 hari</span>, dengan <span class="highlight">maksimal 20 hari</span>.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>労働基準法<rt>ろうどうきじゅんほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>労働基準法<rt>ろうどうきじゅんほう</rt></ruby></td><td>ろうどうきじゅんほう</td><td>UU Standar Ketenagakerjaan</td><td class="poin-cell"><div class="poin-merged"><ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>の<ruby>最低基準<rt>さいていきじゅん</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>める<ruby>法律<rt>ほうりつ</rt></ruby><span class="id-text">UU yang menetapkan standar minimum kondisi kerja.</span></div></td></tr>
+<tr><td><ruby>労働条件<rt>ろうどうじょうけん</rt></ruby></td><td>ろうどうじょうけん</td><td>Kondisi kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>賃金<rt>ちんぎん</rt></ruby>・<ruby>労働時間<rt>ろうどうじかん</rt></ruby>・<ruby>解雇<rt>かいこ</rt></ruby>などの<ruby>条件<rt>じょうけん</rt></ruby><span class="id-text">Kondisi seperti upah, jam kerja, PHK, dll.</span></div></td></tr>
+<tr><td><ruby>使用者<rt>しようしゃ</rt></ruby></td><td>しようしゃ</td><td>Pengguna/pemberi kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>を<ruby>雇<rt>やと</rt></ruby>う<ruby>会社<rt>かいしゃ</rt></ruby>・<ruby>事業主<rt>じぎょうぬし</rt></ruby><span class="id-text">Perusahaan/pemberi kerja yang mempekerjakan.</span></div></td></tr>
+<tr><td><ruby>労働者<rt>ろうどうしゃ</rt></ruby></td><td>ろうどうしゃ</td><td>Pekerja</td><td class="poin-cell"><div class="poin-merged"><ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>雇<rt>やと</rt></ruby>われて<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby><span class="id-text">Orang yang bekerja dipekerjakan perusahaan.</span></div></td></tr>
+<tr><td><ruby>機会均等<rt>きかいきんとう</rt></ruby></td><td>きかいきんとう</td><td>Kesetaraan kesempatan</td><td class="poin-cell"><div class="poin-merged"><ruby>国籍<rt>こくせき</rt></ruby>などで<ruby>差別<rt>さべつ</rt></ruby>しない<span class="id-text">Tidak diskriminasi berdasarkan kewarganegaraan.</span></div></td></tr>
+<tr><td><ruby>国籍<rt>こくせき</rt></ruby></td><td>こくせき</td><td>Kewarganegaraan</td><td class="poin-cell"><div class="poin-merged"><ruby>生<rt>う</rt></ruby>まれた<ruby>国<rt>くに</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>いで<ruby>差別<rt>さべつ</rt></ruby>してはならない<span class="id-text">Tidak boleh diskriminasi karena negara asal.</span></div></td></tr>
+<tr><td><ruby>信条<rt>しんじょう</rt></ruby></td><td>しんじょう</td><td>Keyakinan</td><td class="poin-cell"><div class="poin-merged"><ruby>宗教<rt>しゅうきょう</rt></ruby>や<ruby>思想<rt>しそう</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>いで<ruby>差別<rt>さべつ</rt></ruby>しない<span class="id-text">Tidak diskriminasi karena agama/ideologi.</span></div></td></tr>
+<tr><td><ruby>差別的取扱<rt>さべつてきとりあつかい</rt></ruby></td><td>さべつてきとりあつかい</td><td>Perlakuan diskriminatif</td><td class="poin-cell"><div class="poin-merged"><ruby>不公平<rt>ふこうへい</rt></ruby>な<ruby>扱<rt>あつか</rt></ruby>いは<ruby>禁止<rt>きんし</rt></ruby><span class="id-text">Perlakuan tidak adil dilarang.</span></div></td></tr>
+<tr><td><ruby>強制労働<rt>きょうせいろうどう</rt></ruby></td><td>きょうせいろうどう</td><td>Kerja paksa</td><td class="poin-cell"><div class="poin-merged"><ruby>意思<rt>いし</rt></ruby>に<ruby>反<rt>はん</rt></ruby>して<ruby>働<rt>はたら</rt></ruby>かせることは<ruby>禁止<rt>きんし</rt></ruby><span class="id-text">Memaksa bekerja bertentangan keinginan dilarang.</span></div></td></tr>
+<tr><td><ruby>暴行<rt>ぼうこう</rt></ruby></td><td>ぼうこう</td><td>Kekerasan</td><td class="poin-cell"><div class="poin-merged"><ruby>殴<rt>なぐ</rt></ruby>るなど<ruby>身体的<rt>しんたいてき</rt></ruby>な<ruby>暴力<rt>ぼうりょく</rt></ruby><span class="id-text">Kekerasan fisik seperti memukul.</span></div></td></tr>
+<tr><td><ruby>脅迫<rt>きょうはく</rt></ruby></td><td>きょうはく</td><td>Ancaman</td><td class="poin-cell"><div class="poin-merged"><ruby>怖<rt>こわ</rt></ruby>がらせて<ruby>従<rt>したが</rt></ruby>わせる<span class="id-text">Menakut-nakuti agar patuh.</span></div></td></tr>
+<tr><td><ruby>監禁<rt>かんきん</rt></ruby></td><td>かんきん</td><td>Penahanan</td><td class="poin-cell"><div class="poin-merged"><ruby>閉<rt>と</rt></ruby>じ<ruby>込<rt>こ</rt></ruby>めて<ruby>自由<rt>じゆう</rt></ruby>を<ruby>奪<rt>うば</rt></ruby>う<span class="id-text">Mengurung dan merampas kebebasan.</span></div></td></tr>
+<tr><td>パワー・ハラスメント</td><td>パワーハラスメント</td><td>Pelecehan kekuasaan</td><td class="poin-cell"><div class="poin-merged"><ruby>職場<rt>しょくば</rt></ruby>の<ruby>優位性<rt>ゆういせい</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>した<ruby>嫌<rt>いや</rt></ruby>がらせ<span class="id-text">Pelecehan menggunakan posisi atasan.</span></div></td></tr>
+<tr><td><ruby>明示<rt>めいじ</rt></ruby></td><td>めいじ</td><td>Penjelasan tertulis</td><td class="poin-cell"><div class="poin-merged"><ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>を<ruby>書面<rt>しょめん</rt></ruby>で<ruby>示<rt>しめ</rt></ruby>す<span class="id-text">Menunjukkan kondisi kerja secara tertulis.</span></div></td></tr>
+<tr><td><ruby>労働契約<rt>ろうどうけいやく</rt></ruby></td><td>ろうどうけいやく</td><td>Kontrak kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>使用者<rt>しようしゃ</rt></ruby>と<ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>約束<rt>やくそく</rt></ruby><span class="id-text">Perjanjian pengguna dan pekerja.</span></div></td></tr>
+<tr><td><ruby>就業場所<rt>しゅうぎょうばしょ</rt></ruby></td><td>しゅうぎょうばしょ</td><td>Tempat kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>働<rt>はたら</rt></ruby>く<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>現場<rt>げんば</rt></ruby><span class="id-text">Lokasi bekerja.</span></div></td></tr>
+<tr><td><ruby>残業<rt>ざんぎょう</rt></ruby></td><td>ざんぎょう</td><td>Lembur</td><td class="poin-cell"><div class="poin-merged"><ruby>法定<rt>ほうてい</rt></ruby>の<ruby>労働時間<rt>ろうどうじかん</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えて<ruby>働<rt>はたら</rt></ruby>く<span class="id-text">Bekerja melebihi jam kerja.</span></div></td></tr>
+<tr><td><ruby>休憩時間<rt>きゅうけいじかん</rt></ruby></td><td>きゅうけいじかん</td><td>Waktu istirahat</td><td class="poin-cell"><div class="poin-merged">6<ruby>時間超<rt>じかんこ</rt></ruby>→45<ruby>分<rt>ふん</rt></ruby>、8<ruby>時間超<rt>じかんこ</rt></ruby>→1<ruby>時間<rt>じかん</rt></ruby><span class="id-text">Lebih 6 jam→45 menit, lebih 8 jam→1 jam.</span></div></td></tr>
+<tr><td><ruby>休日<rt>きゅうじつ</rt></ruby></td><td>きゅうじつ</td><td>Hari libur</td><td class="poin-cell"><div class="poin-merged"><ruby>毎週<rt>まいしゅう</rt></ruby><ruby>少<rt>すく</rt></ruby>なくとも1<ruby>日<rt>にち</rt></ruby><span class="id-text">Minimal 1 hari per minggu.</span></div></td></tr>
+<tr><td><ruby>賃金<rt>ちんぎん</rt></ruby></td><td>ちんぎん</td><td>Upah</td><td class="poin-cell"><div class="poin-merged"><ruby>通貨<rt>つうか</rt></ruby>で<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>全額<rt>ぜんがく</rt></ruby><ruby>支払<rt>しはら</rt></ruby>う<span class="id-text">Dibayar tunai langsung penuh.</span></div></td></tr>
+<tr><td><ruby>解雇<rt>かいこ</rt></ruby></td><td>かいこ</td><td>PHK</td><td class="poin-cell"><div class="poin-merged"><ruby>会社<rt>かいしゃ</rt></ruby>が<ruby>労働者<rt>ろうどうしゃ</rt></ruby>を<ruby>辞<rt>や</rt></ruby>めさせる<span class="id-text">Perusahaan memberhentikan pekerja.</span></div></td></tr>
+<tr><td><ruby>解雇制限<rt>かいこせいげん</rt></ruby></td><td>かいこせいげん</td><td>Pembatasan PHK</td><td class="poin-cell"><div class="poin-merged"><ruby>業務上<rt>ぎょうむじょう</rt></ruby><ruby>負傷<rt>ふしょう</rt></ruby>の<ruby>療養中<rt>りょうようちゅう</rt></ruby>+30<ruby>日<rt>にち</rt></ruby>は<ruby>解雇<rt>かいこ</rt></ruby><ruby>禁止<rt>きんし</rt></ruby><span class="id-text">Dilarang PHK selama perawatan cedera kerja + 30 hari.</span></div></td></tr>
+<tr><td><ruby>解雇予告<rt>かいこよこく</rt></ruby></td><td>かいこよこく</td><td>Pemberitahuan PHK</td><td class="poin-cell"><div class="poin-merged"><ruby>解雇<rt>かいこ</rt></ruby>の30<ruby>日前<rt>にちまえ</rt></ruby>に<ruby>通知<rt>つうち</rt></ruby>する<span class="id-text">Memberitahu 30 hari sebelum PHK.</span></div></td></tr>
+<tr><td><ruby>法定労働時間<rt>ほうていろうどうじかん</rt></ruby></td><td>ほうていろうどうじかん</td><td>Jam kerja resmi</td><td class="poin-cell"><div class="poin-merged"><ruby>週<rt>しゅう</rt></ruby>40<ruby>時間<rt>じかん</rt></ruby>、<ruby>1日<rt>いちにち</rt></ruby>8<ruby>時間<rt>じかん</rt></ruby>が<ruby>上限<rt>じょうげん</rt></ruby><span class="id-text">Batas 40 jam/minggu, 8 jam/hari.</span></div></td></tr>
+<tr><td><ruby>時間外労働<rt>じかんがいろうどう</rt></ruby></td><td>じかんがいろうどう</td><td>Lembur</td><td class="poin-cell"><div class="poin-merged"><ruby>割増賃金<rt>わりましちんぎん</rt></ruby>を<ruby>支払<rt>しはら</rt></ruby>う。1<ruby>月<rt>つき</rt></ruby>45<ruby>時間<rt>じかん</rt></ruby>、1<ruby>年<rt>ねん</rt></ruby>360<ruby>時間<rt>じかん</rt></ruby>が<ruby>上限<rt>じょうげん</rt></ruby><span class="id-text">Bayar upah lembur. Batas 45 jam/bulan, 360 jam/tahun.</span></div></td></tr>
+<tr><td><ruby>年次有給休暇<rt>ねんじゆうきゅうきゅうか</rt></ruby></td><td>ねんじゆうきゅうきゅうか</td><td>Cuti berbayar tahunan</td><td class="poin-cell"><div class="poin-merged">6<ruby>か月<rt>げつ</rt></ruby><ruby>継続<rt>けいぞく</rt></ruby>+8<ruby>割<rt>わり</rt></ruby><ruby>出勤<rt>しゅっきん</rt></ruby>で10<ruby>日<rt>にち</rt></ruby>、<ruby>最大<rt>さいだい</rt></ruby>20<ruby>日<rt>にち</rt></ruby><span class="id-text">6 bulan terus menerus + 80% hadir → 10 hari, maks 20 hari.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.1.2 労働安全衛生法 ==================== -->
+<h3><span class="h3-icon">🦺</span>2.1.2 <ruby>労働安全衛生法<rt>ろうどうあんぜんえいせいほう</rt></ruby> - UU Kesehatan &amp; Keselamatan Kerja</h3>
+
+<div class="section-box">
+
+<h4><span class="h4-icon">📖</span>① <ruby>概要<rt>がいよう</rt></ruby> - Ringkasan</h4>
+<div class="jp">
+<p><ruby>生命<rt>せいめい</rt></ruby>・<ruby>身体<rt>しんたい</rt></ruby>・<ruby>健康<rt>けんこう</rt></ruby>が<ruby>労働<rt>ろうどう</rt></ruby>によって<ruby>害<rt>がい</rt></ruby>されることがないよう「<span class="highlight"><ruby>職場<rt>しょくば</rt></ruby>における<ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>と<ruby>健康<rt>けんこう</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>すること</span>」と「<span class="highlight"><ruby>快適<rt>かいてき</rt></ruby>な<ruby>職場環境<rt>しょくばかんきょう</rt></ruby>をつくること</span>」が<ruby>労働安全衛生法<rt>ろうどうあんぜんえいせいほう</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>です。</p>
+</div>
+<div class="id">
+<p>Tujuan UU Kesehatan &amp; Keselamatan Kerja adalah <span class="highlight">"memastikan keselamatan dan kesehatan pekerja di tempat kerja"</span> dan <span class="highlight">"menciptakan lingkungan kerja yang nyaman"</span> agar kehidupan, tubuh, dan kesehatan tidak dirugikan oleh pekerjaan.</p>
+</div>
+
+<h4><span class="h4-icon">🎯</span>② ポイント - Poin-Poin Penting</h4>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>安全旗<rt>あんぜんき</rt></ruby>など</span></p>
+<p><ruby>建設現場<rt>けんせつげんば</rt></ruby>で<ruby>掲<rt>かか</rt></ruby>げている「<span class="highlight"><ruby>安全第一<rt>あんぜんだいいち</rt></ruby>（Safety First）</span>」の<ruby>看板<rt>かんばん</rt></ruby>や<ruby>安全旗<rt>あんぜんき</rt></ruby>や<ruby>安全衛生旗<rt>あんぜんえいせいき</rt></ruby>などは、「<span class="highlight"><ruby>無事故<rt>むじこ</rt></ruby>・<ruby>無災害<rt>むさいがい</rt></ruby></span>」への<ruby>注意喚起<rt>ちゅういかんき</rt></ruby>を<ruby>図<rt>はか</rt></ruby>るとともに、<span class="highlight"><ruby>安全管理<rt>あんぜんかんり</rt></ruby>や<ruby>衛生管理<rt>えいせいかんり</rt></ruby>に<ruby>高<rt>たか</rt></ruby>い<ruby>意識<rt>いしき</rt></ruby>を<ruby>持<rt>も</rt></ruby>つこと</span>を<ruby>目的<rt>もくてき</rt></ruby>としています。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Bendera Keselamatan dll</span></p>
+<p>Papan " <span class="highlight">安全第一 (Safety First)</span> " yang dipasang di lokasi konstruksi, bendera keselamatan, dan bendera K3 dipasang untuk <span class="highlight">mengingatkan tentang "tanpa kecelakaan &amp; tanpa bencana"</span>, serta bertujuan untuk <span class="highlight">meningkatkan kesadaran tinggi terhadap manajemen keselamatan dan kesehatan</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>責務<rt>せきむ</rt></ruby></span></p>
+<p><ruby>労働者<rt>ろうどうしゃ</rt></ruby>は、<span class="highlight"><ruby>労働災害<rt>ろうどうさいがい</rt></ruby>を<ruby>防止<rt>ぼうし</rt></ruby>するため、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>事項<rt>じこう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る</span>ほか、<span class="highlight"><ruby>事業者<rt>じぎょうしゃ</rt></ruby>その<ruby>他<rt>ほか</rt></ruby>の<ruby>関係者<rt>かんけいしゃ</rt></ruby>が<ruby>実施<rt>じっし</rt></ruby>する<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>の<ruby>防止<rt>ぼうし</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>措置<rt>そち</rt></ruby>に<ruby>協力<rt>きょうりょく</rt></ruby>する</span>ことが<ruby>求<rt>もと</rt></ruby>められています。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Kewajiban Pekerja</span></p>
+<p>Pekerja diwajibkan untuk <span class="highlight">mematuhi hal-hal yang diperlukan untuk mencegah kecelakaan kerja</span>, serta <span class="highlight">bekerja sama dalam langkah-langkah pencegahan kecelakaan kerja</span> yang dilaksanakan oleh pengusaha dan pihak terkait lainnya.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>安全衛生教育<rt>あんぜんえいせいきょういく</rt></ruby></span></p>
+<p><ruby>労働者<rt>ろうどうしゃ</rt></ruby>を<span class="highlight"><ruby>新<rt>あら</rt></ruby>たに<ruby>雇<rt>やと</rt></ruby>い<ruby>入<rt>い</rt></ruby>れる<ruby>時<rt>とき</rt></ruby></span>、<span class="highlight"><ruby>作業内容<rt>さぎょうないよう</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>した<ruby>時<rt>とき</rt></ruby></span>は<ruby>安全衛生教育<rt>あんぜんえいせいきょういく</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>とされています。また、クレーンの<ruby>運転<rt>うんてん</rt></ruby>などには、<span class="highlight"><ruby>技能講習<rt>ぎのうこうしゅう</rt></ruby>など<ruby>特別<rt>とくべつ</rt></ruby>の<ruby>教育<rt>きょういく</rt></ruby></span>が<ruby>必要<rt>ひつよう</rt></ruby>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Pendidikan K3</span></p>
+<p><span class="highlight">Saat mempekerjakan pekerja baru</span> atau <span class="highlight">saat mengubah isi pekerjaan</span>, <span class="highlight">pendidikan kesehatan &amp; keselamatan</span> diperlukan. Selain itu, untuk mengoperasikan crane, diperlukan <span class="highlight">pelatihan keterampilan</span> dan pendidikan khusus lainnya.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>労災事故<rt>ろうさいじこ</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby></span></p>
+<p><ruby>建設業<rt>けんせつぎょう</rt></ruby>の<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>のうち、<ruby>令和<rt>れいわ</rt></ruby>3<ruby>年度<rt>ねんど</rt></ruby>の<ruby>死亡者数<rt>しぼうしゃすう</rt></ruby>を<ruby>原因別<rt>げんいんべつ</rt></ruby>でみると「<span class="highlight"><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby></span>」が288<ruby>件<rt>けん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>110<ruby>件<rt>けん</rt></ruby>で<span class="highlight"><ruby>圧倒的<rt>あっとうてき</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く</span>、ついで「<span class="highlight"><ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby></span>」31<ruby>件<rt>けん</rt></ruby>、「<span class="highlight"><ruby>挟<rt>はさ</rt></ruby>まれ・<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれ</span>」27<ruby>件<rt>けん</rt></ruby>、「<span class="highlight"><ruby>交通事故<rt>こうつうじこ</rt></ruby>（<ruby>道路<rt>どうろ</rt></ruby>）</span>」25<ruby>件<rt>けん</rt></ruby>、「<span class="highlight"><ruby>激突<rt>げきとつ</rt></ruby>され</span>」19<ruby>件<rt>けん</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>となっています。</p>
+<p><ruby>特<rt>とく</rt></ruby>に<span class="highlight"><ruby>高所<rt>こうしょ</rt></ruby><ruby>作業<rt>さぎょう</rt></ruby></span>では、「<ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>」の<ruby>事故<rt>じこ</rt></ruby><ruby>防止<rt>ぼうし</rt></ruby>が<span class="highlight"><ruby>重要<rt>じゅうよう</rt></ruby></span>で、<ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby>は「<span class="highlight"><ruby>フルハーネス型<rt>フルハーネスがた</rt></ruby></span>」を<ruby>使用<rt>しよう</rt></ruby>することが<ruby>原則<rt>げんそく</rt></ruby>となっています。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Penyebab Kecelakaan Kerja</span></p>
+<p>Dari kecelakaan kerja di industri konstruksi, berdasarkan penyebab kematian tahun fiskal Reiwa 3, "<span class="highlight">Jatuh/Terpeleset</span>" adalah yang <span class="highlight">terbanyak</span> dengan 110 dari 288 kasus, diikuti "<span class="highlight">Runtuh/Roboh</span>" 31 kasus, "<span class="highlight">Terjepit/Terseret</span>" 27 kasus, "<span class="highlight">Kecelakaan lalu lintas (jalan)</span>" 25 kasus, dan "<span class="highlight">Terbentur</span>" 19 kasus.</p>
+<p><span class="highlight">Khususnya pada pekerjaan ketinggian</span>, pencegahan kecelakaan "Jatuh/Terpeleset" sangat <span class="highlight">penting</span>, dan untuk alat pencegahan jatuh, <span class="highlight">prinsipnya menggunakan "tipe full harness"</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>熱中症<rt>ねっちゅうしょう</rt></ruby><ruby>予防<rt>よぼう</rt></ruby></span></p>
+<p><ruby>夏<rt>なつ</rt></ruby>は、<ruby>熱中症<rt>ねっちゅうしょう</rt></ruby><ruby>予防<rt>よぼう</rt></ruby>のため<span class="highlight"><ruby>日陰<rt>ひかげ</rt></ruby>の<ruby>確保<rt>かくほ</rt></ruby></span>や<span class="highlight"><ruby>水<rt>みず</rt></ruby>・<ruby>塩飴<rt>しおあめ</rt></ruby>の<ruby>配備<rt>はいび</rt></ruby></span>、<span class="highlight"><ruby>救急対応<rt>きゅうきゅうたいおう</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby></span>が<ruby>必要<rt>ひつよう</rt></ruby>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Pencegahan Sengatan Panas</span></p>
+<p>Di <span class="highlight">musim panas</span>, untuk mencegah sengatan panas, perlu <span class="highlight">memastikan tempat teduh</span>, <span class="highlight">menyediakan air dan permen garam</span>, serta <span class="highlight">menyiapkan penanganan darurat</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ リスクアセスメントとKY<ruby>活動<rt>かつどう</rt></ruby></span></p>
+<p>リスクアセスメントとは、<span class="highlight"><ruby>職場<rt>しょくば</rt></ruby>の<ruby>潜在的<rt>せんざいてき</rt></ruby>な<ruby>危険性<rt>きけんせい</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけ<ruby>出<rt>だ</rt></ruby>し、これを<ruby>取<rt>と</rt></ruby>り<ruby>除<rt>のぞ</rt></ruby>くための<ruby>方法<rt>ほうほう</rt></ruby></span>です。</p>
+<p><ruby>建設現場<rt>けんせつげんば</rt></ruby>では、<ruby>常<rt>つね</rt></ruby>に<ruby>危険<rt>きけん</rt></ruby>が<ruby>潜<rt>ひそ</rt></ruby>んでおり、<ruby>現場<rt>げんば</rt></ruby>で<ruby>発生<rt>はっせい</rt></ruby>する<ruby>可能性<rt>かのうせい</rt></ruby>のあるリスクを<span class="highlight"><ruby>洗<rt>あら</rt></ruby>い<ruby>出<rt>だ</rt></ruby>して</span>、<span class="highlight"><ruby>未然<rt>みぜん</rt></ruby>に<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐ<ruby>危険予知活動<rt>きけんよちかつどう</rt></ruby></span>（KY<ruby>活動<rt>かつどう</rt></ruby>）が<ruby>広<rt>ひろ</rt></ruby>く<ruby>行<rt>おこな</rt></ruby>われています。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Risk Assessment &amp; KY Activity</span></p>
+<p>Risk assessment adalah <span class="highlight">menemukan potensi bahaya di tempat kerja dan metode untuk menghilangkannya</span>.</p>
+<p>Di lokasi konstruksi, bahaya selalu mengintai, dan <span class="highlight">aktivitas prediksi bahaya</span> yang <span class="highlight">mengidentifikasi risiko</span> yang mungkin terjadi dan <span class="highlight">mencegah kecelakaan sebelum terjadi</span> (KY Activity) dilakukan secara luas.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>健康診断<rt>けんこうしんだん</rt></ruby></span></p>
+<p><ruby>企業<rt>きぎょう</rt></ruby>は<ruby>従業員<rt>じゅうぎょういん</rt></ruby>の<ruby>健康診断<rt>けんこうしんだん</rt></ruby>を<ruby>実施<rt>じっし</rt></ruby>することが<span class="highlight"><ruby>義務<rt>ぎむ</rt></ruby><ruby>付<rt>づ</rt></ruby>けられています</span>。<span class="highlight">1<ruby>年<rt>ねん</rt></ruby><ruby>以内<rt>いない</rt></ruby>に1<ruby>回<rt>かい</rt></ruby></span><ruby>行<rt>おこな</rt></ruby>うことが<ruby>決<rt>き</rt></ruby>められている「<span class="highlight"><ruby>定期健康診断<rt>ていきけんこうしんだん</rt></ruby></span>」や<ruby>雇<rt>やと</rt></ruby>い<ruby>入<rt>い</rt></ruby>れ<ruby>時<rt>とき</rt></ruby>の<ruby>健康診断<rt>けんこうしんだん</rt></ruby>などがあります。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Pemeriksaan Kesehatan</span></p>
+<p>Perusahaan <span class="highlight">diwajibkan</span> melaksanakan pemeriksaan kesehatan untuk karyawan. Ada <span class="highlight">"pemeriksaan kesehatan rutin"</span> yang dilakukan <span class="highlight">minimal 1 kali dalam setahun</span> dan pemeriksaan kesehatan saat perekrutan.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ ストレスチェック</span></p>
+<p><span class="highlight">50<ruby>人<rt>にん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>の<ruby>事業場<rt>じぎょうじょう</rt></ruby></span>では、<span class="highlight"><ruby>医師<rt>いし</rt></ruby>、<ruby>保健師<rt>ほけんし</rt></ruby>等による<ruby>毎年<rt>まいとし</rt></ruby>1<ruby>回<rt>かい</rt></ruby>、<ruby>定期的<rt>ていきてき</rt></ruby>に<ruby>心理的<rt>しんりてき</rt></ruby>な<ruby>負担<rt>ふたん</rt></ruby>の<ruby>程度<rt>ていど</rt></ruby></span>を<ruby>把握<rt>はあく</rt></ruby>するためのストレスチェックを<ruby>実施<rt>じっし</rt></ruby>することが<span class="highlight"><ruby>義務<rt>ぎむ</rt></ruby><ruby>付<rt>づ</rt></ruby>けられています</span>。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Pemeriksaan Stres</span></p>
+<p>Di <span class="highlight">tempat kerja dengan 50 karyawan atau lebih</span>, <span class="highlight">diwajibkan</span> melaksanakan pemeriksaan stres untuk <span class="highlight">memahami tingkat beban mental secara teratur, setahun sekali</span> oleh <span class="highlight">dokter, perawat kesehatan, dll</span>.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>労働安全衛生法<rt>ろうどうあんぜんえいせいほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>労働安全衛生法<rt>ろうどうあんぜんえいせいほう</rt></ruby></td><td>ろうどうあんぜんえいせいほう</td><td>UU K3</td><td class="poin-cell"><div class="poin-merged"><ruby>職場<rt>しょくば</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>と<ruby>健康<rt>けんこう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>法律<rt>ほうりつ</rt></ruby><span class="id-text">UU yang melindungi keselamatan dan kesehatan kerja.</span></div></td></tr>
+<tr><td><ruby>安全第一<rt>あんぜんだいいち</rt></ruby></td><td>あんぜんだいいち</td><td>Keselamatan nomor satu</td><td class="poin-cell"><div class="poin-merged"><ruby>何<rt>なに</rt></ruby>よりも<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>優先<rt>ゆうせん</rt></ruby>する<span class="id-text">Mengutamakan keselamatan di atas segalanya.</span></div></td></tr>
+<tr><td><ruby>安全旗<rt>あんぜんき</rt></ruby></td><td>あんぜんき</td><td>Bendera keselamatan</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>のシンボル<span class="id-text">Simbol keselamatan.</span></div></td></tr>
+<tr><td><ruby>安全衛生旗<rt>あんぜんえいせいき</rt></ruby></td><td>あんぜんえいせいき</td><td>Bendera K3 terpadu</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>+<ruby>健康<rt>けんこう</rt></ruby>+<ruby>衛生<rt>えいせい</rt></ruby>を<ruby>一体<rt>いったい</rt></ruby>で<ruby>推進<rt>すいしん</rt></ruby><span class="id-text">Mempromosikan keselamatan + kesehatan + kebersihan secara terpadu.</span></div></td></tr>
+<tr><td><ruby>無事故<rt>むじこ</rt></ruby>・<ruby>無災害<rt>むさいがい</rt></ruby></td><td>むじこ・むさいがい</td><td>Tanpa kecelakaan &amp; bencana</td><td class="poin-cell"><div class="poin-merged"><ruby>事故<rt>じこ</rt></ruby>ゼロを<ruby>目指<rt>めざ</rt></ruby>す<ruby>目標<rt>もくひょう</rt></ruby><span class="id-text">Target nol kecelakaan.</span></div></td></tr>
+<tr><td><ruby>責務<rt>せきむ</rt></ruby></td><td>せきむ</td><td>Kewajiban</td><td class="poin-cell"><div class="poin-merged"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>が<ruby>守<rt>まも</rt></ruby>るべき<ruby>責任<rt>せきにん</rt></ruby><span class="id-text">Tanggung jawab yang harus dipatuhi pekerja.</span></div></td></tr>
+<tr><td><ruby>労働災害<rt>ろうどうさいがい</rt></ruby></td><td>ろうどうさいがい</td><td>Kecelakaan kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>仕事中<rt>しごとちゅう</rt></ruby>の<ruby>ケガ<rt>けが</rt></ruby>や<ruby>死亡<rt>しぼう</rt></ruby><span class="id-text">Cedera/kematian saat kerja.</span></div></td></tr>
+<tr><td><ruby>安全衛生教育<rt>あんぜんえいせいきょういく</rt></ruby></td><td>あんぜんえいせいきょういく</td><td>Pendidikan K3</td><td class="poin-cell"><div class="poin-merged"><ruby>新<rt>あたら</rt></ruby>しい<ruby>仕事<rt>しごと</rt></ruby>や<ruby>変更<rt>へんこう</rt></ruby><ruby>時<rt>とき</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby><span class="id-text">Diperlukan saat kerja baru atau perubahan tugas.</span></div></td></tr>
+<tr><td><ruby>技能講習<rt>ぎのうこうしゅう</rt></ruby></td><td>ぎのうこうしゅう</td><td>Pelatihan keterampilan</td><td class="poin-cell"><div class="poin-merged">クレーンなど<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>資格<rt>しかく</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby><span class="id-text">Diperlukan kualifikasi khusus seperti crane.</span></div></td></tr>
+<tr><td><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby></td><td>ついらく・てんらく</td><td>Jatuh/terpeleset</td><td class="poin-cell"><div class="poin-merged"><ruby>死亡事故<rt>しぼうじこ</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby><ruby>第1位<rt>だいいちい</rt></ruby><span class="id-text">Penyebab kematian nomor 1.</span></div></td></tr>
+<tr><td><ruby>高所作業<rt>こうしょさぎょう</rt></ruby></td><td>こうしょさぎょう</td><td>Pekerjaan ketinggian</td><td class="poin-cell"><div class="poin-merged"><ruby>高<rt>たか</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>での<ruby>作業<rt>さぎょう</rt></ruby><span class="id-text">Bekerja di tempat tinggi.</span></div></td></tr>
+<tr><td><ruby>フルハーネス型<rt>フルハーネスがた</rt></ruby></td><td>フルハーネスがた</td><td>Tipe full harness</td><td class="poin-cell"><div class="poin-merged"><ruby>高所<rt>こうしょ</rt></ruby>での<ruby>墜落<rt>ついらく</rt></ruby><ruby>防止<rt>ぼうし</rt></ruby><ruby>用<rt>よう</rt></ruby><ruby>保護具<rt>ほごぐ</rt></ruby><span class="id-text">Alat pelindung jatuh di ketinggian.</span></div></td></tr>
+<tr><td><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby></td><td>ねっちゅうしょう</td><td>Sengatan panas</td><td class="poin-cell"><div class="poin-merged"><ruby>夏<rt>なつ</rt></ruby>の<ruby>現場<rt>げんば</rt></ruby>で<ruby>注意<rt>ちゅうい</rt></ruby>すべき<ruby>病気<rt>びょうき</rt></ruby><span class="id-text">Penyakit yang harus diwaspadai di musim panas.</span></div></td></tr>
+<tr><td><ruby>塩飴<rt>しおあめ</rt></ruby></td><td>しおあめ</td><td>Permen garam</td><td class="poin-cell"><div class="poin-merged"><ruby>塩分<rt>えんぶん</rt></ruby>を<ruby>補給<rt>ほきゅう</rt></ruby>する<ruby>飴<rt>あめ</rt></ruby><span class="id-text">Permen untuk mengganti garam.</span></div></td></tr>
+<tr><td>リスクアセスメント</td><td>リスクアセスメント</td><td>Risk assessment</td><td class="poin-cell"><div class="poin-merged"><ruby>危険<rt>きけん</rt></ruby>を<ruby>事前<rt>じぜん</rt></ruby>に<ruby>見<rt>み</rt></ruby>つけて<ruby>対策<rt>たいさく</rt></ruby>する<span class="id-text">Menemukan bahaya di muka dan mengambil tindakan.</span></div></td></tr>
+<tr><td><ruby>危険予知活動<rt>きけんよちかつどう</rt></ruby></td><td>きけんよちかつどう</td><td>KY activity</td><td class="poin-cell"><div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>で<ruby>危険<rt>きけん</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>する<ruby>活動<rt>かつどう</rt></ruby><span class="id-text">Aktivitas memprediksi bahaya di lapangan.</span></div></td></tr>
+<tr><td><ruby>健康診断<rt>けんこうしんだん</rt></ruby></td><td>けんこうしんだん</td><td>Pemeriksaan kesehatan</td><td class="poin-cell"><div class="poin-merged">1<ruby>年<rt>ねん</rt></ruby>に1<ruby>回<rt>かい</rt></ruby>、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>義務<rt>ぎむ</rt></ruby><span class="id-text">1x setahun, kewajiban perusahaan.</span></div></td></tr>
+<tr><td>ストレスチェック</td><td>ストレスチェック</td><td>Pemeriksaan stres</td><td class="poin-cell"><div class="poin-merged">50<ruby>人以上<rt>にんいじょう</rt></ruby>の<ruby>事業場<rt>じぎょうじょう</rt></ruby>で<ruby>義務<rt>ぎむ</rt></ruby><span class="id-text">Wajib di tempat kerja 50+ karyawan.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.1.3 最低賃金法 ==================== -->
+<h3><span class="h3-icon">💰</span>2.1.3 <ruby>最低賃金法<rt>さいていちんぎんほう</rt></ruby> - UU Upah Minimum</h3>
+
+<div class="section-box">
+
+<h4><span class="h4-icon">📖</span>① <ruby>概要<rt>がいよう</rt></ruby> - Ringkasan</h4>
+<div class="jp">
+<p><ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>の<ruby>改善<rt>かいぜん</rt></ruby>を<ruby>図<rt>はか</rt></ruby>り、<span class="highlight"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>の<ruby>安定<rt>あんてい</rt></ruby></span>、<span class="highlight"><ruby>労働力<rt>ろうどうりょく</rt></ruby>の<ruby>質的<rt>しつてき</rt></ruby><ruby>向上<rt>こうじょう</rt></ruby></span>および<span class="highlight"><ruby>事業<rt>じぎょう</rt></ruby>の<ruby>公正<rt>こうせい</rt></ruby>な<ruby>競争<rt>きょうそう</rt></ruby>の<ruby>確保<rt>かくほ</rt></ruby></span>のために<ruby>最低賃金<rt>さいていちんぎん</rt></ruby>が<ruby>定<rt>さだ</rt></ruby>められています。</p>
+</div>
+<div class="id">
+<p>Upah minimum ditetapkan untuk <span class="highlight">meningkatkan kondisi kerja, menstabilkan kehidupan pekerja</span>, <span class="highlight">meningkatkan kualitas tenaga kerja</span>, dan <span class="highlight">memastikan persaingan usaha yang adil</span>.</p>
+</div>
+
+<h4><span class="h4-icon">🎯</span>② ポイント - Poin-Poin Penting</h4>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>地域別最低賃金<rt>ちいきべつさいていちんぎん</rt></ruby></span></p>
+<p><ruby>地域<rt>ちいき</rt></ruby>によって<ruby>物価<rt>ぶっか</rt></ruby>や<ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>賃金水準<rt>ちんぎんすいじゅん</rt></ruby>などが<ruby>異<rt>こと</rt></ruby>なるため、<span class="highlight"><ruby>都道府県単位<rt>とどうふけんたんい</rt></ruby>の<ruby>地域別最低賃金<rt>ちいきべつさいていちんぎん</rt></ruby></span>が<ruby>決<rt>き</rt></ruby>められています。<ruby>最低賃金<rt>さいていちんぎん</rt></ruby>は、<ruby>官報<rt>かんぽう</rt></ruby>に<ruby>公示<rt>こうじ</rt></ruby>されるほか、<ruby>各都道府県労働局<rt>かくとどうふけんろうどうきょく</rt></ruby>のホームページなどで<ruby>通知<rt>つうち</rt></ruby>されています。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Upah Minimum Regional</span></p>
+<p>Karena harga barang dan tingkat upah pekerja berbeda-beda tergantung daerah, <span class="highlight">upah minimum regional per prefektur</span> ditetapkan. Upah minimum diumumkan di Kanpō (Berita Resmi) dan diberitahukan melalui situs web masing-masing Biro Ketenagakerjaan Prefektur.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>最低賃金法<rt>さいていちんぎんほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>最低賃金法<rt>さいていちんぎんほう</rt></ruby></td><td>さいていちんぎんほう</td><td>UU Upah Minimum</td><td class="poin-cell"><div class="poin-merged"><ruby>最低<rt>さいてい</rt></ruby>の<ruby>賃金<rt>ちんぎん</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>める<ruby>法律<rt>ほうりつ</rt></ruby><span class="id-text">UU yang menetapkan upah minimum.</span></div></td></tr>
+<tr><td><ruby>地域別最低賃金<rt>ちいきべつさいていちんぎん</rt></ruby></td><td>ちいきべつさいていちんぎん</td><td>Upah minimum regional</td><td class="poin-cell"><div class="poin-merged"><ruby>都道府県<rt>とどうふけん</rt></ruby>ごとに<ruby>決<rt>き</rt></ruby>められる<ruby>最低賃金<rt>さいていちんぎん</rt></ruby><span class="id-text">Upah minimum yang ditetapkan per prefektur.</span></div></td></tr>
+<tr><td><ruby>労働力<rt>ろうどうりょく</rt></ruby>の<ruby>質的向上<rt>しつてきこうじょう</rt></ruby></td><td>ろうどうりょくのしつてきこうじょう</td><td>Peningkatan kualitas tenaga kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>能力<rt>のうりょく</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げること<span class="id-text">Meningkatkan kemampuan pekerja.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.1.4 労災保険法 ==================== -->
+<h3><span class="h3-icon">🏥</span>2.1.4 <ruby>労働災害補償保険<rt>ろうどうさいがいほしょうほけん</rt></ruby>（<ruby>労災保険<rt>ろうさいほけん</rt></ruby>）<ruby>法<rt>ほう</rt></ruby> - UU Asuransi Kompensasi Kecelakaan Kerja</h3>
+
+<div class="section-box">
+
+<h4><span class="h4-icon">📖</span>① <ruby>概要<rt>がいよう</rt></ruby> - Ringkasan</h4>
+<div class="jp">
+<p><span class="highlight"><ruby>業務上災害<rt>ぎょうむじょうさいがい</rt></ruby>または<ruby>通勤災害<rt>つうきんさいがい</rt></ruby>により、<ruby>労働者<rt>ろうどうしゃ</rt></ruby>が<ruby>負傷<rt>ふしょう</rt></ruby>した<ruby>場合<rt>ばあい</rt></ruby>、<ruby>病気<rt>びょうき</rt></ruby>になった<ruby>場合<rt>ばあい</rt></ruby>、<ruby>障害<rt>しょうがい</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>った<ruby>場合<rt>ばあい</rt></ruby>、<ruby>死亡<rt>しぼう</rt></ruby>した<ruby>場合<rt>ばあい</rt></ruby>に、<ruby>労災保険<rt>ろうさいほけん</rt></ruby>で<ruby>被災者<rt>ひさいしゃ</rt></ruby>またはその<ruby>遺族<rt>いぞく</rt></ruby>に<ruby>対<rt>たい</rt></ruby>し<ruby>保険給付<rt>ほけんきゅうふ</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われます</span>。</p>
+<p><span class="highlight"><ruby>病院<rt>びょういん</rt></ruby>での<ruby>治療費<rt>ちりょうひ</rt></ruby>は<ruby>労災保険<rt>ろうさいほけん</rt></ruby>から<ruby>支払<rt>しはら</rt></ruby>われ、<ruby>保険料<rt>ほけんりょう</rt></ruby>は<ruby>全額<rt>ぜんがく</rt></ruby><ruby>事業主<rt>じぎょうぬし</rt></ruby>の<ruby>負担<rt>ふたん</rt></ruby></span>です。</p>
+<p><ruby>万<rt>まん</rt></ruby>が<ruby>一<rt>いち</rt></ruby>、<ruby>事故<rt>じこ</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>した<ruby>場合<rt>ばあい</rt></ruby>、<span class="highlight"><ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>、<ruby>被災者<rt>ひさいしゃ</rt></ruby>の<ruby>救助<rt>きゅうじょ</rt></ruby>が<ruby>優先<rt>ゆうせん</rt></ruby></span>されます。また、<ruby>事故<rt>じこ</rt></ruby>が<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>かどうかは、<span class="highlight"><ruby>労働基準監督署<rt>ろうどうきじゅんかんとくしょ</rt></ruby>によって<ruby>事故調査<rt>じこちょうさ</rt></ruby>がされた<ruby>上<rt>うえ</rt></ruby>で<ruby>判断<rt>はんだん</rt></ruby></span>されます。</p>
+</div>
+<div class="id">
+<p>Jika pekerja <span class="highlight">mengalami cedera, sakit, cacat, atau meninggal akibat kecelakaan kerja atau kecelakaan perjalanan</span>, <span class="highlight">asuransi kecelakaan kerja akan memberikan tunjangan</span> kepada korban atau ahli warisnya.</p>
+<p><span class="highlight">Biaya pengobatan di rumah sakit dibayar oleh asuransi kecelakaan kerja, dan premi sepenuhnya ditanggung oleh pengusaha</span>.</p>
+<p>Jika terjadi kecelakaan, <span class="highlight">setelah memastikan keselamatan, penyelamatan korban diprioritaskan</span>. Apakah kecelakaan tersebut termasuk kecelakaan kerja atau tidak, <span class="highlight">ditentukan setelah penyelidikan oleh Kantor Pengawas Standar Ketenagakerjaan</span>.</p>
+</div>
+
+<h4><span class="h4-icon">🎯</span>② ポイント - Poin-Poin Penting</h4>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>業務災害<rt>ぎょうむさいがい</rt></ruby></span></p>
+<p><ruby>業務災害<rt>ぎょうむさいがい</rt></ruby>とは、<ruby>被災<rt>ひさい</rt></ruby>した<ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<span class="highlight"><ruby>業務<rt>ぎょうむ</rt></ruby>としての<ruby>行為<rt>こうい</rt></ruby>や<ruby>事業場<rt>じぎょうじょう</rt></ruby>の<ruby>施設<rt>しせつ</rt></ruby>・<ruby>設備<rt>せつび</rt></ruby>の<ruby>管理状況<rt>かんりじょうきょう</rt></ruby></span>などが<ruby>原因<rt>げんいん</rt></ruby>となって<ruby>発生<rt>はっせい</rt></ruby>する<ruby>災害<rt>さいがい</rt></ruby>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Kecelakaan Akibat Kerja</span></p>
+<p>Kecelakaan akibat kerja adalah kecelakaan yang terjadi karena <span class="highlight">tindakan pekerja dalam pekerjaannya atau kondisi pengelolaan fasilitas/peralatan tempat kerja</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>通勤災害<rt>つうきんさいがい</rt></ruby></span></p>
+<p><ruby>通勤災害<rt>つうきんさいがい</rt></ruby>とは、<span class="highlight"><ruby>住居<rt>じゅうきょ</rt></ruby>と<ruby>就業場所<rt>しゅうぎょうばしょ</rt></ruby>との<ruby>間<rt>あいだ</rt></ruby>の<ruby>往復<rt>おうふく</rt></ruby></span>、<span class="highlight"><ruby>就業場所<rt>しゅうぎょうばしょ</rt></ruby>から<ruby>他<rt>ほか</rt></ruby>の<ruby>就業場所<rt>しゅうぎょうばしょ</rt></ruby>への<ruby>移動途中<rt>いどうとちゅう</rt></ruby></span>の<ruby>災害<rt>さいがい</rt></ruby>です。<span class="highlight"><ruby>合理的<rt>ごうりてき</rt></ruby>な<ruby>経路<rt>けいろ</rt></ruby>および<ruby>方法<rt>ほうほう</rt></ruby></span>での<ruby>事故<rt>じこ</rt></ruby>が<ruby>要件<rt>ようけん</rt></ruby>となっています。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Kecelakaan Perjalanan</span></p>
+<p>Kecelakaan perjalanan adalah kecelakaan yang terjadi saat <span class="highlight">pergi-pulang antara tempat tinggal dan tempat kerja</span>, atau <span class="highlight">perpindahan antar tempat kerja</span>. Syaratnya adalah kecelakaan tersebut terjadi melalui <span class="highlight">rute dan metode yang wajar</span>.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>労災保険法<rt>ろうさいほけんほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>労働者災害補償保険法<rt>ろうどうしゃさいがいほしょうほけんほう</rt></ruby></td><td>ろうどうしゃさいがいほしょうほけんほう</td><td>UU Asuransi Kompensasi Kecelakaan Kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>労災<rt>ろうさい</rt></ruby>の<ruby>給付<rt>きゅうふ</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>める<ruby>法律<rt>ほうりつ</rt></ruby><span class="id-text">UU yang menetapkan tunjangan kecelakaan kerja.</span></div></td></tr>
+<tr><td><ruby>業務災害<rt>ぎょうむさいがい</rt></ruby></td><td>ぎょうむさいがい</td><td>Kecelakaan akibat kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>仕事<rt>しごと</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby>のケガ・<ruby>病気<rt>びょうき</rt></ruby><span class="id-text">Cedera/penyakit akibat pekerjaan.</span></div></td></tr>
+<tr><td><ruby>通勤災害<rt>つうきんさいがい</rt></ruby></td><td>つうきんさいがい</td><td>Kecelakaan perjalanan</td><td class="poin-cell"><div class="poin-merged"><ruby>通勤<rt>つうきん</rt></ruby><ruby>途中<rt>とちゅう</rt></ruby>の<ruby>事故<rt>じこ</rt></ruby><span class="id-text">Kecelakaan saat perjalanan kerja.</span></div></td></tr>
+<tr><td><ruby>療養給付<rt>りょうようきゅうふ</rt></ruby></td><td>りょうようきゅうふ</td><td>Kompensasi perawatan</td><td class="poin-cell"><div class="poin-merged"><ruby>病院<rt>びょういん</rt></ruby>の<ruby>治療費<rt>ちりょうひ</rt></ruby>が<ruby>給付<rt>きゅうふ</rt></ruby>される<span class="id-text">Biaya pengobatan RS ditanggung.</span></div></td></tr>
+<tr><td><ruby>休業給付<rt>きゅうぎょうきゅうふ</rt></ruby></td><td>きゅうぎょうきゅうふ</td><td>Kompensasi cuti kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>働<rt>はたら</rt></ruby>けない<ruby>間<rt>あいだ</rt></ruby>の<ruby>賃金<rt>ちんぎん</rt></ruby><ruby>補償<rt>ほしょう</rt></ruby><span class="id-text">Kompensasi upah saat tidak bisa kerja.</span></div></td></tr>
+<tr><td><ruby>遺族給付<rt>いぞくきゅうふ</rt></ruby></td><td>いぞくきゅうふ</td><td>Kompensasi ahli waris</td><td class="poin-cell"><div class="poin-merged"><ruby>死亡<rt>しぼう</rt></ruby><ruby>時<rt>とき</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>へ<ruby>支給<rt>しきゅう</rt></ruby><span class="id-text">Diberikan ke keluarga saat meninggal.</span></div></td></tr>
+<tr><td><ruby>労災隠<rt>ろうさいかく</rt></ruby>し</td><td>ろうさいかくし</td><td>Menyembunyikan kecelakaan kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>労災<rt>ろうさい</rt></ruby>を<ruby>報告<rt>ほうこく</rt></ruby>せず<ruby>隠<rt>かく</rt></ruby>す<ruby>犯罪<rt>はんざい</rt></ruby><span class="id-text">Kejahatan menyembunyikan kecelakaan kerja.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.1.5 雇用保険法 ==================== -->
+<h3><span class="h3-icon">📋</span>2.1.5 <ruby>雇用保険法<rt>こようほけんほう</rt></ruby> - UU Asuransi Ketenagakerjaan</h3>
+
+<div class="section-box">
+
+<h4><span class="h4-icon">📖</span>① <ruby>概要<rt>がいよう</rt></ruby> - Ringkasan</h4>
+<div class="jp">
+<p><ruby>人<rt>ひと</rt></ruby>を<ruby>雇用<rt>こよう</rt></ruby>する<ruby>事業主<rt>じぎょうぬし</rt></ruby>は<ruby>雇用保険<rt>こようほけん</rt></ruby>の<ruby>加入<rt>かにゅう</rt></ruby>が<span class="highlight"><ruby>義務<rt>ぎむ</rt></ruby><ruby>付<rt>づ</rt></ruby>けられています</span>。<ruby>雇用保険<rt>こようほけん</rt></ruby>に<ruby>加入<rt>かにゅう</rt></ruby>すると「<span class="highlight"><ruby>雇用保険被保険者証<rt>こようほけんひほけんしゃしょう</rt></ruby></span>」が<ruby>本人<rt>ほんにん</rt></ruby>に<ruby>渡<rt>わた</rt></ruby>されます。<ruby>雇用保険<rt>こようほけん</rt></ruby>は、「<span class="highlight"><ruby>失業等給付<rt>しつぎょうとうきゅうふ</rt></ruby></span>」と「<span class="highlight"><ruby>雇用保険二事業<rt>こようほけんにじぎょう</rt></ruby></span>」とから<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>っています。</p>
+<p><ruby>失業等給付<rt>しつぎょうとうきゅうふ</rt></ruby>とは、<span class="highlight"><ruby>失業<rt>しつぎょう</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>や<ruby>教育訓練<rt>きょういくくんれん</rt></ruby>を<ruby>受<rt>う</rt></ruby>ける<ruby>人<rt>ひと</rt></ruby>等<rt>とう</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>お金<rt>かね</rt></ruby>が<ruby>支払<rt>しはら</rt></ruby>われる<ruby>制度<rt>せいど</rt></ruby></span>です。<ruby>保険料<rt>ほけんりょう</rt></ruby>は<ruby>労働者<rt>ろうどうしゃ</rt></ruby><ruby>本人<rt>ほんにん</rt></ruby>と<ruby>事業主<rt>じぎょうぬし</rt></ruby>が<ruby>支払<rt>しはら</rt></ruby>います。</p>
+</div>
+<div class="id">
+<p>Pengusaha yang mempekerjakan orang <span class="highlight">wajib mengikuti asuransi ketenagakerjaan</span>. Setelah mengikuti asuransi ketenagakerjaan, "<span class="highlight">Kartu Peserta Asuransi Ketenagakerjaan</span>" akan diberikan kepada yang bersangkutan. Asuransi ketenagakerjaan terdiri dari "<span class="highlight">Tunjangan Pengangguran dll</span>" dan "<span class="highlight">Dua Proyek Asuransi Ketenagakerjaan</span>".</p>
+<p>Tunjangan Pengangguran dll adalah <span class="highlight">sistem di mana uang dibayarkan kepada orang yang menganggur atau orang yang menerima pelatihan kerja, dll</span>. Premi dibayar oleh pekerja sendiri dan pengusaha.</p>
+</div>
+
+<h4><span class="h4-icon">🎯</span>② ポイント - Poin-Poin Penting</h4>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>雇用保険<rt>こようほけん</rt></ruby>の<ruby>支給要件<rt>しきゅうようけん</rt></ruby></span></p>
+<p>(1) <ruby>雇用保険<rt>こようほけん</rt></ruby>の<span class="highlight"><ruby>被保険者<rt>ひほけんしゃ</rt></ruby></span>（<ruby>保険<rt>ほけん</rt></ruby>がかけられている<ruby>人<rt>ひと</rt></ruby>）が<span class="highlight"><ruby>離職<rt>りしょく</rt></ruby></span>し、<span class="highlight"><ruby>労働<rt>ろうどう</rt></ruby>の<ruby>意思<rt>いし</rt></ruby>および<ruby>能力<rt>のうりょく</rt></ruby></span>があるにもかかわらず、<span class="highlight"><ruby>職業<rt>しょくぎょう</rt></ruby>に<ruby>就<rt>つ</rt></ruby>くことができない「<ruby>失業<rt>しつぎょう</rt></ruby>」</span>であること。</p>
+<p>(2) <span class="highlight"><ruby>離職<rt>りしょく</rt></ruby>の<ruby>日<rt>ひ</rt></ruby><ruby>以前<rt>いぜん</rt></ruby>2<ruby>年<rt>ねん</rt></ruby><ruby>間<rt>かん</rt></ruby></span>に<span class="highlight"><ruby>被保険者期間<rt>ひほけんしゃきかん</rt></ruby></span>が<ruby>通算<rt>つうさん</rt></ruby>して<span class="highlight">12<ruby>か月<rt>げつ</rt></ruby><ruby>以上<rt>いじょう</rt></ruby></span>あること。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Syarat Penerimaan Asuransi Ketenagakerjaan</span></p>
+<p>(1) Penerima asuransi (orang yang diasuransikan) <span class="highlight">berhenti bekerja</span>, dan meskipun <span class="highlight">ada kemauan dan kemampuan untuk bekerja</span>, <span class="highlight">tidak dapat mendapatkan pekerjaan</span> ("pengangguran").</p>
+<p>(2) <span class="highlight">Periode sebagai penerima asuransi</span> dalam <span class="highlight">2 tahun sebelum tanggal berhenti</span> secara total <span class="highlight">minimal 12 bulan</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>雇用保険<rt>こようほけん</rt></ruby>の<ruby>給付<rt>きゅうふ</rt></ruby></span></p>
+<p><span class="highlight"><ruby>失業状態<rt>しつぎょうじょうたい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>に<ruby>給付<rt>きゅうふ</rt></ruby>されるのが<ruby>求職者給付<rt>きゅうしょくしゃきゅうふ</rt></ruby></span>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Tunjangan Asuransi Ketenagakerjaan</span></p>
+<p>Yang diberikan <span class="highlight">saat dalam keadaan menganggur adalah Tunjangan Pencari Kerja</span>.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>雇用保険法<rt>こようほけんほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>雇用保険法<rt>こようほけんほう</rt></ruby></td><td>こようほけんほう</td><td>UU Asuransi Ketenagakerjaan</td><td class="poin-cell"><div class="poin-merged"><ruby>失業<rt>しつぎょう</rt></ruby><ruby>時<rt>とき</rt></ruby>の<ruby>給付<rt>きゅうふ</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>める<span class="id-text">Menetapkan tunjangan saat pengangguran.</span></div></td></tr>
+<tr><td><ruby>被保険者<rt>ひほけんしゃ</rt></ruby></td><td>ひほけんしゃ</td><td>Penerima asuransi</td><td class="poin-cell"><div class="poin-merged"><ruby>雇用保険<rt>こようほけん</rt></ruby>に<ruby>加入<rt>かにゅう</rt></ruby>している<ruby>人<rt>ひと</rt></ruby><span class="id-text">Orang yang ikut asuransi ketenagakerjaan.</span></div></td></tr>
+<tr><td><ruby>離職<rt>りしょく</rt></ruby></td><td>りしょく</td><td>Berhenti kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>辞<rt>や</rt></ruby>めること<span class="id-text">Keluar dari perusahaan.</span></div></td></tr>
+<tr><td><ruby>失業<rt>しつぎょう</rt></ruby></td><td>しつぎょう</td><td>Pengangguran</td><td class="poin-cell"><div class="poin-merged"><ruby>働<rt>はたら</rt></ruby>く<ruby>意思<rt>いし</rt></ruby>があるのに<ruby>仕事<rt>しごと</rt></ruby>がない<span class="id-text">Ada kemauan kerja tapi tidak ada pekerjaan.</span></div></td></tr>
+<tr><td><ruby>被保険者期間<rt>ひほけんしゃきかん</rt></ruby></td><td>ひほけんしゃきかん</td><td>Periode asuransi</td><td class="poin-cell"><div class="poin-merged"><ruby>保険<rt>ほけん</rt></ruby>に<ruby>加入<rt>かにゅう</rt></ruby>していた<ruby>期間<rt>きかん</rt></ruby><span class="id-text">Periode ikut asuransi.</span></div></td></tr>
+<tr><td><ruby>求職者給付<rt>きゅうしょくしゃきゅうふ</rt></ruby></td><td>きゅうしょくしゃきゅうふ</td><td>Tunjangan pencari kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>失業状態<rt>しつぎょうじょうたい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>に<ruby>給付<rt>きゅうふ</rt></ruby>される<span class="id-text">Diberikan saat dalam keadaan menganggur.</span></div></td></tr>
+<tr><td><ruby>失業等給付<rt>しつぎょうとうきゅうふ</rt></ruby></td><td>しつぎょうとうきゅうふ</td><td>Tunjangan pengangguran dll</td><td class="poin-cell"><div class="poin-merged"><ruby>失業<rt>しつぎょう</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>などに<ruby>支払<rt>しはら</rt></ruby>われる<span class="id-text">Dibayarkan kepada orang yang menganggur dll.</span></div></td></tr>
+<tr><td><ruby>雇用保険被保険者証<rt>こようほけんひほけんしゃしょう</rt></ruby></td><td>こようほけんひほけんしゃしょう</td><td>Kartu peserta asuransi</td><td class="poin-cell"><div class="poin-merged"><ruby>雇用保険<rt>こようほけん</rt></ruby>に<ruby>加入<rt>かにゅう</rt></ruby>すると<ruby>渡<rt>わた</rt></ruby>される<span class="id-text">Diberikan saat ikut asuransi ketenagakerjaan.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.1.6 建設労働者雇用改善法 ==================== -->
+<h3><span class="h3-icon">🏗️</span>2.1.6 <ruby>建設労働者雇用改善法<rt>けんせつろうどうしゃこようかいぜんほう</rt></ruby> - UU Peningkatan Ketenagakerjaan Pekerja Konstruksi</h3>
+
+<div class="section-box">
+
+<h4><span class="h4-icon">📖</span>① <ruby>概要<rt>がいよう</rt></ruby> - Ringkasan</h4>
+<div class="jp">
+<p><ruby>建設業<rt>けんせつぎょう</rt></ruby>の<ruby>雇用環境<rt>こようかんきょう</rt></ruby>の<ruby>問題点<rt>もんだいてん</rt></ruby>を<ruby>改善<rt>かいぜん</rt></ruby>するために、「<span class="highlight"><ruby>建設雇用改善計画<rt>けんせつこようかいぜんけいかく</rt></ruby></span>」が<ruby>策定<rt>さくてい</rt></ruby>され、<ruby>建設業<rt>けんせつぎょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<span class="highlight"><ruby>雇用<rt>こよう</rt></ruby>の<ruby>改善<rt>かいぜん</rt></ruby>、<ruby>能力<rt>のうりょく</rt></ruby>の<ruby>開発<rt>かいはつ</rt></ruby>・<ruby>向上<rt>こうじょう</rt></ruby>、<ruby>福祉<rt>ふくし</rt></ruby>の<ruby>増進<rt>ぞうしん</rt></ruby></span>等<rt>とう</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>施策<rt>しさく</rt></ruby>の<ruby>基本事項<rt>きほんじこう</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>めています。</p>
+</div>
+<div class="id">
+<p>Untuk <span class="highlight">memperbaiki masalah lingkungan kerja di industri konstruksi</span>, "<span class="highlight">Rencana Peningkatan Ketenagakerjaan Konstruksi</span>" dirumuskan dan menetapkan hal-hal pokok kebijakan terkait <span class="highlight">perbaikan ketenagakerjaan, pengembangan &amp; peningkatan kemampuan, peningkatan kesejahteraan</span> orang yang bekerja di industri konstruksi.</p>
+</div>
+
+<h4><span class="h4-icon">🎯</span>② <ruby>建設雇用改善計画<rt>けんせつこようかいぜんけいかく</rt></ruby> - Rencana Peningkatan Ketenagakerjaan Konstruksi</h4>
+<div class="jp">
+<p>2021<ruby>年度<rt>ねんど</rt></ruby>から2025<ruby>年度<rt>ねんど</rt></ruby>までを<ruby>計画期間<rt>けいかくきかん</rt></ruby>とする「<span class="highlight"><ruby>第10次建設雇用改善計画<rt>だいじゅうじけんせつこようかいぜんけいかく</rt></ruby></span>」の<ruby>内容<rt>ないよう</rt></ruby>は<ruby>次<rt>つぎ</rt></ruby>のとおりです。</p>
+<ul>
+<li><span class="highlight"><ruby>若年者<rt>じゃくねんしゃ</rt></ruby>の<ruby>確保<rt>かくほ</rt></ruby>・<ruby>育成<rt>いくせい</rt></ruby></span></li>
+<li><span class="highlight"><ruby>魅力<rt>みりょく</rt></ruby>ある<ruby>労働環境<rt>ろうどうかんきょう</rt></ruby>づくりに<ruby>向<rt>む</rt></ruby>けた<ruby>基盤整備<rt>きばんせいび</rt></ruby></span></li>
+<li><span class="highlight"><ruby>職業能力開発<rt>しょくぎょうのうりょくかいはつ</rt></ruby>の<ruby>促進<rt>そくしん</rt></ruby>、<ruby>技能継承<rt>ぎのうけいしょう</rt></ruby></span></li>
+<li><span class="highlight"><ruby>雇用改善推進体制<rt>こようかいぜんすいしんたいせい</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby></span></li>
+<li><span class="highlight"><ruby>外国人労働者<rt>がいこくじんろうどうしゃ</rt></ruby>への<ruby>対応<rt>たいおう</rt></ruby></span></li>
+</ul>
+</div>
+<div class="id">
+<p>"<span class="highlight">Rencana Peningkatan Ketenagakerjaan Konstruksi ke-10</span>" dengan periode 2021-2025 memiliki isi sebagai berikut:</p>
+<ul>
+<li><span class="highlight">Perolehan &amp; Pengembangan Tenaga Muda</span></li>
+<li><span class="highlight">Pengembangan Infrastruktur untuk Lingkungan Kerja yang Menarik</span></li>
+<li><span class="highlight">Promosi Pengembangan Kemampuan Kerja, Pewarisan Keterampilan</span></li>
+<li><span class="highlight">Pengembangan Sistem Peningkatan Ketenagakerjaan</span></li>
+<li><span class="highlight">Penanganan Pekerja Asing</span></li>
+</ul>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>建設労働者雇用改善法<rt>けんせつろうどうしゃこようかいぜんほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>建設労働者雇用改善法<rt>けんせつろうどうしゃこようかいぜんほう</rt></ruby></td><td>けんせつろうどうしゃこようかいぜんほう</td><td>UU Peningkatan Ketenagakerjaan Pekerja Konstruksi</td><td class="poin-cell"><div class="poin-merged"><ruby>建設<rt>けんせつ</rt></ruby><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>雇用<rt>こよう</rt></ruby>を<ruby>改善<rt>かいぜん</rt></ruby>する<ruby>法律<rt>ほうりつ</rt></ruby><span class="id-text">UU untuk meningkatkan ketenagakerjaan konstruksi.</span></div></td></tr>
+<tr><td><ruby>建設雇用改善計画<rt>けんせつこようかいぜんけいかく</rt></ruby></td><td>けんせつこようかいぜんけいかく</td><td>Rencana Peningkatan Ketenagakerjaan Konstruksi</td><td class="poin-cell"><div class="poin-merged">5<ruby>年<rt>ねん</rt></ruby>ごとの<ruby>計画<rt>けいかく</rt></ruby><span class="id-text">Rencana 5 tahunan.</span></div></td></tr>
+<tr><td><ruby>若年者<rt>じゃくねんしゃ</rt></ruby></td><td>じゃくねんしゃ</td><td>Tenaga muda</td><td class="poin-cell"><div class="poin-merged"><ruby>若<rt>わか</rt></ruby>い<ruby>労働者<rt>ろうどうしゃ</rt></ruby><span class="id-text">Pekerja muda.</span></div></td></tr>
+<tr><td><ruby>確保<rt>かくほ</rt></ruby>・<ruby>育成<rt>いくせい</rt></ruby></td><td>かくほ・いくせい</td><td>Perolehan &amp; pengembangan</td><td class="poin-cell"><div class="poin-merged"><ruby>人材<rt>じんざい</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めて<ruby>育<rt>そだ</rt></ruby>てる<span class="id-text">Mengumpulkan dan melatih SDM.</span></div></td></tr>
+<tr><td><ruby>魅力<rt>みりょく</rt></ruby>ある<ruby>労働環境<rt>ろうどうかんきょう</rt></ruby></td><td>みりょくあるろうどうかんきょう</td><td>Lingkungan kerja yang menarik</td><td class="poin-cell"><div class="poin-merged"><ruby>働<rt>はたら</rt></ruby>きやすい<ruby>環境<rt>かんきょう</rt></ruby><span class="id-text">Lingkungan kerja yang nyaman.</span></div></td></tr>
+<tr><td><ruby>技能継承<rt>ぎのうけいしょう</rt></ruby></td><td>ぎのうけいしょう</td><td>Pewarisan keterampilan</td><td class="poin-cell"><div class="poin-merged"><ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>次<rt>つぎ</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>へ<span class="id-text">Mewariskan teknologi ke generasi berikutnya.</span></div></td></tr>
+<tr><td><ruby>外国人労働者<rt>がいこくじんろうどうしゃ</rt></ruby></td><td>がいこくじんろうどうしゃ</td><td>Pekerja asing</td><td class="poin-cell"><div class="poin-merged"><ruby>外国<rt>がいこく</rt></ruby>から<ruby>来<rt>き</rt></ruby>て<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby><span class="id-text">Orang yang datang dari luar negeri untuk bekerja.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.1.7 職業能力開発促進法 ==================== -->
+<h3><span class="h3-icon">🎓</span>2.1.7 <ruby>職業能力開発促進法<rt>しょくぎょうのうりょくかいはつそくしんほう</rt></ruby> - UU Promosi Pengembangan Kemampuan Kerja</h3>
+
+<div class="section-box">
+
+<h4><span class="h4-icon">📖</span>① <ruby>概要<rt>がいよう</rt></ruby> - Ringkasan</h4>
+<div class="jp">
+<p><ruby>職業訓練<rt>しょくぎょうくんれん</rt></ruby>や<ruby>技能検定<rt>ぎのうけんてい</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>充実<rt>じゅうじつ</rt></ruby>させることなどにより、<span class="highlight"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>職業能力<rt>しょくぎょうのうりょく</rt></ruby>を<ruby>高<rt>たか</rt></ruby>める</span>ことを<ruby>目的<rt>もくてき</rt></ruby>とした<ruby>法律<rt>ほうりつ</rt></ruby>です。</p>
+</div>
+<div class="id">
+<p>UU yang bertujuan untuk <span class="highlight">meningkatkan kemampuan kerja pekerja</span> dengan memperkaya isi pelatihan kerja dan uji keterampilan, dll.</p>
+</div>
+
+<h4><span class="h4-icon">🎯</span>② ポイント - Poin-Poin Penting</h4>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>職業訓練<rt>しょくぎょうくんれん</rt></ruby></span></p>
+<p><ruby>職業<rt>しょくぎょう</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>な<span class="highlight"><ruby>技能<rt>ぎのう</rt></ruby>や<ruby>知識<rt>ちしき</rt></ruby>を<ruby>習得<rt>しゅうとく</rt></ruby>させること</span>により、<span class="highlight"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>能力<rt>のうりょく</rt></ruby>を<ruby>開発<rt>かいはつ</rt></ruby>し、<ruby>向上<rt>こうじょう</rt></ruby>させるための<ruby>訓練<rt>くんれん</rt></ruby></span>を<ruby>言<rt>い</rt></ruby>います。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Pelatihan Kerja</span></p>
+<p><span class="highlight">Pelatihan untuk mengembangkan dan meningkatkan kemampuan pekerja</span> dengan <span class="highlight">mempelajari keterampilan dan pengetahuan yang diperlukan untuk pekerjaan</span>.</p>
+</div>
+
+<div class="jp">
+<p><span class="highlight">□ <ruby>技能検定<rt>ぎのうけんてい</rt></ruby></span></p>
+<p><ruby>技能検定<rt>ぎのうけんてい</rt></ruby>とは、<span class="highlight"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>持<rt>も</rt></ruby>つ<ruby>技能<rt>ぎのう</rt></ruby>の<ruby>程度<rt>ていど</rt></ruby>を<ruby>検定<rt>けんてい</rt></ruby>し、これを<ruby>国<rt>くに</rt></ruby>が<ruby>証明<rt>しょうめい</rt></ruby>する<ruby>国家制度<rt>こっかせいど</rt></ruby></span>です。</p>
+</div>
+<div class="id">
+<p><span class="highlight">□ Uji Keterampilan</span></p>
+<p>Uji keterampilan adalah <span class="highlight">sistem nasional di mana negara menguji dan mensertifikasi tingkat keterampilan pekerja</span>.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>職業能力開発促進法<rt>しょくぎょうのうりょくかいはつそくしんほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>職業能力開発促進法<rt>しょくぎょうのうりょくかいはつそくしんほう</rt></ruby></td><td>しょくぎょうのうりょくかいはつそくしんほう</td><td>UU Promosi Pengembangan Kemampuan Kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>能力<rt>のうりょく</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>す<ruby>法律<rt>ほうりつ</rt></ruby><span class="id-text">UU yang mendorong pengembangan kemampuan pekerja.</span></div></td></tr>
+<tr><td><ruby>職業訓練<rt>しょくぎょうくんれん</rt></ruby></td><td>しょくぎょうくんれん</td><td>Pelatihan kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>仕事<rt>しごと</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>技能<rt>ぎのう</rt></ruby>を<ruby>習得<rt>しゅうとく</rt></ruby><span class="id-text">Mempelajari keterampilan yang diperlukan.</span></div></td></tr>
+<tr><td><ruby>技能検定<rt>ぎのうけんてい</rt></ruby></td><td>ぎのうけんてい</td><td>Uji keterampilan</td><td class="poin-cell"><div class="poin-merged"><ruby>国<rt>くに</rt></ruby>が<ruby>技能<rt>ぎのう</rt></ruby>を<ruby>証明<rt>しょうめい</rt></ruby>する<ruby>試験<rt>しけん</rt></ruby><span class="id-text">Ujian yang membuktikan keterampilan oleh negara.</span></div></td></tr>
+<tr><td><ruby>国家制度<rt>こっかせいど</rt></ruby></td><td>こっかせいど</td><td>Sistem nasional</td><td class="poin-cell"><div class="poin-merged"><ruby>国<rt>くに</rt></ruby>が<ruby>認<rt>みと</rt></ruby>める<ruby>制度<rt>せいど</rt></ruby><span class="id-text">Sistem yang diakui negara.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.2 建設業法 ==================== -->
+<h2><span class="h2-icon">🏗️</span><span class="h2-text">2.2 <ruby>建設業法<rt>けんせつぎょうほう</rt></ruby> - UU Konstruksi</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>建設業法<rt>けんせつぎょうほう</rt></ruby>は、<span class="highlight">5つの<ruby>目的<rt>もくてき</rt></ruby>を<ruby>達成<rt>たっせい</rt></ruby>することによって、「<ruby>公共<rt>こうきょう</rt></ruby>の<ruby>福祉<rt>ふくし</rt></ruby>の<ruby>増進<rt>ぞうしん</rt></ruby>」に<ruby>寄与<rt>きよ</rt></ruby>する</span>ことを<ruby>目的<rt>もくてき</rt></ruby>に<ruby>定<rt>さだ</rt></ruby>められた<ruby>法律<rt>ほうりつ</rt></ruby>です。</p>
+<p><span class="highlight">5つの<ruby>目的<rt>もくてき</rt></ruby></span></p>
+<ol>
+<li><span class="highlight"><ruby>建設業<rt>けんせつぎょう</rt></ruby>を<ruby>営<rt>いとな</rt></ruby>む<ruby>者<rt>もの</rt></ruby>の<ruby>資質<rt>ししつ</rt></ruby>の<ruby>向上<rt>こうじょう</rt></ruby>（<ruby>建設業許可<rt>けんせつぎょうきょか</rt></ruby>）</span></li>
+<li><span class="highlight"><ruby>建設工事<rt>けんせつこうじ</rt></ruby>の<ruby>請負契約<rt>うけおいけいやく</rt></ruby>の<ruby>適正化<rt>てきせいか</rt></ruby>（<ruby>見積書<rt>みつもりしょ</rt></ruby>・<ruby>契約書<rt>けいやくしょ</rt></ruby>）</span></li>
+<li><span class="highlight"><ruby>適正<rt>てきせい</rt></ruby>な<ruby>施工<rt>せこう</rt></ruby>の<ruby>確保<rt>かくほ</rt></ruby>（<ruby>主任技術者<rt>しゅにんぎじゅつしゃ</rt></ruby>・<ruby>監理技術者<rt>かんりぎじゅつしゃ</rt></ruby>）</span></li>
+<li><span class="highlight"><ruby>発注者<rt>はっちゅうしゃ</rt></ruby>の<ruby>保護<rt>ほご</rt></ruby>（<ruby>現場代理人<rt>げんばだいりにん</rt></ruby>、<ruby>施工体制台帳<rt>せこうたいせいだいちょう</rt></ruby>・<ruby>施工体系図<rt>せこうたいけいず</rt></ruby>）</span></li>
+<li><span class="highlight"><ruby>建設業<rt>けんせつぎょう</rt></ruby>の<ruby>健全<rt>けんぜん</rt></ruby>な<ruby>発達<rt>はったつ</rt></ruby>の<ruby>促進<rt>そくしん</rt></ruby></span></li>
+</ol>
+</div>
+<div class="id">
+<p>UU Konstruksi adalah UU yang ditetapkan dengan tujuan <span class="highlight">berkontribusi pada "peningkatan kesejahteraan publik" dengan mencapai 5 tujuan</span>.</p>
+<p><span class="highlight">5 Tujuan</span></p>
+<ol>
+<li><span class="highlight">Peningkatan kualitas orang yang menjalankan usaha konstruksi (Izin Usaha Konstruksi)</span></li>
+<li><span class="highlight">Optimalisasi kontrak kerja konstruksi (Surat Penawaran &amp; Surat Kontrak)</span></li>
+<li><span class="highlight">Memastikan pelaksanaan konstruksi yang tepat (Engineer Kepala &amp; Engineer Pengawas)</span></li>
+<li><span class="highlight">Perlindungan pemberi tugas (Agen Lapangan, Buku Pelaksanaan &amp; Bagan Sistem Pelaksanaan)</span></li>
+<li><span class="highlight">Promosi perkembangan konstruksi yang sehat</span></li>
+</ol>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>建設業法<rt>けんせつぎょうほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>建設業法<rt>けんせつぎょうほう</rt></ruby></td><td>けんせつぎょうほう</td><td>UU Konstruksi</td><td class="poin-cell"><div class="poin-merged"><ruby>建設業<rt>けんせつぎょう</rt></ruby>について<ruby>定<rt>さだ</rt></ruby>めた<ruby>法律<rt>ほうりつ</rt></ruby><span class="id-text">UU yang mengatur tentang industri konstruksi.</span></div></td></tr>
+<tr><td><ruby>建設業許可<rt>けんせつぎょうきょか</rt></ruby></td><td>けんせつぎょうきょか</td><td>Izin usaha konstruksi</td><td class="poin-cell"><div class="poin-merged"><ruby>建設業<rt>けんせつぎょう</rt></ruby>を<ruby>営<rt>いとな</rt></ruby>むために<ruby>必要<rt>ひつよう</rt></ruby><span class="id-text">Diperlukan untuk menjalankan usaha konstruksi.</span></div></td></tr>
+<tr><td><ruby>請負契約<rt>うけおいけいやく</rt></ruby></td><td>うけおいけいやく</td><td>Kontrak kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>を<ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>う<ruby>契約<rt>けいやく</rt></ruby><span class="id-text">Kontrak untuk menerima pekerjaan.</span></div></td></tr>
+<tr><td><ruby>主任技術者<rt>しゅにんぎじゅつしゃ</rt></ruby></td><td>しゅにんぎじゅつしゃ</td><td>Engineer kepala</td><td class="poin-cell"><div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>の<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>管理<rt>かんり</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby><span class="id-text">Orang yang mengelola teknis pekerjaan.</span></div></td></tr>
+<tr><td><ruby>監理技術者<rt>かんりぎじゅつしゃ</rt></ruby></td><td>かんりぎじゅつしゃ</td><td>Engineer pengawas</td><td class="poin-cell"><div class="poin-merged"><ruby>特定<rt>とくてい</rt></ruby><ruby>建設業<rt>けんせつぎょう</rt></ruby>の<ruby>工事<rt>こうじ</rt></ruby><ruby>現場<rt>げんば</rt></ruby>の<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>管理<rt>かんり</rt></ruby><span class="id-text">Manajemen teknis di lokasi konstruksi tertentu.</span></div></td></tr>
+<tr><td><ruby>現場代理人<rt>げんばだいりにん</rt></ruby></td><td>げんばだいりにん</td><td>Agen lapangan</td><td class="poin-cell"><div class="poin-merged"><ruby>現場<rt>げんば</rt></ruby>で<ruby>発注者<rt>はっちゅうしゃ</rt></ruby>との<ruby>窓口<rt>まどぐち</rt></ruby><span class="id-text">Penghubung dengan pemberi tugas di lapangan.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.3 建築基準法 ==================== -->
+<h2><span class="h2-icon">🏢</span><span class="h2-text">2.3 <ruby>建築基準法<rt>けんちくきじゅんほう</rt></ruby> - UU Standar Bangunan</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>建物<rt>たてもの</rt></ruby>を<ruby>建築<rt>けんちく</rt></ruby>するときや、<ruby>利用<rt>りよう</rt></ruby>するときに<ruby>守<rt>まも</rt></ruby>らなければならない<span class="highlight"><ruby>最低限<rt>さいていげん</rt></ruby>のルール</span>を<ruby>定<rt>さだ</rt></ruby>めた<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>建物<rt>たてもの</rt></ruby>について、<ruby>建築<rt>けんちく</rt></ruby>や<ruby>利用<rt>りよう</rt></ruby>に<ruby>関<rt>かん</rt></ruby>してルールを<ruby>守<rt>まも</rt></ruby>ることで、<span class="highlight"><ruby>安全<rt>あんぜん</rt></ruby>で<ruby>安心<rt>あんしん</rt></ruby>な<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>れる</span>ことを<ruby>目的<rt>もくてき</rt></ruby>として<ruby>制定<rt>せいてい</rt></ruby>された<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>建築基準法<rt>けんちくきじゅんほう</rt></ruby>は、「<span class="highlight"><ruby>単体規定<rt>たんたいきてい</rt></ruby></span>」と「<span class="highlight"><ruby>集団規定<rt>しゅうだんきてい</rt></ruby></span>」の2つで<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>っています。</p>
+<p><span class="highlight">【<ruby>単体規定<rt>たんたいきてい</rt></ruby>】</span><ruby>建築物<rt>けんちくぶつ</rt></ruby>そのものの<ruby>安全性<rt>あんぜんせい</rt></ruby>や<ruby>耐久性<rt>たいきゅうせい</rt></ruby>、<ruby>耐震性<rt>たいしんせい</rt></ruby>、<ruby>防火<rt>ぼうか</rt></ruby>や<ruby>耐震基準<rt>たいしんきじゅん</rt></ruby>、<ruby>屋根<rt>やね</rt></ruby>や<ruby>外壁<rt>がいへき</rt></ruby>、<ruby>居室<rt>きょしつ</rt></ruby>の<ruby>採光<rt>さいこう</rt></ruby>や<ruby>換気<rt>かんき</rt></ruby>、トイレ、<ruby>電気設備<rt>でんきせつび</rt></ruby>などの<ruby>性能<rt>せいのう</rt></ruby>についての<ruby>基準<rt>きじゅん</rt></ruby>が<ruby>定<rt>さだ</rt></ruby>められています。</p>
+<p><span class="highlight">【<ruby>集団規定<rt>しゅうだんきてい</rt></ruby>】</span><ruby>建築物<rt>けんちくぶつ</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まったときにできる「<span class="highlight"><ruby>良好<rt>りょうこう</rt></ruby>な<ruby>市街地環境<rt>しがいちかんきょう</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>する</span>」ための<ruby>規定<rt>きてい</rt></ruby>です。たとえば、<ruby>敷地<rt>しきち</rt></ruby>と<ruby>道路<rt>どうろ</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>基準<rt>きじゅん</rt></ruby>、<ruby>建ぺい率<rt>けんぺいりつ</rt></ruby>、<ruby>容積率<rt>ようせきりつ</rt></ruby>、<ruby>高<rt>たか</rt></ruby>さ<ruby>制限<rt>せいげん</rt></ruby>、<ruby>各種斜線制限<rt>かくしゅしゃせんせいげん</rt></ruby>、<ruby>防火地域<rt>ぼうかちいき</rt></ruby>などの<ruby>規定<rt>きてい</rt></ruby>があります。</p>
+</div>
+<div class="id">
+<p>UU yang menetapkan <span class="highlight">aturan minimum yang harus dipatuhi</span> saat membangun atau menggunakan bangunan. UU yang ditetapkan dengan tujuan agar <span class="highlight">dapat menjalani hidup dengan aman dan tenteram</span> dengan mematuhi aturan terkait pembangunan dan penggunaan bangunan. UU Standar Bangunan terdiri dari "<span class="highlight">Ketentuan Satuan (単体規定)</span>" dan "<span class="highlight">Ketentuan Kelompok (集団規定)</span>".</p>
+<p><span class="highlight">【Ketentuan Satuan】</span>Menetapkan standar tentang <span class="highlight">keamanan, daya tahan, ketahanan gempa, standar tahan api &amp; gempa, atap &amp; dinding luar, pencahayaan &amp; ventilasi ruangan, toilet, peralatan listrik</span>, dll dari bangunan itu sendiri.</p>
+<p><span class="highlight">【Ketentuan Kelompok】</span>Ketentuan untuk <span class="highlight">"memastikan lingkungan perkotaan yang baik"</span> yang tercipta saat bangunan berkumpul. Misalnya, standar tentang <span class="highlight">tanah &amp; jalan, rasio bangunan (建ぺい率), rasio lantai (容積率), batas ketinggian, berbagai batas garis miring, area tahan api</span>, dll.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>建築基準法<rt>けんちくきじゅんほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>建築基準法<rt>けんちくきじゅんほう</rt></ruby></td><td>けんちくきじゅんほう</td><td>UU Standar Bangunan</td><td class="poin-cell"><div class="poin-merged"><ruby>建物<rt>たてもの</rt></ruby>の<ruby>最低限<rt>さいていげん</rt></ruby>のルールを<ruby>定<rt>さだ</rt></ruby>める<span class="id-text">Menetapkan aturan minimum bangunan.</span></div></td></tr>
+<tr><td><ruby>単体規定<rt>たんたいきてい</rt></ruby></td><td>たんたいきてい</td><td>Ketentuan satuan</td><td class="poin-cell"><div class="poin-merged"><ruby>建物<rt>たてもの</rt></ruby>そのものの<ruby>安全<rt>あんぜん</rt></ruby>など<span class="id-text">Keamanan bangunan itu sendiri dll.</span></div></td></tr>
+<tr><td><ruby>集団規定<rt>しゅうだんきてい</rt></ruby></td><td>しゅうだんきてい</td><td>Ketentuan kelompok</td><td class="poin-cell"><div class="poin-merged"><ruby>良好<rt>りょうこう</rt></ruby>な<ruby>市街地環境<rt>しがいちかんきょう</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>する<span class="id-text">Memastikan lingkungan perkotaan yang baik.</span></div></td></tr>
+<tr><td><ruby>建ぺい率<rt>けんぺいりつ</rt></ruby></td><td>けんぺいりつ</td><td>Rasio bangunan</td><td class="poin-cell"><div class="poin-merged"><ruby>敷地<rt>しきち</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>建物<rt>たてもの</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby><span class="id-text">Proporsi luas bangunan terhadap tanah.</span></div></td></tr>
+<tr><td><ruby>容積率<rt>ようせきりつ</rt></ruby></td><td>ようせきりつ</td><td>Rasio lantai</td><td class="poin-cell"><div class="poin-merged"><ruby>敷地<rt>しきち</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>床面積<rt>ゆかめんせき</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby><span class="id-text">Proporsi luas lantai terhadap tanah.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.4 廃棄物処理法 ==================== -->
+<h2><span class="h2-icon">🗑️</span><span class="h2-text">2.4 <ruby>廃棄物処理法<rt>はいきぶつしょりほう</rt></ruby> - UU Pengelolaan Limbah</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>廃棄物<rt>はいきぶつ</rt></ruby>の<ruby>排出<rt>はいしゅつ</rt></ruby>を<ruby>抑制<rt>よくせい</rt></ruby>しながら、<ruby>発生<rt>はっせい</rt></ruby>した<ruby>廃棄物<rt>はいきぶつ</rt></ruby>を、リサイクルなどの<span class="highlight"><ruby>適正<rt>てきせい</rt></ruby>な<ruby>処理<rt>しょり</rt></ruby></span>を<ruby>行<rt>おこな</rt></ruby>うことによって、<span class="highlight"><ruby>人々<rt>ひとびと</rt></ruby>の<ruby>生活環境<rt>せいかつかんきょう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る</span>ことを<ruby>目的<rt>もくてき</rt></ruby>に<ruby>作<rt>つく</rt></ruby>られた<ruby>法律<rt>ほうりつ</rt></ruby>です。</p>
+<p><ruby>建設現場<rt>けんせつげんば</rt></ruby>では、<ruby>多<rt>おお</rt></ruby>くの<ruby>業者<rt>ぎょうしゃ</rt></ruby>が<ruby>出入<rt>でい</rt></ruby>りして、それぞれの<ruby>工事<rt>こうじ</rt></ruby>において<ruby>廃棄<rt>はいき</rt></ruby>するべきゴミが<ruby>発生<rt>はっせい</rt></ruby>します。</p>
+<p><ruby>元請<rt>もとう</rt></ruby>け<ruby>業者<rt>ぎょうしゃ</rt></ruby>は、<ruby>産業廃棄物<rt>さんぎょうはいきぶつ</rt></ruby>の<ruby>処理<rt>しょり</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する「<span class="highlight">マニフェスト（<ruby>建設系廃棄物管理票<rt>けんせつけいはいきぶつかんりひょう</rt></ruby>）</span>」を<ruby>作成<rt>さくせい</rt></ruby>して、<ruby>廃棄物<rt>はいきぶつ</rt></ruby>が<span class="highlight"><ruby>適正<rt>てきせい</rt></ruby>に<ruby>最終処分<rt>さいしゅうしょぶん</rt></ruby>されるまでの<ruby>一連<rt>いちれん</rt></ruby>の<ruby>工程<rt>こうてい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する</span>ことが<ruby>義務<rt>ぎむ</rt></ruby><ruby>付<rt>づ</rt></ruby>けられています。<ruby>最終処分<rt>さいしゅうしょぶん</rt></ruby>には、リサイクルも<ruby>含<rt>ふく</rt></ruby>まれます。<ruby>現場<rt>げんば</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>は、このマニフェストに<ruby>従<rt>したが</rt></ruby>って<ruby>廃棄物<rt>はいきぶつ</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>わなければなりません。</p>
+</div>
+<div class="id">
+<p>UU yang dibuat dengan tujuan <span class="highlight">melindungi lingkungan hidup masyarakat</span> dengan melakukan <span class="highlight">pengolahan yang tepat</span> seperti daur ulang terhadap limbah yang dihasilkan sambil menekan pembuangan limbah.</p>
+<p>Di lokasi konstruksi, banyak kontraktor keluar-masuk, dan sampah yang harus dibuang dihasilkan di setiap pekerjaan.</p>
+<p>Kontraktor utama <span class="highlight">wajib membuat "Manifest (Lembar Pengelolaan Limbah Konstruksi)"</span> terkait pengolahan limbah industri, dan <span class="highlight">memastikan rangkaian proses hingga limbah dibuang secara tepat di tempat pembuangan akhir</span>. Pembuangan akhir termasuk daur ulang. Orang yang bekerja di lapangan harus menangani limbah sesuai dengan manifest ini.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>廃棄物処理法<rt>はいきぶつしょりほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>廃棄物処理法<rt>はいきぶつしょりほう</rt></ruby></td><td>はいきぶつしょりほう</td><td>UU Pengelolaan Limbah</td><td class="poin-cell"><div class="poin-merged"><ruby>廃棄物<rt>はいきぶつ</rt></ruby>の<ruby>適正<rt>てきせい</rt></ruby>な<ruby>処理<rt>しょり</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>める<span class="id-text">Menetapkan pengolahan limbah yang tepat.</span></div></td></tr>
+<tr><td>マニフェスト</td><td>マニフェスト</td><td>Manifest</td><td class="poin-cell"><div class="poin-merged"><ruby>建設系廃棄物管理票<rt>けんせつけいはいきぶつかんりひょう</rt></ruby><span class="id-text">Lembar pengelolaan limbah konstruksi.</span></div></td></tr>
+<tr><td><ruby>産業廃棄物<rt>さんぎょうはいきぶつ</rt></ruby></td><td>さんぎょうはいきぶつ</td><td>Limbah industri</td><td class="poin-cell"><div class="poin-merged"><ruby>工事<rt>こうじ</rt></ruby>で<ruby>出<rt>で</rt></ruby>る<ruby>廃棄物<rt>はいきぶつ</rt></ruby><span class="id-text">Limbah yang keluar dari pekerjaan.</span></div></td></tr>
+<tr><td><ruby>最終処分<rt>さいしゅうしょぶん</rt></ruby></td><td>さいしゅうしょぶん</td><td>Pembuangan akhir</td><td class="poin-cell"><div class="poin-merged"><ruby>廃棄物<rt>はいきぶつ</rt></ruby>を<ruby>最後<rt>さいご</rt></ruby>に<ruby>処理<rt>しょり</rt></ruby>すること<span class="id-text">Pengolahan terakhir limbah.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.5 建設リサイクル法 ==================== -->
+<h2><span class="h2-icon">♻️</span><span class="h2-text">2.5 <ruby>建設リサイクル法<rt>けんせつリサイクルほう</rt></ruby> - UU Daur Ulang Konstruksi</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>建設<rt>けんせつ</rt></ruby>リサイクル<ruby>法<rt>ほう</rt></ruby>とは、<span class="highlight"><ruby>廃材<rt>はいざい</rt></ruby>の<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>処理<rt>しょり</rt></ruby>や<ruby>再資源化<rt>さいしげんか</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>す</span>ための<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>建設<rt>けんせつ</rt></ruby>リサイクル<ruby>法<rt>ほう</rt></ruby>では、<ruby>建設廃棄物<rt>けんせつはいきぶつ</rt></ruby>を、<span class="highlight"><ruby>資材<rt>しざい</rt></ruby>ごとに<ruby>分別<rt>ぶんべつ</rt></ruby>して<ruby>再資源化<rt>さいしげんか</rt></ruby>と<ruby>再利用<rt>さいりよう</rt></ruby>を<ruby>促進<rt>そくしん</rt></ruby>する</span>ことが<ruby>求<rt>もと</rt></ruby>められています。</p>
+<p><ruby>工事現場<rt>こうじげんば</rt></ruby>で<ruby>発生<rt>はっせい</rt></ruby>した<ruby>廃棄物<rt>はいきぶつ</rt></ruby>は、<span class="highlight"><ruby>現場<rt>げんば</rt></ruby>で<ruby>決<rt>き</rt></ruby>められた<ruby>分類方法<rt>ぶんるいほうほう</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って、<ruby>決<rt>き</rt></ruby>められた<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby></span>しなければなりません。</p>
+</div>
+<div class="id">
+<p>UU Daur Ulang Konstruksi adalah UU untuk <span class="highlight">mendorong pengolahan dan daur ulang bahan bekas yang tepat</span>. Dalam UU ini, <span class="highlight">diperlukan pemilahan limbah konstruksi per material dan mendorong daur ulang serta penggunaan kembali</span>.</p>
+<p>Limbah yang dihasilkan di lokasi konstruksi harus <span class="highlight">disimpan di tempat yang ditentukan sesuai metode klasifikasi yang ditentukan di lapangan</span>.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span><ruby>建設リサイクル法<rt>けんせつリサイクルほう</rt></ruby> <ruby>重要語彙<rt>じゅうようごい</rt></ruby> (Kosakata Penting)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (日本語 + Arti)</th></tr>
+<tr><td><ruby>建設リサイクル法<rt>けんせつリサイクルほう</rt></ruby></td><td>けんせつリサイクルほう</td><td>UU Daur Ulang Konstruksi</td><td class="poin-cell"><div class="poin-merged"><ruby>廃材<rt>はいざい</rt></ruby>の<ruby>再資源化<rt>さいしげんか</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>す<span class="id-text">Mendorong daur ulang bahan bekas.</span></div></td></tr>
+<tr><td><ruby>分別<rt>ぶんべつ</rt></ruby></td><td>ぶんべつ</td><td>Pemilahan</td><td class="poin-cell"><div class="poin-merged"><ruby>資材<rt>しざい</rt></ruby>ごとに<ruby>分<rt>わ</rt></ruby>ける<span class="id-text">Memisahkan per material.</span></div></td></tr>
+<tr><td><ruby>再資源化<rt>さいしげんか</rt></ruby></td><td>さいしげんか</td><td>Daur ulang</td><td class="poin-cell"><div class="poin-merged"><ruby>資源<rt>しげん</rt></ruby>として<ruby>再利用<rt>さいりよう</rt></ruby>すること<span class="id-text">Menggunakan kembali sebagai sumber daya.</span></div></td></tr>
+<tr><td><ruby>再利用<rt>さいりよう</rt></ruby></td><td>さいりよう</td><td>Penggunaan kembali</td><td class="poin-cell"><div class="poin-merged">もう<ruby>一度<rt>いちど</rt></ruby><ruby>使<rt>つか</rt></ruby>うこと<span class="id-text">Menggunakan sekali lagi.</span></div></td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ==================== 2.6 - 2.17 ==================== -->
+<h2><span class="h2-icon">🌫️</span><span class="h2-text">2.6 <ruby>大気汚染防止法<rt>たいきおせんぼうしほう</rt></ruby> - UU Pencegahan Polusi Udara</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>大気汚染防止法<rt>たいきおせんぼうしほう</rt></ruby>では、<span class="highlight"><ruby>工場<rt>こうじょう</rt></ruby>や<ruby>事業場<rt>じぎょうじょう</rt></ruby>から<ruby>排出<rt>はいしゅつ</rt></ruby>、または<ruby>飛散<rt>ひさん</rt></ruby>する<ruby>大気汚染物質<rt>たいきおせんぶっしつ</rt></ruby>について、<ruby>物質<rt>ぶっしつ</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>ごと、<ruby>施設<rt>しせつ</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>・<ruby>規模<rt>きぼ</rt></ruby>ごとに<ruby>排出基準<rt>はいしゅつきじゅん</rt></ruby>などが<ruby>定<rt>さだ</rt></ruby>められています</span>。</p>
+</div>
+<div class="id">
+<p>Dalam UU Pencegahan Polusi Udara, <span class="highlight">standar emisi ditetapkan untuk setiap jenis zat dan setiap jenis/skala fasilitas</span> terkait zat pencemar udara yang dipancarkan atau tersebar dari pabrik dan tempat usaha.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">🔊</span><span class="h2-text">2.7 <ruby>騒音規制法<rt>そうおんきせいほう</rt></ruby>・<ruby>振動防止法<rt>しんどうぼうしほう</rt></ruby> - UU Pengendalian Kebisingan &amp; Getaran</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>工場<rt>こうじょう</rt></ruby>や<ruby>建設工事<rt>けんせつこうじ</rt></ruby>に<ruby>伴<rt>ともな</rt></ruby>って<ruby>発生<rt>はっせい</rt></ruby>する<ruby>騒音<rt>そうおん</rt></ruby>や<ruby>振動<rt>しんどう</rt></ruby>について<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>規制<rt>きせい</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>い、また<ruby>自動車騒音<rt>じどうしゃそうおん</rt></ruby>の<ruby>許容限度<rt>きょようげんど</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>めることなどによって、<span class="highlight"><ruby>生活環境<rt>せいかつかんきょう</rt></ruby>を<ruby>保全<rt>ほぜん</rt></ruby>し、<ruby>国民<rt>こくみん</rt></ruby>の<ruby>健康<rt>けんこう</rt></ruby>の<ruby>保護<rt>ほご</rt></ruby>に<ruby>役立<rt>やくだ</rt></ruby>てる</span>ことを<ruby>目的<rt>もくてき</rt></ruby>とした<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>建設工事<rt>けんせつこうじ</rt></ruby>の<ruby>設計<rt>せっけい</rt></ruby>にあたっては、<span class="highlight"><ruby>工事現場<rt>こうじげんば</rt></ruby><ruby>周辺<rt>しゅうへん</rt></ruby>の<ruby>立地条件<rt>りっちじょうけん</rt></ruby>を<ruby>調査<rt>ちょうさ</rt></ruby>し、<ruby>全体的<rt>ぜんたいてき</rt></ruby>に<ruby>騒音<rt>そうおん</rt></ruby>、<ruby>振動<rt>しんどう</rt></ruby>を<ruby>低減<rt>ていげん</rt></ruby>するよう、<ruby>検討<rt>けんとう</rt></ruby>しなければなりません</span>。</p>
+</div>
+<div class="id">
+<p>UU yang bertujuan <span class="highlight">melestarikan lingkungan hidup dan melindungi kesehatan masyarakat</span> dengan melakukan pengaturan yang diperlukan terhadap kebisingan dan getaran yang timbul dari pabrik dan konstruksi, serta menetapkan batas toleransi kebisingan kendaraan, dll. Dalam perencanaan konstruksi, <span class="highlight">harus menyelidiki kondisi lokasi sekitar proyek dan mempertimbangkan pengurangan kebisingan dan getaran secara keseluruhan</span>.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">💧</span><span class="h2-text">2.8 <ruby>水質汚濁防止法<rt>すいしつおだくぼうしほう</rt></ruby> - UU Pencegahan Pencemaran Air</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>公共用水域<rt>こうきょうようすいいき</rt></ruby>や<ruby>地下水<rt>ちかすい</rt></ruby>の<ruby>水質汚染<rt>すいしつおせん</rt></ruby>を<ruby>防止<rt>ぼうし</rt></ruby>するために<ruby>制定<rt>せいてい</rt></ruby>された<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>工事現場<rt>こうじげんば</rt></ruby>から<ruby>発生<rt>はっせい</rt></ruby>する<ruby>汚水<rt>おすい</rt></ruby>を<ruby>下水道<rt>げすいどう</rt></ruby>や<ruby>河川<rt>かせん</rt></ruby>に<ruby>流<rt>なが</rt></ruby>す<ruby>場合<rt>ばあい</rt></ruby>、<span class="highlight"><ruby>各道府県<rt>かくどうふけん</rt></ruby>が<ruby>定<rt>さだ</rt></ruby>めた<ruby>基準<rt>きじゅん</rt></ruby>に<ruby>従<rt>したが</rt></ruby>わなければなりません</span>。</p>
+</div>
+<div class="id">
+<p>UU yang ditetapkan untuk mencegah pencemaran air di perairan umum dan air tanah. Saat mengalirkan air limbah yang dihasilkan dari lokasi konstruksi ke saluran pembuangan atau sungai, <span class="highlight">harus mematuhi standar yang ditetapkan oleh masing-masing prefektur</span>.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">🚒</span><span class="h2-text">2.9 <ruby>消防法<rt>しょうぼうほう</rt></ruby> - UU Pemadam Kebakaran</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>消防法<rt>しょうぼうほう</rt></ruby>は、<ruby>次<rt>つぎ</rt></ruby>のことを<ruby>目的<rt>もくてき</rt></ruby>とした<ruby>法律<rt>ほうりつ</rt></ruby>です。</p>
+<ol>
+<li><span class="highlight"><ruby>火災<rt>かさい</rt></ruby>を<ruby>予防<rt>よぼう</rt></ruby>・<ruby>警戒<rt>けいかい</rt></ruby>・<ruby>鎮圧<rt>ちんあつ</rt></ruby>し、<ruby>国民<rt>こくみん</rt></ruby>の<ruby>生命<rt>せいめい</rt></ruby>、<ruby>身体<rt>しんたい</rt></ruby>及び<ruby>財産<rt>ざいさん</rt></ruby>を<ruby>火災<rt>かさい</rt></ruby>から<ruby>保護<rt>ほご</rt></ruby>する</span></li>
+<li><span class="highlight"><ruby>火災<rt>かさい</rt></ruby>または<ruby>地震等<rt>じしんとう</rt></ruby>の<ruby>災害<rt>さいがい</rt></ruby>による<ruby>被害<rt>ひがい</rt></ruby>を<ruby>軽減<rt>けいげん</rt></ruby>する</span></li>
+<li><span class="highlight"><ruby>災害等<rt>さいがいとう</rt></ruby>による<ruby>傷病者<rt>しょうびょうしゃ</rt></ruby>の<ruby>搬送<rt>はんそう</rt></ruby>を<ruby>適切<rt>てきせつ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>うことで、<ruby>秩序<rt>ちつじょ</rt></ruby>を<ruby>保持<rt>ほじ</rt></ruby>し、<ruby>公共<rt>こうきょう</rt></ruby>の<ruby>福祉<rt>ふくし</rt></ruby>の<ruby>増進<rt>ぞうしん</rt></ruby>に<ruby>寄与<rt>きよ</rt></ruby>する</span></li>
+</ol>
+<p><ruby>建築物<rt>けんちくぶつ</rt></ruby>においては、<ruby>火災<rt>かさい</rt></ruby>の<ruby>発生<rt>はっせい</rt></ruby>を<ruby>防止<rt>ぼうし</rt></ruby>し、<ruby>火災<rt>かさい</rt></ruby>を<ruby>知<rt>し</rt></ruby>らせ、<ruby>消火<rt>しょうか</rt></ruby>・<ruby>救助<rt>きゅうじょ</rt></ruby>するための<ruby>消火器<rt>しょうかき</rt></ruby>や<ruby>屋内消火栓<rt>おくないしょうかせん</rt></ruby>、スプリンクラーなどの<ruby>消火設備<rt>しょうかせつび</rt></ruby>、<ruby>避難<rt>ひなん</rt></ruby>はしごなどの<ruby>避難器具<rt>ひなんきぐ</rt></ruby>、<ruby>警報設備<rt>けいほうせつび</rt></ruby>などの<span class="highlight"><ruby>消防用設備<rt>しょうぼうようせつび</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>規定<rt>きてい</rt></ruby>が<ruby>定<rt>さだ</rt></ruby>められています</span>。</p>
+</div>
+<div class="id">
+<p>UU Pemadam Kebakaran adalah UU yang bertujuan untuk:</p>
+<ol>
+<li><span class="highlight">Mencegah, mengawasi, dan memadamkan kebakaran, serta melindungi jiwa, raga, dan harta benda masyarakat dari kebakaran</span></li>
+<li><span class="highlight">Mengurangi kerusakan akibat kebakaran atau bencana seperti gempa bumi</span></li>
+<li><span class="highlight">Melakukan pengangkutan korban bencana dengan tepat, menjaga ketertiban, dan berkontribusi pada peningkatan kesejahteraan publik</span></li>
+</ol>
+<p>Dalam bangunan, <span class="highlight">ditetapkan ketentuan tentang peralatan pemadam kebakaran</span> seperti alat pemadam api, hidran dalam ruangan, sprinkler, peralatan evakuasi seperti tangga evakuasi, dan peralatan alarm.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">🚰</span><span class="h2-text">2.10 <ruby>水道法<rt>すいどうほう</rt></ruby> - UU Air Minum</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>水道法<rt>すいどうほう</rt></ruby>は、<ruby>上水道事業<rt>じょうすいどうじぎょう</rt></ruby>について<ruby>定<rt>さだ</rt></ruby>めた<ruby>法律<rt>ほうりつ</rt></ruby>です。<span class="highlight"><ruby>清浄<rt>せいじょう</rt></ruby>で<ruby>豊富<rt>ほうふ</rt></ruby>、そして<ruby>安価<rt>あんか</rt></ruby>な<ruby>水<rt>みず</rt></ruby>の<ruby>供給<rt>きょうきゅう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>い、<ruby>公衆衛生<rt>こうしゅうえいせい</rt></ruby>の<ruby>向上<rt>こうじょう</rt></ruby>と、<ruby>生活環境<rt>せいかつかんきょう</rt></ruby>の<ruby>改善<rt>かいぜん</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>す</span>ために<ruby>定<rt>さだ</rt></ruby>められた<ruby>法律<rt>ほうりつ</rt></ruby>です。そのために、<span class="highlight"><ruby>水道法<rt>すいどうほう</rt></ruby>で<ruby>定<rt>さだ</rt></ruby>められた<ruby>技術者<rt>ぎじゅつしゃ</rt></ruby>・<ruby>技能者<rt>ぎのうしゃ</rt></ruby>を<ruby>配置<rt>はいち</rt></ruby>し、その<ruby>指示<rt>しじ</rt></ruby>のもとで<ruby>作業<rt>さぎょう</rt></ruby>を行わなければなりません</span>。</p>
+</div>
+<div class="id">
+<p>UU Air Minum adalah UU yang mengatur tentang usaha penyediaan air bersih. UU ini ditetapkan untuk <span class="highlight">menyediakan air yang bersih, melimpah, dan murah, serta bertujuan meningkatkan kesehatan publik dan memperbaiki lingkungan hidup</span>. Untuk itu, <span class="highlight">harus menempatkan teknisi/tenaga terampil yang ditetapkan dalam UU Air Minum dan bekerja di bawah instruksinya</span>.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">🚿</span><span class="h2-text">2.11 <ruby>下水道法<rt>げすいどうほう</rt></ruby> - UU Saluran Air Limbah</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>下水道法<rt>げすいどうほう</rt></ruby>は、<ruby>下水道<rt>げすいどう</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>を行い、<span class="highlight"><ruby>都市<rt>とし</rt></ruby>の<ruby>健全<rt>けんぜん</rt></ruby>な<ruby>発達<rt>はったつ</rt></ruby>、<ruby>公衆衛生<rt>こうしゅうえいせい</rt></ruby>の<ruby>向上<rt>こうじょう</rt></ruby>、<ruby>公共用水域<rt>こうきょうようすいいき</rt></ruby>の<ruby>水質保全<rt>すいしつほぜん</rt></ruby>を<ruby>図<rt>はか</rt></ruby>る</span>ことを<ruby>目的<rt>もくてき</rt></ruby>とした<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>公共<rt>こうきょう</rt></ruby>の<ruby>下水道<rt>げすいどう</rt></ruby>には、<ruby>流<rt>なが</rt></ruby>してはいけない<ruby>排水<rt>はいすい</rt></ruby>があります。<span class="highlight"><ruby>水素<rt>すいそ</rt></ruby>イオン<ruby>濃度<rt>のうど</rt></ruby>、<ruby>浮遊物質量<rt>ふゆうぶっしつりょう</rt></ruby>、カドミウム、<ruby>鉛<rt>なまり</rt></ruby>、<ruby>総<rt>そう</rt></ruby>クロム、<ruby>銅<rt>どう</rt></ruby>、<ruby>亜鉛<rt>あえん</rt></ruby>などが<ruby>基準値<rt>きじゅんち</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>含まれている<ruby>水<rt>みず</rt></ruby>を<ruby>流<rt>なが</rt></ruby>してはいけません</span>。</p>
+</div>
+<div class="id">
+<p>UU Saluran Air Limbah adalah UU yang bertujuan untuk <span class="highlight">mengembangkan saluran air limbah, mencapai perkembangan kota yang sehat, meningkatkan kesehatan publik, dan menjaga kualitas air di perairan umum</span>. Ada air limbah yang tidak boleh dialirkan ke saluran air limbah umum. <span class="highlight">Air yang mengandung konsentrasi ion hidrogen, padatan tersuspensi, kadmium, timbal, kromium total, tembaga, seng, dll di atas nilai standar tidak boleh dialirkan</span>.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">🔥</span><span class="h2-text">2.12 <ruby>ガス事業法<rt>ガスじぎょうほう</rt></ruby> - UU Usaha Gas</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>ガス事業法<rt>ガスじぎょうほう</rt></ruby>は、<ruby>導管<rt>どうかん</rt></ruby>によりガスを<ruby>供給<rt>きょうきゅう</rt></ruby>する<ruby>都市<rt>とし</rt></ruby>ガス<ruby>事業<rt>じぎょう</rt></ruby>に<ruby>関<rt>かん</rt></ruby>して、<span class="highlight"><ruby>保安<rt>ほあん</rt></ruby>の<ruby>確保<rt>かくほ</rt></ruby>や、ガスの<ruby>使用者<rt>しようしゃ</rt></ruby>の<ruby>保護<rt>ほご</rt></ruby></span>を<ruby>目的<rt>もくてき</rt></ruby>として、<ruby>事業者<rt>じぎょうしゃ</rt></ruby>への<ruby>規制<rt>きせい</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>めた<ruby>法律<rt>ほうりつ</rt></ruby>です。<span class="highlight">ガス<ruby>漏<rt>も</rt></ruby>れや<ruby>不適切<rt>ふてきせつ</rt></ruby>な<ruby>換気<rt>かんき</rt></ruby>は、<ruby>死亡事故<rt>しぼうじこ</rt></ruby>につながる</span>ため、ガスを<ruby>消費<rt>しょうひ</rt></ruby>する<ruby>場合<rt>ばあい</rt></ruby>に<ruby>用<rt>もち</rt></ruby>いられる<ruby>機械<rt>きかい</rt></ruby>や<ruby>器具<rt>きぐ</rt></ruby>、<ruby>排気<rt>はいき</rt></ruby>などに<ruby>関<rt>かん</rt></ruby>して、<ruby>細<rt>こま</rt></ruby>かく<ruby>規定<rt>きてい</rt></ruby>しています。</p>
+</div>
+<div class="id">
+<p>UU Usaha Gas adalah UU yang menetapkan peraturan bagi pengusaha dengan tujuan <span class="highlight">memastikan keamanan dan melindungi pengguna gas</span> terkait usaha gas kota yang memasok gas melalui pipa. <span class="highlight">Kebocoran gas dan ventilasi yang tidak tepat dapat menyebabkan kematian</span>, sehingga diatur secara rinci tentang mesin, peralatan, dan pembuangan gas yang digunakan saat mengonsumsi gas.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">⚡</span><span class="h2-text">2.13 <ruby>電気事業法<rt>でんきじぎょうほう</rt></ruby> - UU Usaha Listrik</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>電気<rt>でんき</rt></ruby>は、<ruby>扱<rt>あつか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>を<ruby>間違<rt>まちが</rt></ruby>えると<span class="highlight"><ruby>火災<rt>かさい</rt></ruby>や<ruby>設備事故<rt>せつびじこ</rt></ruby>、<ruby>人身災害<rt>じんしんさいがい</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby></span>になります。たとえば、<span class="highlight"><ruby>漏電<rt>ろうでん</rt></ruby>は、<ruby>火災<rt>かさい</rt></ruby>や<ruby>感電<rt>かんでん</rt></ruby>など<ruby>重大<rt>じゅうだい</rt></ruby>な<ruby>災害<rt>さいがい</rt></ruby>につながります</span>。電気事業法は、<ruby>電気事業<rt>でんきじぎょう</rt></ruby>の<ruby>運営<rt>うんえい</rt></ruby>を<ruby>適正<rt>てきせい</rt></ruby>かつ<ruby>合理的<rt>ごうりてき</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>う<ruby>基準<rt>きじゅん</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>め、<ruby>電気<rt>でんき</rt></ruby>の<ruby>使用者<rt>しようしゃ</rt></ruby>の<ruby>利益<rt>りえき</rt></ruby>を<ruby>保護<rt>ほご</rt></ruby>するとともに、<ruby>電気<rt>でんき</rt></ruby><ruby>工作物<rt>こうさくぶつ</rt></ruby>の<ruby>工事<rt>こうじ</rt></ruby>、<ruby>維持<rt>いじ</rt></ruby>および<ruby>運用<rt>うんよう</rt></ruby>を<ruby>規制<rt>きせい</rt></ruby>することで、<span class="highlight"><ruby>公共<rt>こうきょう</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>し、<ruby>環境<rt>かんきょう</rt></ruby>の<ruby>保全<rt>ほぜん</rt></ruby>を<ruby>図<rt>はか</rt></ruby>る</span>ことを<ruby>目的<rt>もくてき</rt></ruby>としています。また、<ruby>電気施設<rt>でんきしせつ</rt></ruby>の<ruby>保安<rt>ほあん</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>法令<rt>ほうれい</rt></ruby>には、電気事業法のほか、<ruby>電気設備<rt>でんきせつび</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>技術基準<rt>ぎじゅつきじゅん</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>める<ruby>省令<rt>しょうれい</rt></ruby>、<ruby>電気用品安全法<rt>でんきようひんあんぜんほう</rt></ruby>、<ruby>電気工事士法<rt>でんきこうじしほう</rt></ruby>、<ruby>電気工事業法<rt>でんきこうじぎょうほう</rt></ruby>などがあります。</p>
+</div>
+<div class="id">
+<p>Listrik, jika salah penanganannya, dapat menyebabkan <span class="highlight">kebakaran, kecelakaan peralatan, dan bencana kecelakaan manusia</span>. Misalnya, <span class="highlight">korsleting dapat menyebabkan bencana serius seperti kebakaran dan sengatan listrik</span>. UU Usaha Listrik bertujuan untuk <span class="highlight">memastikan keselamatan publik dan melestarikan lingkungan</span> dengan menetapkan standar penyelenggaraan usaha listrik secara tepat dan wajar, melindungi kepentingan pengguna listrik, serta mengatur pekerjaan, pemeliharaan, dan pengoperasian instalasi listrik. Selain UU Usaha Listrik, peraturan terkait keamanan fasilitas listrik meliputi Peraturan Menteri tentang Standar Teknis Peralatan Listrik, UU Keselamatan Peralatan Listrik, UU Teknisi Listrik, dan UU Usaha Pekerjaan Listrik.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">📡</span><span class="h2-text">2.14 <ruby>電気通信事業法<rt>でんきつうしんじぎょうほう</rt></ruby> - UU Usaha Telekomunikasi</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>電気通信事業法<rt>でんきつうしんじぎょうほう</rt></ruby>は、<ruby>回線<rt>かいせん</rt></ruby>などの<ruby>設備<rt>せつび</rt></ruby>を<ruby>設置<rt>せっち</rt></ruby>して、<ruby>契約者<rt>けいやくしゃ</rt></ruby>に<ruby>通信<rt>つうしん</rt></ruby>サービスを<ruby>提供<rt>ていきょう</rt></ruby>する<ruby>電気通信事業<rt>でんきつうしんじぎょう</rt></ruby>について<ruby>規定<rt>きてい</rt></ruby>した<ruby>法律<rt>ほうりつ</rt></ruby>です。<span class="highlight"><ruby>金属線<rt>きんぞくせん</rt></ruby>に<ruby>信号<rt>しんごう</rt></ruby>を<ruby>流<rt>なが</rt></ruby>す<ruby>有線通信<rt>ゆうせんつうしん</rt></ruby>だけではなく、<ruby>無線通信<rt>むせんつうしん</rt></ruby>や<ruby>光<rt>ひかり</rt></ruby>ファイバーによる<ruby>通信<rt>つうしん</rt></ruby>も、電気通信事業法が<ruby>適用<rt>てきよう</rt></ruby>されます</span>。<ruby>電話<rt>でんわ</rt></ruby>やパソコンなどの<ruby>端末<rt>たんまつ</rt></ruby>を、<ruby>電気通信事業者<rt>でんきつうしんじぎょうしゃ</rt></ruby>の<ruby>通信回線<rt>つうしんかいせん</rt></ruby>に<ruby>接続<rt>せつぞく</rt></ruby>するときに<ruby>不適切<rt>ふてきせつ</rt></ruby>な<ruby>工事<rt>こうじ</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われると、<ruby>通信回線<rt>つうしんかいせん</rt></ruby>に<ruby>障害<rt>しょうがい</rt></ruby>を<ruby>起<rt>お</rt></ruby>こす<ruby>可能性<rt>かのうせい</rt></ruby>があります。そのため、<span class="highlight">「<ruby>工事担任者資格<rt>こうじたんにんしゃしかく</rt></ruby>」を<ruby>持<rt>も</rt></ruby>つ<ruby>技術者<rt>ぎじゅつしゃ</rt></ruby>による<ruby>工事<rt>こうじ</rt></ruby>の<ruby>実施<rt>じっし</rt></ruby>や<ruby>監督<rt>かんとく</rt></ruby>が<ruby>義務<rt>ぎむ</rt></ruby><ruby>付<rt>づ</rt></ruby>けられています</span>。</p>
+</div>
+<div class="id">
+<p>UU Usaha Telekomunikasi adalah UU yang mengatur tentang usaha telekomunikasi yang menyediakan layanan komunikasi kepada pelanggan dengan memasang peralatan seperti saluran. <span class="highlight">Bukan hanya komunikasi kabel yang mengalirkan sinyal melalui kawat logam, tetapi juga komunikasi nirkabel dan komunikasi melalui serat optik juga tunduk pada UU Usaha Telekomunikasi</span>. Jika pekerjaan yang tidak tepat dilakukan saat menghubungkan terminal seperti telepon atau komputer ke saluran komunikasi operator telekomunikasi, dapat menyebabkan gangguan pada saluran komunikasi. Oleh karena itu, <span class="highlight">pelaksanaan dan pengawasan pekerjaan oleh teknisi yang memiliki "Kualifikasi Penanggung Jawab Pekerjaan" diwajibkan</span>.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">📻</span><span class="h2-text">2.15 <ruby>電波法<rt>でんぱほう</rt></ruby> - UU Gelombang Radio</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>電波法<rt>でんぱほう</rt></ruby>は、<ruby>電波<rt>でんぱ</rt></ruby>の<ruby>公正<rt>こうせい</rt></ruby>かつ<ruby>能率的<rt>のうりつてき</rt></ruby>な<ruby>利用<rt>りよう</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>することによって、<span class="highlight"><ruby>公共<rt>こうきょう</rt></ruby>の<ruby>福祉<rt>ふくし</rt></ruby>を<ruby>増進<rt>ぞうしん</rt></ruby>する</span>ことを<ruby>目的<rt>もくてき</rt></ruby>にした<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>送信機器<rt>そうしんきき</rt></ruby>の<ruby>利用<rt>りよう</rt></ruby>は、<span class="highlight"><ruby>電波<rt>でんぱ</rt></ruby>の<ruby>出力<rt>しゅつりょく</rt></ruby>や<ruby>扱<rt>あつか</rt></ruby>う<ruby>周波数<rt>しゅうはすう</rt></ruby>によって、<ruby>免許<rt>めんきょ</rt></ruby>が必要</span>となります。<ruby>免許<rt>めんきょ</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>なトランシーバーを、<ruby>無免許<rt>むめんきょ</rt></ruby>で<ruby>使用<rt>しよう</rt></ruby>すると<ruby>違法<rt>いほう</rt></ruby>になります。また、<ruby>海外製<rt>かいがいせい</rt></ruby>のトランシーバーも、<ruby>日本<rt>にほん</rt></ruby>で<ruby>認可<rt>にんか</rt></ruby>されていなければ、その<ruby>使用<rt>しよう</rt></ruby>は<ruby>違法<rt>いほう</rt></ruby>になります。<span class="highlight"><ruby>送信機器<rt>そうしんきき</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>う<ruby>公共工事現場<rt>こうきょうこうじげんば</rt></ruby>や<ruby>大規模工事現場<rt>だいきぼこうじげんば</rt></ruby>では、<ruby>電波法令<rt>でんぱほうれい</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ることが<ruby>必要<rt>ひつよう</rt></ruby></span>です。</p>
+</div>
+<div class="id">
+<p>UU Gelombang Radio adalah UU yang bertujuan <span class="highlight">meningkatkan kesejahteraan publik</span> dengan memastikan penggunaan gelombang radio yang adil dan efisien. Penggunaan perangkat pemancar <span class="highlight">memerlukan izin tergantung pada output gelombang radio dan frekuensi yang ditangani</span>. Menggunakan transceiver yang memerlukan izin tanpa izin adalah ilegal. Selain itu, transceiver buatan luar negeri juga ilegal jika tidak disetujui di Jepang. <span class="highlight">Di lokasi proyek publik atau proyek besar yang menangani perangkat pemancar, perlu mematuhi peraturan gelombang radio</span>.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">✈️</span><span class="h2-text">2.16 <ruby>航空法<rt>こうくうほう</rt></ruby> - UU Penerbangan</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>航空法<rt>こうくうほう</rt></ruby>は、<ruby>航空機<rt>こうくうき</rt></ruby>の<ruby>航行<rt>こうこう</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>および<ruby>航空機<rt>こうくうき</rt></ruby>の<ruby>航行<rt>こうこう</rt></ruby>に<ruby>起因<rt>きいん</rt></ruby>する<ruby>障害<rt>しょうがい</rt></ruby>の<ruby>防止<rt>ぼうし</rt></ruby>を<ruby>図<rt>はか</rt></ruby>るための<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>めた<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>建築物<rt>けんちくぶつ</rt></ruby>や、クレーンなどの<ruby>建設機械<rt>けんせつきかい</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さによっては、<ruby>航空機<rt>こうくうき</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>航行<rt>こうこう</rt></ruby>を<ruby>妨<rt>さまた</rt></ruby>げる<ruby>対象<rt>たいしょう</rt></ruby>となります。<span class="highlight"><ruby>表地<rt>ひょうち</rt></ruby>または<ruby>水面<rt>すいめん</rt></ruby>より60m<ruby>以上<rt>いじょう</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さの<ruby>物件<rt>ぶっけん</rt></ruby>に対しては、<ruby>航空障害灯<rt>こうくうしょうがいとう</rt></ruby>を<ruby>設置<rt>せっち</rt></ruby>しなければなりません</span>。</p>
+<p><ruby>最近<rt>さいきん</rt></ruby>では、<ruby>建設工事<rt>けんせつこうじ</rt></ruby>における<ruby>測量<rt>そくりょう</rt></ruby>に、<span class="highlight"><ruby>無人航空機<rt>むじんこうくうき</rt></ruby>（ドローン）</span>が<ruby>用<rt>もち</rt></ruby>いられています。<span class="highlight"><ruby>重量<rt>じゅうりょう</rt></ruby>が100g<ruby>以上<rt>いじょう</rt></ruby>のドローンは、<ruby>無人航空機<rt>むじんこうくうき</rt></ruby>としての<ruby>登録<rt>とうろく</rt></ruby>が<ruby>義務化<rt>ぎむか</rt></ruby>されています</span>。</p>
+</div>
+<div class="id">
+<p>UU Penerbangan adalah UU yang menetapkan metode untuk <span class="highlight">memastikan keselamatan penerbangan pesawat dan mencegah gangguan yang disebabkan oleh penerbangan pesawat</span>. Tergantung pada ketinggian bangunan atau mesin konstruksi seperti crane, dapat menjadi objek yang menghalangi penerbangan aman pesawat. <span class="highlight">Untuk objek dengan ketinggian 60m atau lebih dari permukaan tanah atau air, harus memasang lampu penghalang penerbangan</span>.</p>
+<p>Belakangan ini, <span class="highlight">pesawat tanpa awak (drone)</span> digunakan untuk survei dalam pekerjaan konstruksi. <span class="highlight">Drone dengan berat 100g atau lebih wajib didaftarkan sebagai pesawat tanpa awak</span>.</p>
+</div>
+</div>
+
+<h2><span class="h2-icon">🅿️</span><span class="h2-text">2.17 <ruby>駐車場法<rt>ちゅうしゃじょうほう</rt></ruby> - UU Tempat Parkir</span></h2>
+
+<div class="section-box">
+<div class="jp">
+<p><ruby>駐車場法<rt>ちゅうしゃじょうほう</rt></ruby>は、<ruby>都市<rt>とし</rt></ruby>における<ruby>自動車<rt>じどうしゃ</rt></ruby>の<ruby>駐車<rt>ちゅうしゃ</rt></ruby>のための<ruby>施設整備<rt>しせつせいび</rt></ruby>に<ruby>関<rt>かん</rt></ruby>して<ruby>定<rt>さだ</rt></ruby>めた<ruby>法律<rt>ほうりつ</rt></ruby>です。<ruby>駐車場施設設備<rt>ちゅうしゃじょうしせつせつび</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>事項<rt>じこう</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>めることにより、<span class="highlight"><ruby>道路交通<rt>どうろこうつう</rt></ruby>の<ruby>円滑化<rt>えんかつか</rt></ruby>を<ruby>図<rt>はか</rt></ruby>り、もって<ruby>公衆<rt>こうしゅう</rt></ruby>の<ruby>利便<rt>りべん</rt></ruby>に<ruby>資<rt>し</rt></ruby>するとともに、<ruby>都市<rt>とし</rt></ruby>の<ruby>機能<rt>きのう</rt></ruby>の<ruby>維持<rt>いじ</rt></ruby>および<ruby>増進<rt>ぞうしん</rt></ruby>に<ruby>寄与<rt>きよ</rt></ruby>する</span>ことを<ruby>目的<rt>もくてき</rt></ruby>としています。<span class="highlight"><ruby>駐車場<rt>ちゅうしゃじょう</rt></ruby>の<ruby>工事<rt>こうじ</rt></ruby>を行<rt>おこな</rt></ruby>う<ruby>場合<rt>ばあい</rt></ruby>には、<ruby>工事開始前<rt>こうじかいしまえ</rt></ruby>に<ruby>自治体<rt>じちたい</rt></ruby>に<ruby>届<rt>とど</rt></ruby>け<ruby>出<rt>で</rt></ruby>をする<ruby>必要<rt>ひつよう</rt></ruby>があります</span>。</p>
+</div>
+<div class="id">
+<p>UU Tempat Parkir adalah UU yang mengatur tentang pengembangan fasilitas parkir mobil di kota. Dengan menetapkan hal-hal yang diperlukan untuk fasilitas tempat parkir, UU ini bertujuan untuk <span class="highlight">memperlancar lalu lintas jalan, berkontribusi pada kenyamanan publik, serta memelihara dan meningkatkan fungsi kota</span>. <span class="highlight">Saat melakukan pekerjaan tempat parkir, perlu melaporkan ke pemerintah daerah sebelum memulai pekerjaan</span>.</p>
+</div>
+</div>
+
+<!-- ==================== RINGKASAN ==================== -->
+<h2><span class="h2-icon">📝</span><span class="h2-text">RINGKASAN POIN-POIN PENTING BAB 2</span></h2>
+
+<div class="section-box">
+<div class="table-wrap">
+<table>
+<tr><th>No.</th><th>Topik</th><th>Poin Kunci</th></tr>
+<tr><td>1</td><td><ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby></td><td>Ditetapkan dalam posisi setara antara pekerja &amp; pengguna, mematuhi janji</td></tr>
+<tr><td>2</td><td><ruby>機会均等<rt>きかいきんとう</rt></ruby>の<ruby>原則<rt>げんそく</rt></ruby></td><td>Tidak diskriminasi karena kewarganegaraan, keyakinan, status sosial</td></tr>
+<tr><td>3</td><td><ruby>強制労働<rt>きょうせいろうどう</rt></ruby>の<ruby>禁止<rt>きんし</rt></ruby></td><td>Tidak memaksa dengan kekerasan/ancaman/penahanan</td></tr>
+<tr><td>4</td><td>パワハラ<ruby>防止<rt>ぼうし</rt></ruby></td><td>Tidak menggunakan posisi lebih tinggi untuk menyakiti</td></tr>
+<tr><td>5</td><td><ruby>労働条件<rt>ろうどうじょうけん</rt></ruby>の<ruby>明示<rt>めいじ</rt></ruby></td><td>6 item wajib dijelaskan</td></tr>
+<tr><td>6</td><td><ruby>賠償予定<rt>ばいしょうよてい</rt></ruby>の<ruby>禁止<rt>きんし</rt></ruby></td><td>Tidak boleh ada denda di kontrak kerja</td></tr>
+<tr><td>7</td><td><ruby>解雇制限<rt>かいこせいげん</rt></ruby></td><td>Tidak boleh PHK saat sakit/cuti + 30 hari</td></tr>
+<tr><td>8</td><td><ruby>解雇予告<rt>かいこよこく</rt></ruby></td><td>30 hari pemberitahuan sebelum PHK</td></tr>
+<tr><td>9</td><td><ruby>賃金<rt>ちんぎん</rt></ruby>の5<ruby>原則<rt>げんそく</rt></ruby></td><td>Tunai, langsung, penuh, 1x/bulan, tanggal tetap</td></tr>
+<tr><td>10</td><td><ruby>法定労働時間<rt>ほうていろうどうじかん</rt></ruby></td><td>40 jam/minggu, 8 jam/hari</td></tr>
+<tr><td>11</td><td><ruby>休憩<rt>きゅうけい</rt></ruby></td><td>6 jam→45 menit, 8 jam→1 jam</td></tr>
+<tr><td>12</td><td><ruby>法定休日<rt>ほうていきゅうじつ</rt></ruby></td><td>1 hari/minggu</td></tr>
+<tr><td>13</td><td><ruby>時間外労働<rt>じかんがいろうどう</rt></ruby></td><td>割増賃金, batas 45 jam/bulan, 360 jam/tahun</td></tr>
+<tr><td>14</td><td><ruby>年次有給休暇<rt>ねんじゆうきゅうきゅうか</rt></ruby></td><td>6 bulan→10 hari, maks 20 hari</td></tr>
+<tr><td>15</td><td><ruby>安全衛生<rt>あんぜんえいせい</rt></ruby></td><td>Safety First, bendera keselamatan, tanpa kecelakaan</td></tr>
+<tr><td>16</td><td><ruby>労働者<rt>ろうどうしゃ</rt></ruby>の<ruby>責務<rt>せきむ</rt></ruby></td><td>Patuhi hal penting &amp; kerja sama</td></tr>
+<tr><td>17</td><td><ruby>安全衛生教育<rt>あんぜんえいせいきょういく</rt></ruby></td><td>Wajib saat baru &amp; saat tugas berubah</td></tr>
+<tr><td>18</td><td><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby></td><td>Penyebab kematian terbanyak (110/288), full harness</td></tr>
+<tr><td>19</td><td><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby><ruby>予防<rt>よぼう</rt></ruby></td><td>Air, permen garam, tempat teduh, P3K</td></tr>
+<tr><td>20</td><td>KY<ruby>活動<rt>かつどう</rt></ruby></td><td>Identifikasi bahaya, cegah sebelum terjadi</td></tr>
+<tr><td>21</td><td><ruby>健康診断<rt>けんこうしんだん</rt></ruby></td><td>1x/tahun, wajib</td></tr>
+<tr><td>22</td><td>ストレスチェック</td><td>50+ karyawan, wajib 1x/tahun</td></tr>
+<tr><td>23</td><td><ruby>最低賃金<rt>さいていちんぎん</rt></ruby></td><td>Upah minimum regional per prefektur</td></tr>
+<tr><td>24</td><td><ruby>業務災害<rt>ぎょうむさいがい</rt></ruby></td><td>Disebabkan tindakan kerja / fasilitas</td></tr>
+<tr><td>25</td><td><ruby>通勤災害<rt>つうきんさいがい</rt></ruby></td><td>Perjalanan pulang-pergi dengan rute wajar</td></tr>
+<tr><td>26</td><td><ruby>雇用保険<rt>こようほけん</rt></ruby></td><td>Syarat: 12 bulan dalam 2 tahun terakhir</td></tr>
+<tr><td>27</td><td><ruby>建設雇用改善計画<rt>けんせつこようかいぜんけいかく</rt></ruby></td><td>Rencana 2021-2025, 5 pilar</td></tr>
+<tr><td>28</td><td><ruby>技能検定<rt>ぎのうけんてい</rt></ruby></td><td>Sistem nasional, sertifikasi negara</td></tr>
+<tr><td>29</td><td><ruby>建設業法<rt>けんせつぎょうほう</rt></ruby></td><td>5 tujuan, izin usaha konstruksi</td></tr>
+<tr><td>30</td><td><ruby>建築基準法<rt>けんちくきじゅんほう</rt></ruby></td><td>単体規定 &amp; 集団規定</td></tr>
+<tr><td>31</td><td><ruby>廃棄物処理法<rt>はいきぶつしょりほう</rt></ruby></td><td>マニフェスト (manifest)</td></tr>
+<tr><td>32</td><td><ruby>建設リサイクル法<rt>けんせつリサイクルほう</rt></ruby></td><td>分別, daur ulang, penggunaan kembali</td></tr>
+<tr><td>33</td><td><ruby>大気汚染防止法<rt>たいきおせんぼうしほう</rt></ruby></td><td>Standar emisi per zat/fasilitas</td></tr>
+<tr><td>34</td><td><ruby>騒音規制法<rt>そうおんきせいほう</rt></ruby>・<ruby>振動防止法<rt>しんどうぼうしほう</rt></ruby></td><td>Kebisingan, getaran, batas toleransi</td></tr>
+<tr><td>35</td><td><ruby>水質汚濁防止法<rt>すいしつおだくぼうしほう</rt></ruby></td><td>Standar prefektur untuk air limbah</td></tr>
+<tr><td>36</td><td><ruby>消防法<rt>しょうぼうほう</rt></ruby></td><td>3 tujuan, peralatan pemadam</td></tr>
+<tr><td>37</td><td><ruby>水道法<rt>すいどうほう</rt></ruby></td><td>Air bersih, melimpah, murah</td></tr>
+<tr><td>38</td><td><ruby>下水道法<rt>げすいどうほう</rt></ruby></td><td>Larangan air limbah di atas standar</td></tr>
+<tr><td>39</td><td><ruby>ガス事業法<rt>ガスじぎょうほう</rt></ruby></td><td>Keamanan, perlindungan pengguna gas</td></tr>
+<tr><td>40</td><td><ruby>電気事業法<rt>でんきじぎょうほう</rt></ruby></td><td>Keselamatan publik, korsleting berbahaya</td></tr>
+<tr><td>41</td><td><ruby>電気通信事業法<rt>でんきつうしんじぎょうほう</rt></ruby></td><td>Kualifikasi penanggung jawab pekerjaan</td></tr>
+<tr><td>42</td><td><ruby>電波法<rt>でんぱほう</rt></ruby></td><td>Izin sesuai output &amp; frekuensi</td></tr>
+<tr><td>43</td><td><ruby>航空法<rt>こうくうほう</rt></ruby></td><td>Lampu penghalang 60m+, drone 100g+ wajib daftar</td></tr>
+<tr><td>44</td><td><ruby>駐車場法<rt>ちゅうしゃじょうほう</rt></ruby></td><td>Lapor pemerintah daerah sebelum kerja</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+    <p style="font-weight: 700; color: var(--text); font-size: 11pt; letter-spacing: 1px; margin: 0 0 6px 0;">
+        ⚡ REY KENSETSU – LIFELINE ⚡
+    </p>
+    <p style="font-size: 10pt; color: var(--text); margin: 0 0 4px 0;">
+        Disusun khusus oleh <b>Rey</b> untuk pendalaman materi <b>SSW Kensetsu Bab 2</b><br>
+        Referensi belajar mandiri – fokus pada keselamatan dan budaya kerja Jepang
+    </p>
+    <p style="font-size: 10pt; color: var(--h4-color); margin: 0 0 4px 0;">
+        📱 Ikuti kami di Instagram: 
+        <a href="https://instagram.com/san.aelah" target="_blank" rel="noopener noreferrer" style="color: var(--h4-color); text-decoration: none; font-weight: 700;">
+            <b>@san.aelah</b>
+        </a>
+    </p>
+    <p style="font-size: 9pt; color: var(--text-secondary); margin: 5px 0 0 0;">
+        <ruby>年<rt>とし</rt></ruby>2026 – <ruby>安全第一<rt>あんぜんだいいち</rt></ruby>！ (Utamakan Keselamatan!) 🦺
+    </p>
+</div>
+
+</div><!-- /.container -->
+
+<script>
+    // ===================== THEME TOGGLE =====================
+    (function () {
+        var toggle = document.getElementById('themeToggle');
+        var icon = document.getElementById('themeIcon');
+        var root = document.documentElement;
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                root.setAttribute('data-theme', 'dark');
+                icon.textContent = '☀️';
+                toggle.setAttribute('aria-label', 'Switch to light mode');
+                toggle.setAttribute('title', 'Mode Terang');
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', '#0b1220');
+            } else {
+                root.removeAttribute('data-theme');
+                icon.textContent = '🌙';
+                toggle.setAttribute('aria-label', 'Switch to dark mode');
+                toggle.setAttribute('title', 'Mode Gelap');
+                var meta2 = document.querySelector('meta[name="theme-color"]');
+                if (meta2) meta2.setAttribute('content', '#0f172a');
+            }
+        }
+
+        var currentTheme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(currentTheme);
+
+        toggle.addEventListener('click', function () {
+            var isDark = root.getAttribute('data-theme') === 'dark';
+            var newTheme = isDark ? 'light' : 'dark';
+            applyTheme(newTheme);
+            try { localStorage.setItem('ssw-theme-bab2', newTheme); } catch (e) {}
+        });
+    })();
+
+    // ===================== AUTO-TRANSFORM JP/ID PAIRS INTO DROPDOWN =====================
+    (function () {
+        function transform() {
+            var jpBlocks = document.querySelectorAll('.jp');
+            jpBlocks.forEach(function (jp) {
+                var next = jp.nextElementSibling;
+                if (next && next.classList && next.classList.contains('id')) {
+                    if (jp.parentElement.classList.contains('trans-block')) return;
+
+                    var wrap = document.createElement('div');
+                    wrap.className = 'trans-block';
+
+                    jp.parentNode.insertBefore(wrap, jp);
+                    wrap.appendChild(jp);
+                    jp.classList.add('trans-jp');
+
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'trans-toggle';
+                    btn.innerHTML = '<span class="t-icon">🇮🇩</span><span class="t-label">Lihat Terjemahan Indonesia (インドネシア語訳を見る)</span><span class="t-arrow">▼</span>';
+
+                    var panel = document.createElement('div');
+                    panel.className = 'trans-panel';
+                    var inner = document.createElement('div');
+                    inner.className = 'trans-panel-inner';
+                    inner.innerHTML = '<span class="id-tag">🇮🇩 INDONESIA</span>';
+                    inner.appendChild(next);
+
+                    panel.appendChild(inner);
+
+                    wrap.appendChild(btn);
+                    wrap.appendChild(panel);
+
+                    btn.addEventListener('click', function () {
+                        var isOpen = panel.classList.contains('open');
+                        if (isOpen) {
+                            panel.classList.remove('open');
+                            btn.classList.remove('open');
+                            wrap.classList.remove('open');
+                            btn.querySelector('.t-label').textContent = 'Lihat Terjemahan Indonesia (インドネシア語訳を見る)';
+                            btn.querySelector('.t-icon').textContent = '🇮🇩';
+                        } else {
+                            panel.classList.add('open');
+                            btn.classList.add('open');
+                            wrap.classList.add('open');
+                            btn.querySelector('.t-label').textContent = 'Tutup Terjemahan (閉じる)';
+                            btn.querySelector('.t-icon').textContent = '📖';
+                        }
+                    });
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', transform);
+        } else {
+            transform();
+        }
+    })();
+
+    // ===================== AUTO WRAP TABLES =====================
+    (function () {
+        function wrapTables() {
+            document.querySelectorAll('table').forEach(function (t) {
+                if (!t.parentElement.classList.contains('table-wrap')) {
+                    var wrap = document.createElement('div');
+                    wrap.className = 'table-wrap';
+                    t.parentNode.insertBefore(wrap, t);
+                    wrap.appendChild(t);
+                }
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', wrapTables);
+        } else {
+            wrapTables();
+        }
+    })();
+
+    // ===================== AUTO BUILD TOC =====================
+    (function () {
+        function buildTOC() {
+            var tocList = document.getElementById('tocList');
+            if (!tocList) return;
+
+            var headings = document.querySelectorAll('h2, h3');
+            headings.forEach(function (h, i) {
+                var id = 'section-' + i;
+                h.id = id;
+
+                var icon = h.querySelector('.h2-icon, .h3-icon');
+                var iconText = icon ? icon.textContent : '📄';
+
+                var text = h.querySelector('.h2-text') ?
+                    h.querySelector('.h2-text').textContent.trim().replace(/\s+/g, ' ') :
+                    h.textContent.trim().replace(/\s+/g, ' ');
+
+                if (text.length > 50) text = text.substring(0, 50) + '…';
+
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + id;
+                a.innerHTML = '<span class="toc-icon">' + iconText + '</span>' + text;
+                if (h.tagName === 'H3') {
+                    a.style.paddingLeft = '26px';
+                    a.style.fontSize = '9.5pt';
+                }
+                a.addEventListener('click', function () {
+                    document.getElementById('tocPanel').classList.remove('open');
+                });
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', buildTOC);
+        } else {
+            buildTOC();
+        }
+    })();
+
+    // ===================== TOC TOGGLE =====================
+    (function () {
+        var tocToggle = document.getElementById('tocToggle');
+        var tocPanel = document.getElementById('tocPanel');
+        if (tocToggle && tocPanel) {
+            tocToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                tocPanel.classList.toggle('open');
+            });
+            document.addEventListener('click', function (e) {
+                if (!tocPanel.contains(e.target) && e.target !== tocToggle) {
+                    tocPanel.classList.remove('open');
+                }
+            });
+        }
+    })();
+
+    // ===================== BACK TO TOP =====================
+    (function () {
+        var backTop = document.getElementById('backTop');
+        if (!backTop) return;
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 400) {
+                backTop.classList.add('visible');
+            } else {
+                backTop.classList.remove('visible');
+            }
+        });
+        backTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    })();
+
+    // ===================== READING PROGRESS BAR =====================
+    (function () {
+        var bar = document.getElementById('progressBar');
+        if (!bar) return;
+        function updateProgress() {
+            var scrollTop = window.scrollY;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            bar.style.width = progress + '%';
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        updateProgress();
+    })();
+</script>
+
+</body>
+</html>

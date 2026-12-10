@@ -1,0 +1,71 @@
+// ============ GUARD UNTUK FILE KONTEN (WAJIB DIPASANG DI SETIAP FILE BAB) ============
+(async () => {
+  const FILE = window.location.pathname.split('/').pop();
+  const m = FILE.match(/^(lifeline|kenchiku)-bab(\d+)\.html$/);
+
+  if (!m) return; // bukan file yang diproteksi, biarkan
+
+  const [, fileType, fileBab] = m;
+  const activeCodes = JSON.parse(localStorage.getItem('active_codes') || '[]');
+  const matched = activeCodes.find(c =>
+    c.type === fileType && (c.bab === 'all' || c.bab === parseInt(fileBab))
+  );
+
+  if (!matched) { redirectToIndex('Belum login. Silakan masukkan kode dulu.'); return; }
+
+  try {
+    if (!auth.currentUser) await auth.signInAnonymously();
+    const uid = auth.currentUser.uid;
+    const hash = await hashCode(matched.code);
+    const doc = await db.collection('codes').doc(hash).get();
+
+    if (!doc.exists || doc.data().sessionId !== uid) {
+      // Kode tidak valid lagi — hapus dari localStorage
+      const filtered = activeCodes.filter(c => c.code !== matched.code);
+      localStorage.setItem('active_codes', JSON.stringify(filtered));
+      redirectToIndex('Sesi berakhir. Silakan login ulang.');
+      return;
+    }
+
+    // Valid — munculkan tombol logout
+    injectLogoutButton(matched);
+  } catch (e) {
+    redirectToIndex('Error verifikasi: ' + e.message);
+  }
+})();
+
+function redirectToIndex(msg) {
+  document.body.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0f172a;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:20px">
+      <div>
+        <div style="font-size:60px">🔒</div>
+        <h2 style="margin:20px 0">${msg}</h2>
+        <p style="color:#94a3b8;margin-bottom:20px">Anda akan diarahkan ke halaman utama...</p>
+        <a href="index.html" style="background:#3b82f6;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700">← Kembali ke Beranda</a>
+      </div>
+    </div>`;
+  setTimeout(() => location.href = 'index.html', 2000);
+}
+
+function injectLogoutButton(matched) {
+  const btn = document.createElement('button');
+  btn.textContent = '🚪 Logout';
+  btn.style.cssText = `
+    position:fixed; bottom:20px; left:20px; z-index:99999;
+    background:#ef4444; color:#fff; border:none;
+    padding:12px 22px; border-radius:30px;
+    font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(239,68,68,0.5);
+    font-family:system-ui,sans-serif; font-size:14px;
+  `;
+  btn.onclick = async () => {
+    if (!confirm('Logout sekarang? Kode akan dilepas & bisa dipakai di device lain.')) return;
+    try {
+      const hash = await hashCode(matched.code);
+      await db.collection('codes').doc(hash).update({ sessionId: null });
+    } catch(e) {}
+    const active = JSON.parse(localStorage.getItem('active_codes') || '[]');
+    localStorage.setItem('active_codes', JSON.stringify(active.filter(c => c.code !== matched.code)));
+    location.href = 'index.html';
+  };
+  document.body.appendChild(btn);
+}

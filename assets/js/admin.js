@@ -1,0 +1,128 @@
+// ============ ADMIN PANEL LOGIC ============
+function generateCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  let out = '';
+  for (let i = 0; i < 12; i++) {
+    if (i > 0 && i % 4 === 0) out += '-';
+    out += chars[bytes[i] % chars.length];
+  }
+  return out;
+}
+
+async function login() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const pw = document.getElementById('adminPass').value;
+  try {
+    await auth.signInWithEmailAndPassword(email, pw);
+  } catch (e) {
+    document.getElementById('loginError').textContent = '❌ ' + e.message;
+  }
+}
+
+async function logoutAdmin() {
+  await auth.signOut();
+  location.reload();
+}
+
+auth.onAuthStateChanged(user => {
+  if (user && user.email) {
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('panelView').style.display = 'block';
+    loadCodes();
+  } else {
+    document.getElementById('loginView').style.display = 'block';
+    document.getElementById('panelView').style.display = 'none';
+  }
+});
+
+async function createCodes() {
+  const type = document.getElementById('genType').value;
+  const babVal = document.getElementById('genBab').value;
+  const bab = babVal === 'all' ? 'all' : parseInt(babVal);
+  const qty = parseInt(document.getElementById('genQty').value) || 1;
+  const output = document.getElementById('genOutput');
+  output.innerHTML = '<p>⏳ Generating...</p>';
+
+  const generated = [];
+  for (let i = 0; i < qty; i++) {
+    const code = generateCode();
+    const hash = await hashCode(code);
+    await db.collection('codes').doc(hash).set({
+      type, bab, sessionId: null,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await db.collection('codes_admin').doc(hash).set({
+      code, type, bab,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    generated.push({ code, type, bab });
+  }
+
+  output.innerHTML = `
+    <div class="success-box">
+      <h4>✅ ${qty} kode berhasil dibuat!</h4>
+      <p style="color:#991b1b;font-weight:700">⚠️ SIMPAN KODE DI BAWAH. Kode hanya bisa dilihat dari halaman ini.</p>
+      <ul class="code-list">
+        ${generated.map(g => `<li><code>${g.code}</code> <span class="tag">${g.type}/bab${g.bab}</span></li>`).join('')}
+      </ul>
+      <button class="btn" onclick="copyAll()">📋 Copy Semua</button>
+    </div>`;
+  window._lastGenerated = generated.map(g => g.code).join('\n');
+  loadCodes();
+}
+
+function copyAll() {
+  navigator.clipboard.writeText(window._lastGenerated || '');
+  alert('✅ Kode tercopy ke clipboard!');
+}
+
+async function loadCodes() {
+  const list = document.getElementById('codesList');
+  list.innerHTML = '<p>⏳ Memuat...</p>';
+  try {
+    const snap = await db.collection('codes_admin').orderBy('createdAt', 'desc').limit(200).get();
+    if (snap.empty) { list.innerHTML = '<p>Belum ada kode.</p>'; return; }
+
+    // Ambil status sessionId dari collection codes
+    const statusMap = {};
+    const codesSnap = await db.collection('codes').get();
+    codesSnap.forEach(d => { statusMap[d.id] = d.data().sessionId; });
+
+    list.innerHTML = '<table><thead><tr><th>Kode</th><th>Tipe</th><th>Bab</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
+      snap.docs.map(d => {
+        const data = d.data();
+        const sess = statusMap[d.id];
+        const status = sess ? '<span style="color:#dc2626">🔴 Aktif</span>' : '<span style="color:#16a34a">🟢 Tersedia</span>';
+        return `<tr>
+          <td><code>${data.code}</code></td>
+          <td>${data.type}</td>
+          <td>${data.bab}</td>
+          <td>${status}</td>
+          <td>
+            <button class="mini-btn" onclick="copyCode('${data.code}')">📋</button>
+            ${sess ? `<button class="mini-btn red" onclick="unlock('${d.id}')">🔓</button>` : ''}
+            <button class="mini-btn red" onclick="deleteCode('${d.id}')">🗑️</button>
+          </td>
+        </tr>`;
+      }).join('') + '</tbody></table>';
+  } catch (e) {
+    list.innerHTML = '<p style="color:red">Error: ' + e.message + '</p>';
+  }
+}
+
+function copyCode(c) { navigator.clipboard.writeText(c); alert('✅ ' + c); }
+
+async function unlock(hash) {
+  if (!confirm('Unlock kode ini? Device lama akan logout otomatis.')) return;
+  await db.collection('codes').doc(hash).update({ sessionId: null });
+  loadCodes();
+}
+
+async function deleteCode(hash) {
+  if (!confirm('Hapus kode ini permanen?')) return;
+  await db.collection('codes').doc(hash).delete();
+  await db.collection('codes_admin').doc(hash).delete();
+  loadCodes();
+}

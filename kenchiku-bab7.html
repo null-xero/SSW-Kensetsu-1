@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>SSW Kensetsu Bab 7 – Keselamatan Konstruksi (Furigana Kontras)</title>
+<script>
+(function(){try{var s=localStorage.getItem('ssw-theme-bab7');if(s==='dark'||(!s&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+</script>
+<style>
+@page{size:A4;margin:15mm}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--bg:#fff;--text:#1e293b;--text-secondary:#64748b;--section-bg:#fff;--section-border:#e2e8f0;--jp-bg:#fffbea;--jp-border:#f59e0b;--id-bg:#f0fdf4;--id-border:#22c55e;--analysis-bg:#eff6ff;--analysis-border:#bfdbfe;--table-th-bg:#0f172a;--table-th-color:#fff;--table-border:#cbd5e1;--table-td-border:#e2e8f0;--table-even-bg:#f8fafc;--table-hover-bg:#f1f5f9;--highlight-bg:#ffff00;--highlight-text:#0f172a;--keyword-bg:#fee2e2;--keyword-color:#b91c1c;--image-box-bg:#f8fafc;--image-box-border:#94a3b8;--image-box-text:#475569;--note-bg:#fdf2e9;--note-border:#e67e22;--h1-from:#0f172a;--h1-to:#1e3a8a;--h2-bg:#1e3a8a;--h2-border:#3b82f6;--h3-bg:#0d9488;--h3-border:#14b8a6;--h4-color:#1e3a8a;--h4-border:#cbd5e1;--poin-jp-bg:#fffbea;--poin-jp-border:#f59e0b;--poin-id-bg:#f0fdf4;--poin-id-border:#22c55e;--poin-id-color:#14532d;--rt-default:#1e40af;--rt-header:#fde047;--rt-highlight:#7f1d1d;--rt-keyword:#7f1d1d;--rt-analysis:#1e3a8a;--rt-footer:#1e40af;--toggle-bg:#1e3a8a;--toggle-color:#fff;--toggle-shadow:rgba(0,0,0,0.25);--card-shadow:0 4px 16px rgba(15,23,42,0.08);--card-shadow-hover:0 8px 24px rgba(15,23,42,0.14)}
+[data-theme="dark"]{--bg:#0b1220;--text:#e2e8f0;--text-secondary:#94a3b8;--section-bg:#131c2e;--section-border:#2a3855;--jp-bg:#1e1a12;--jp-border:#d97706;--id-bg:#052e16;--id-border:#16a34a;--analysis-bg:#14213d;--analysis-border:#1e40af;--table-th-bg:#020617;--table-th-color:#f8fafc;--table-border:#2a3855;--table-td-border:#2a3855;--table-even-bg:#182238;--table-hover-bg:#223052;--highlight-bg:#facc15;--highlight-text:#0f172a;--keyword-bg:#7f1d1d;--keyword-color:#fecaca;--image-box-bg:#182238;--image-box-border:#475569;--image-box-text:#cbd5e1;--note-bg:#3b2208;--note-border:#d97706;--h1-from:#020617;--h1-to:#1e3a8a;--h2-bg:#1e3a8a;--h2-border:#3b82f6;--h3-bg:#0f766e;--h3-border:#14b8a6;--h4-color:#93c5fd;--h4-border:#2a3855;--poin-jp-bg:#1e1a12;--poin-jp-border:#d97706;--poin-id-bg:#052e16;--poin-id-border:#16a34a;--poin-id-color:#bbf7d0;--rt-default:#93c5fd;--rt-header:#fde047;--rt-highlight:#7f1d1d;--rt-keyword:#fecaca;--rt-analysis:#93c5fd;--rt-footer:#93c5fd;--toggle-bg:#fde047;--toggle-color:#0f172a;--toggle-shadow:rgba(0,0,0,0.5);--card-shadow:0 4px 16px rgba(0,0,0,0.35);--card-shadow-hover:0 8px 24px rgba(0,0,0,0.5)}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic UI','Segoe UI','Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;margin:0;padding:0;font-size:12pt;transition:background-color .3s,color .3s;-webkit-text-size-adjust:100%}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+h1{text-align:center;background:linear-gradient(135deg,var(--h1-from),var(--h1-to));color:#fff;padding:22px 20px;border-radius:12px;font-size:22pt;font-weight:900;letter-spacing:1px;margin:0 0 20px;box-shadow:0 6px 20px var(--toggle-shadow);page-break-after:avoid;line-height:1.4;position:relative;overflow:hidden}
+h1::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 60%);animation:h1Shine 8s linear infinite;pointer-events:none}
+@keyframes h1Shine{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+h2{background:var(--h2-bg);color:#fff;padding:14px 20px;border-radius:10px;margin:34px 0 15px;font-size:16pt;font-weight:800;border-left:8px solid var(--h2-border);page-break-after:avoid;line-height:1.4;display:flex;align-items:center;gap:12px;box-shadow:0 3px 12px rgba(30,58,138,0.25);transition:transform .3s;position:relative;overflow:hidden}
+h2:hover{transform:translateX(4px)}
+h2 .h2-icon{font-size:20pt;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.25));flex-shrink:0}
+h2 .h2-text{flex:1}
+h3{background:var(--h3-bg);color:#fff;padding:11px 16px;border-radius:8px;font-size:13pt;font-weight:800;margin:28px 0 12px;border-left:6px solid var(--h3-border);page-break-after:avoid;line-height:1.4;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(13,148,136,0.22)}
+h3 .h3-icon{font-size:15pt;flex-shrink:0}
+h4{color:var(--h4-color);font-size:12pt;font-weight:700;margin:22px 0 10px;border-bottom:2px solid var(--h4-border);padding-bottom:6px;page-break-after:avoid;display:flex;align-items:center;gap:8px}
+h4 .h4-icon{font-size:14pt}
+.section-box{background:var(--section-bg);border:1px solid var(--section-border);border-radius:12px;padding:20px;margin:15px 0;box-shadow:var(--card-shadow);page-break-inside:avoid;transition:background-color .3s,border-color .3s,box-shadow .3s}
+.pair{margin:14px 0}
+.jp-block{background:var(--jp-bg);border-left:5px solid var(--jp-border);border-radius:8px;padding:12px 14px;font-size:12pt;line-height:2.2;transition:background-color .3s}
+.jp-block p{margin:6px 0}
+.jp-block ul,.jp-block ol{margin:8px 0;padding-left:22px}
+.jp-block li{margin-bottom:5px}
+.trans-toggle{margin-top:6px;width:100%;padding:8px 14px;background:linear-gradient(90deg,var(--jp-border),#ea580c);color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:10pt;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px;letter-spacing:.3px;transition:filter .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.trans-toggle:hover{filter:brightness(1.1)}
+.trans-toggle:active{transform:scale(.99)}
+.trans-toggle .t-icon{font-size:12pt}
+.trans-toggle .t-label{flex:1;text-align:left}
+.trans-toggle .t-arrow{font-size:10pt;transition:transform .4s}
+.trans-toggle.open .t-arrow{transform:rotate(180deg)}
+.trans-panel{max-height:0;overflow:hidden;background:var(--id-bg);border-radius:0 0 6px 6px;transition:max-height .6s cubic-bezier(.4,0,.2,1)}
+.trans-panel.open{max-height:8000px}
+.trans-panel-inner{padding:12px 14px;font-size:11pt;line-height:1.9;color:var(--text);border-left:5px solid var(--id-border);border-radius:0 0 6px 6px}
+.trans-panel-inner p{margin:6px 0}
+.trans-panel-inner ul,.trans-panel-inner ol{padding-left:22px;margin:8px 0}
+.trans-panel-inner li{margin-bottom:5px}
+.trans-panel-inner .id-tag{display:inline-block;background:var(--id-border);color:#fff;font-size:8.5pt;font-weight:800;padding:2px 8px;border-radius:10px;margin-right:6px;margin-bottom:6px;letter-spacing:.5px}
+.point-card{background:var(--section-bg);border:1px solid var(--section-border);border-left:5px solid var(--h3-bg);border-radius:10px;padding:14px 16px;margin:14px 0;box-shadow:var(--card-shadow);page-break-inside:avoid;transition:transform .2s,box-shadow .2s}
+.point-card:hover{transform:translateX(3px);box-shadow:var(--card-shadow-hover)}
+.point-card .pc-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.point-card .pc-num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;font-weight:900;font-size:13pt;box-shadow:0 3px 8px rgba(13,148,136,.3);flex-shrink:0}
+.point-card .pc-title{font-weight:800;color:var(--h4-color);font-size:11.5pt;line-height:1.4;flex:1}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.level-card{border-radius:14px;padding:18px 14px;color:#fff;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .25s,box-shadow .25s;page-break-inside:avoid}
+.level-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.level-card .lv-emoji{font-size:40pt;display:block;margin:4px 0 6px}
+.level-card .lv-name{font-size:15pt;font-weight:900;letter-spacing:1px;display:block;margin-bottom:4px}
+.level-card .lv-kanji{font-size:12pt;font-weight:800;display:block;margin-bottom:6px}
+.level-card .lv-desc{font-size:10pt;line-height:1.6;border-top:1px solid rgba(255,255,255,.4);padding-top:8px;margin-top:6px}
+.level-card.lv1{background:linear-gradient(135deg,#94a3b8,#cbd5e1);color:#0f172a}
+.level-card.lv1 .lv-desc{border-top-color:rgba(15,23,42,.25)}
+.level-card.lv2{background:linear-gradient(135deg,#2563eb,#3b82f6)}
+.level-card.lv3{background:linear-gradient(135deg,#64748b,#94a3b8)}
+.level-card.lv4{background:linear-gradient(135deg,#d97706,#f59e0b)}
+.level-card.lv5{background:linear-gradient(135deg,#dc2626,#ef4444)}
+.level-card rt{color:#fde047}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.role-card{background:var(--section-bg);border:1px solid var(--section-border);border-top:4px solid var(--h3-border);border-radius:10px;padding:14px 12px;text-align:center;box-shadow:var(--card-shadow);page-break-inside:avoid;transition:transform .25s,box-shadow .25s}
+.role-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow-hover)}
+.role-card .rc-emoji{font-size:28pt;display:block;margin-bottom:4px}
+.role-card .rc-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--h2-bg);color:#fff;font-weight:900;font-size:11pt;margin-bottom:6px}
+.role-card .rc-jp{font-weight:800;font-size:11pt;color:var(--h4-color);display:block;margin:4px 0 3px}
+.role-card .rc-id{font-size:9.5pt;color:var(--text-secondary);display:block;font-weight:700}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.step-card{background:var(--analysis-bg);border:1px solid var(--analysis-border);border-radius:10px;padding:12px 14px;page-break-inside:avoid;transition:transform .25s}
+.step-card:hover{transform:translateY(-3px)}
+.step-card .sc-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.step-card .sc-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--h2-bg);color:#fff;font-weight:900;font-size:12pt;flex-shrink:0}
+.step-card .sc-title{font-weight:800;color:var(--h4-color);font-size:10.5pt;line-height:1.4}
+.slider-wrap{position:relative;margin:18px 0}
+.slider-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--h3-bg) transparent}
+.slider-track::-webkit-scrollbar{height:8px}
+.slider-track::-webkit-scrollbar-track{background:var(--section-border);border-radius:4px}
+.slider-track::-webkit-scrollbar-thumb{background:var(--h3-bg);border-radius:4px}
+.slider-card{flex:0 0 280px;scroll-snap-align:start;background:var(--section-bg);border:1px solid var(--section-border);border-top:4px solid var(--h3-border);border-radius:12px;padding:14px;box-shadow:var(--card-shadow);page-break-inside:avoid}
+.slider-card .sl-emoji{font-size:28pt;display:block;margin-bottom:6px}
+.slider-card .sl-title{font-weight:800;color:var(--h4-color);font-size:11pt;display:block;margin-bottom:6px;line-height:1.4}
+.slider-card .sl-jp{font-size:10pt;line-height:1.9;background:var(--jp-bg);border-left:3px solid var(--jp-border);padding:8px 10px;border-radius:4px;margin-bottom:6px}
+.slider-card .sl-id{font-size:9.5pt;color:var(--text);background:var(--id-bg);border-left:3px solid var(--id-border);padding:8px 10px;border-radius:4px;line-height:1.7}
+.slider-nav{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.slider-nav button{background:var(--h3-bg);color:#fff;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16pt;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(13,148,136,.3);transition:transform .2s,background-color .3s;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.slider-nav button:hover{transform:scale(1.08);background:var(--h3-border)}
+.slider-hint{text-align:center;font-size:9pt;color:var(--text-secondary);font-style:italic;margin-top:2px}
+.keyword{color:var(--keyword-color);font-weight:800;background:var(--keyword-bg);padding:2px 6px;border-radius:4px;font-size:11pt}
+.highlight{background-color:var(--highlight-bg);color:var(--highlight-text);padding:2px 4px;border-radius:2px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:15px 0;border:1px solid var(--table-border);border-radius:6px;overflow:hidden;page-break-inside:avoid}
+th{background:var(--table-th-bg);color:var(--table-th-color);padding:10px;text-align:left;font-weight:700;font-size:10pt;letter-spacing:.5px}
+td{border-bottom:1px solid var(--table-td-border);padding:10px;font-size:10.5pt;vertical-align:top}
+tr:nth-child(even){background:var(--table-even-bg)}
+tr:hover{background:var(--table-hover-bg)}
+ruby{ruby-align:center}
+rt{font-size:.55em;color:var(--rt-default);font-weight:700;letter-spacing:0}
+h1 rt,h2 rt,h3 rt{color:var(--rt-header)}
+.highlight rt{color:var(--rt-highlight)}
+th rt{color:var(--rt-header)}
+.keyword rt{color:var(--rt-keyword)}
+.analysis rt{color:var(--rt-analysis)}
+.footer rt{color:var(--rt-footer)}
+.image-box{text-align:center;background:var(--image-box-bg);border:2px dashed var(--image-box-border);padding:25px;margin:20px 0;border-radius:8px;font-style:italic;color:var(--image-box-text);font-weight:600;page-break-inside:avoid}
+.image-box .img-emoji{font-size:38pt;display:block;margin-bottom:8px;font-style:normal}
+.image-box .img-title{display:block;font-style:normal;font-weight:800;color:var(--h4-color);margin-bottom:8px;font-size:11pt}
+.note{background:var(--note-bg);border-left:5px solid var(--note-border);padding:12px;margin:15px 0;border-radius:6px;font-size:11pt}
+p{margin-bottom:10px;text-align:justify}
+ul{padding-left:20px;font-size:11pt}
+ol{padding-left:22px;font-size:11pt}
+li{margin-bottom:6px}
+.poin-cell{padding:8px!important}
+.poin-merged{background:var(--poin-jp-bg);border-left:4px solid var(--poin-jp-border);padding:6px 10px;border-radius:4px;font-size:10pt;line-height:1.9;margin-bottom:5px}
+.poin-merged .id-text{display:block;color:var(--poin-id-color);background:var(--poin-id-bg);border-left:4px solid var(--poin-id-border);padding:4px 8px;border-radius:3px;margin-top:5px;font-size:9.5pt;line-height:1.6;font-style:italic}
+.poin-merged .id-text rt{color:var(--rt-default)}
+.footer{text-align:center;margin-top:30px;border-top:1px solid var(--section-border);padding-top:15px;width:100%}
+.footer p{text-align:center;margin:4px 0}
+.footer a{color:var(--h4-color);text-decoration:none;font-weight:700;transition:color .2s}
+.footer a:hover{color:#3b82f6;text-decoration:underline}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:15px 0;border-radius:6px;scrollbar-width:thin;scrollbar-color:var(--h3-bg) transparent}
+.table-wrap::-webkit-scrollbar{height:10px}
+.table-wrap::-webkit-scrollbar-track{background:var(--section-border);border-radius:5px}
+.table-wrap::-webkit-scrollbar-thumb{background:var(--h3-bg);border-radius:5px}
+.table-wrap::-webkit-scrollbar-thumb:hover{background:var(--h3-border)}
+.table-wrap table{margin:0;min-width:780px}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){min-width:130px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){min-width:150px;white-space:nowrap;word-break:keep-all}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){min-width:170px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){min-width:300px}
+.table-wrap td,.table-wrap th{word-break:keep-all;overflow-wrap:anywhere}
+.theme-toggle{position:fixed;top:20px;right:20px;z-index:9999;background:var(--toggle-bg);color:var(--toggle-color);border:2px solid rgba(255,255,255,.15);border-radius:50%;width:52px;height:52px;font-size:22px;cursor:pointer;box-shadow:0 4px 14px var(--toggle-shadow);display:flex;align-items:center;justify-content:center;transition:transform .2s,background-color .3s,color .3s;padding:0;line-height:1;-webkit-tap-highlight-color:transparent}
+.theme-toggle:hover{transform:scale(1.1) rotate(8deg)}
+.theme-toggle:active{transform:scale(.95)}
+.theme-toggle .icon{pointer-events:none}
+.toc-toggle{position:fixed;top:20px;right:84px;z-index:9999;background:var(--toggle-bg);color:var(--toggle-color);border:2px solid rgba(255,255,255,.15);border-radius:50%;width:52px;height:52px;font-size:20px;cursor:pointer;box-shadow:0 4px 14px var(--toggle-shadow);display:flex;align-items:center;justify-content:center;transition:transform .2s;padding:0;line-height:1;-webkit-tap-highlight-color:transparent}
+.toc-toggle:hover{transform:scale(1.1)}
+.toc-toggle .icon{pointer-events:none}
+.toc-panel{position:fixed;top:84px;right:20px;z-index:9998;width:320px;max-height:70vh;background:var(--section-bg);border:2px solid var(--section-border);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;opacity:0;transform:translateY(-12px) scale(.98);pointer-events:none;transition:opacity .3s,transform .3s}
+.toc-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.toc-header{background:linear-gradient(135deg,var(--h1-from),var(--h1-to));color:#fff;padding:12px 16px;font-weight:800;font-size:11pt;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.toc-list{list-style:none;padding:8px;margin:0;max-height:calc(70vh - 48px);overflow-y:auto}
+.toc-list li{margin:0}
+.toc-list a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:10pt;border-radius:6px;transition:background-color .2s,color .2s,padding-left .2s;font-weight:600}
+.toc-list a:hover{background:var(--table-hover-bg);color:var(--h4-color);padding-left:18px}
+.toc-list a .toc-icon{margin-right:6px;display:inline-block;width:18px}
+.back-top{position:fixed;bottom:24px;right:24px;z-index:9997;width:46px;height:46px;border-radius:50%;background:var(--h3-bg);color:#fff;border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(13,148,136,.4);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s;-webkit-tap-highlight-color:transparent}
+.back-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.back-top:hover{transform:translateY(-3px) scale(1.05)}
+.progress-bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#3b82f6,#14b8a6,#f59e0b);width:0%;z-index:10000;transition:width .1s linear;box-shadow:0 0 10px rgba(59,130,246,.5)}
+@media screen and (max-width:900px){.container{padding:14px}h1{font-size:18pt;padding:18px}h2{font-size:14pt;padding:11px 16px}h3{font-size:12pt;padding:9px 14px}.section-box{padding:14px}.jp-block{padding:12px;font-size:11.5pt;line-height:2.1}.trans-panel-inner{font-size:10.5pt}th,td{padding:8px;font-size:9.5pt}.theme-toggle{width:46px;height:46px;font-size:20px;top:14px;right:14px}.toc-toggle{width:46px;height:46px;font-size:18px;top:14px;right:70px}.toc-panel{width:280px;top:72px;right:14px}.level-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.slider-card{flex:0 0 250px}.table-wrap table{min-width:720px}}
+@media screen and (max-width:640px){body{font-size:11pt;line-height:1.75}.container{padding:10px}h1{font-size:15pt;padding:14px 10px}h2{font-size:12.5pt;padding:10px 12px;border-left-width:6px;gap:8px}h2 .h2-icon{font-size:16pt}h3{font-size:11pt;padding:8px 12px;border-left-width:4px;margin-top:18px;gap:6px}h3 .h3-icon{font-size:13pt}h4{font-size:11pt}.section-box{padding:10px;border-radius:10px}.jp-block{padding:10px;font-size:11pt;line-height:2}.trans-panel-inner{font-size:10pt;padding:12px}.trans-toggle{font-size:9.5pt;padding:7px 10px}.keyword{font-size:10pt}th,td{padding:6px;font-size:9pt}th{font-size:8.5pt}.poin-merged{font-size:9.5pt;padding:5px 8px}.poin-merged .id-text{font-size:9pt;padding:3px 6px}.image-box{padding:14px;font-size:10pt}.image-box .img-emoji{font-size:30pt}.theme-toggle{width:42px;height:42px;font-size:18px;top:10px;right:10px}.toc-toggle{width:42px;height:42px;font-size:16px;top:10px;right:60px}.toc-panel{width:calc(100vw - 20px);max-width:340px;top:60px;right:10px;max-height:75vh}.back-top{width:42px;height:42px;font-size:18px;bottom:16px;right:16px}ul,ol{font-size:10pt;padding-left:18px}.level-grid{grid-template-columns:repeat(2,1fr);gap:10px}.level-card{padding:12px 8px}.level-card .lv-emoji{font-size:28pt}.level-card .lv-name{font-size:12pt}.level-card .lv-kanji{font-size:10pt}.level-card .lv-desc{font-size:9pt}.role-grid{grid-template-columns:repeat(2,1fr);gap:8px}.role-card{padding:10px 6px}.role-card .rc-emoji{font-size:22pt}.step-grid{grid-template-columns:1fr}.slider-card{flex:0 0 220px;padding:10px}.table-wrap table{min-width:660px}}
+@media screen and (max-width:400px){body{font-size:10.5pt}h1{font-size:13.5pt}h2{font-size:11.5pt}h3{font-size:10.5pt}.jp-block{font-size:10.5pt}th,td{font-size:8.5pt;padding:5px}.theme-toggle{width:38px;height:38px;font-size:16px}.toc-toggle{width:38px;height:38px;font-size:15px;right:54px}.level-grid{grid-template-columns:1fr}}
+@media print{body{font-size:11pt;background:#fff!important;color:#000!important}.container{padding:0;max-width:100%}.section-box{box-shadow:none;border:1px solid #ddd}h1{box-shadow:none}.footer a{color:#1e3a8a;text-decoration:none}.theme-toggle,.toc-toggle,.toc-panel,.back-top,.progress-bar{display:none!important}.table-wrap{overflow:visible!important}.table-wrap table{min-width:0!important}.trans-panel{max-height:none!important}.trans-toggle{display:none!important}.slider-track{flex-wrap:wrap;overflow:visible!important}.slider-card{flex:1 1 100%}}
+</style>
+</head>
+<body>
+    <!-- PASTE TEPAT SETELAH TAG <body> -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/guard.js"></script>
+
+<div class="progress-bar" id="progressBar"></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><span class="icon" id="themeIcon">🌙</span></button>
+<button class="toc-toggle" id="tocToggle" type="button" aria-label="Daftar Isi"><span class="icon">📑</span></button>
+<div class="toc-panel" id="tocPanel">
+    <div class="toc-header"><span>📑</span><span>Daftar Isi (目次)</span></div>
+    <ul class="toc-list" id="tocList"></ul>
+</div>
+<button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas"><span>⬆️</span></button>
+
+<div class="container">
+
+<h1>🦺 <ruby>第<rt>だい</rt></ruby>7<ruby>章<rt>しょう</rt></ruby> – <ruby>建設工事<rt>けんせつこうじ</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby><br><span style="font-size:14pt">(Keselamatan Kerja Konstruksi)</span></h1>
+
+<p style="text-align:center;font-weight:700;color:var(--h4-color);background:var(--section-border);padding:10px;border-radius:6px;font-size:11pt;">
+    Materi Lengkap SSW Kensetsu Bab 7
+</p>
+
+<!-- ==================== 7.1 ==================== -->
+<h2><span class="h2-icon">⚠️</span><span class="h2-text">7.1 <ruby>建設工事<rt>けんせつこうじ</rt></ruby>における<ruby>死亡災害<rt>しぼうさいがい</rt></ruby> <small>(Kecelakaan Fatal di Konstruksi)</small></span></h2>
+
+<h3><span class="h3-icon">🇯🇵</span><ruby>三大災害<rt>さんだいさいがい</rt></ruby> <small>(Tiga Bencana Besar)</small></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>建設現場<rt>けんせつげんば</rt></ruby>では、さまざまな<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>しています。さまざまな<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>が<ruby>起<rt>お</rt></ruby>こる<ruby>中<rt>なか</rt></ruby>でも、<span class="highlight">「<ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>」「<ruby>建設機械<rt>けんせつきかい</rt></ruby>・クレーンなど<ruby>災害<rt>さいがい</rt></ruby>」「<ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊災害<rt>とうかいさいがい</rt></ruby>」</span>を<ruby>建設業<rt>けんせつぎょう</rt></ruby>における<span class="highlight">「<ruby>三大災害<rt>さんだいさいがい</rt></ruby>」</span>といい、<ruby>災害<rt>さいがい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>の<span class="highlight">4～7<ruby>割<rt>わり</rt></ruby></span>を<ruby>占<rt>し</rt></ruby>めています。</p>
+        <p><ruby>三大災害<rt>さんだいさいがい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でも<ruby>特<rt>とく</rt></ruby>に<ruby>多<rt>おお</rt></ruby>いのは<ruby>高所<rt>こうしょ</rt></ruby>での<ruby>作業<rt>さぎょう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>起<rt>お</rt></ruby>こる<span class="highlight">「<ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>」</span>です。また、<ruby>三大災害<rt>さんだいさいがい</rt></ruby>いがいで<ruby>多<rt>おお</rt></ruby>いのが、<ruby>公道<rt>こうどう</rt></ruby>を<ruby>移動中<rt>いどうちゅう</rt></ruby>に<ruby>起<rt>お</rt></ruby>きる「<ruby>交通事故<rt>こうつうじこ</rt></ruby>」です。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Di lokasi konstruksi, berbagai kecelakaan kerja terjadi. Di antara berbagai kecelakaan kerja, <span class="highlight">"Jatuh/Tergelincir", "Kecelakaan mesin konstruksi / crane", "Runtuh/Roboh"</span> disebut <span class="highlight">"Tiga Bencana Besar"</span> dalam industri konstruksi, dan mencakup <span class="highlight">40–70%</span> dari seluruh kecelakaan.</p>
+        <p>Di antara tiga bencana besar, yang paling sering terjadi adalah <span class="highlight">"Jatuh/Tergelincir"</span> saat bekerja di ketinggian. Selain tiga bencana besar, yang juga sering terjadi adalah "Kecelakaan lalu lintas" saat berpindah di jalan umum.</p>
+    </div></div>
+</div>
+
+<div class="level-grid">
+    <div class="level-card lv5"><span class="lv-emoji">⬇️</span><span class="lv-name">墜落・転落</span><span class="lv-kanji">Jatuh / Tergelincir</span><div class="lv-desc">Paling sering terjadi di ketinggian.</div></div>
+    <div class="level-card lv4"><span class="lv-emoji">🚜</span><span class="lv-name">建設機械・クレーン</span><span class="lv-kanji">Mesin / Crane</span><div class="lv-desc">Kecelakaan akibat alat berat &amp; crane.</div></div>
+    <div class="level-card lv2"><span class="lv-emoji">🏚️</span><span class="lv-name">崩壊・倒壊</span><span class="lv-kanji">Runtuh / Roboh</span><div class="lv-desc">Perancah runtuh atau bangunan roboh.</div></div>
+</div>
+
+<div class="image-box">
+    <span class="img-emoji">📊</span>
+    <span class="img-title">Gambar 7-1: 三大災害の割合 (Proporsi Tiga Bencana Besar)</span>
+    <p>三大災害 mencakup <b>40–70%</b> dari seluruh kecelakaan kerja konstruksi di Jepang. <ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby> adalah yang paling sering.</p>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>三大災害<rt>さんだいさいがい</rt></ruby></span> – Tiga bencana besar: <b><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby></b>, <b><ruby>建設機械<rt>けんせつきかい</rt></ruby>・クレーンなど<ruby>災害<rt>さいがい</rt></ruby></b>, <b><ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊災害<rt>とうかいさいがい</rt></ruby></b>.</p>
+<p><span class="keyword">4～7<ruby>割<rt>わり</rt></ruby></span> – 40–70% dari total kecelakaan.</p>
+<p><span class="keyword"><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby></span> – Paling sering terjadi, terutama di ketinggian.</p>
+<p><span class="keyword"><ruby>交通事故<rt>こうつうじこ</rt></ruby></span> – Kecelakaan lalu lintas saat berpindah di jalan umum.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting – <ruby>三大災害<rt>さんだいさいがい</rt></ruby></h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td><ruby>三大災害<rt>さんだいさいがい</rt></ruby></td><td>さんだいさいがい</td><td>Tiga bencana besar</td><td class="poin-cell"><div class="poin-merged"><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>、<ruby>建設機械<rt>けんせつきかい</rt></ruby>・クレーンなど<ruby>災害<rt>さいがい</rt></ruby>、<ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby><ruby>災害<rt>さいがい</rt></ruby><span class="id-text">Tiga bencana besar: jatuh/tergelincir, kecelakaan mesin konstruksi/crane, runtuh/roboh.</span></div></td></tr>
+<tr><td><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby></td><td>ついらく・てんらく</td><td>Jatuh / tergelincir</td><td class="poin-cell"><div class="poin-merged"><ruby>高所<rt>こうしょ</rt></ruby>からの<ruby>落下<rt>らっか</rt></ruby>や<ruby>穴<rt>あな</rt></ruby>への<ruby>転落<rt>てんらく</rt></ruby><span class="id-text">Jatuh dari ketinggian atau jatuh ke lubang.</span></div></td></tr>
+<tr><td><ruby>建設機械<rt>けんせつきかい</rt></ruby>・クレーン</td><td>けんせつきかい・クレーン</td><td>Mesin konstruksi / crane</td><td class="poin-cell"><div class="poin-merged"><ruby>重機<rt>じゅうき</rt></ruby>やクレーンによる<ruby>災害<rt>さいがい</rt></ruby><span class="id-text">Kecelakaan akibat alat berat dan crane.</span></div></td></tr>
+<tr><td><ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby></td><td>ほうかい・とうかい</td><td>Runtuh / roboh</td><td class="poin-cell"><div class="poin-merged"><ruby>足場<rt>あしば</rt></ruby>の<ruby>崩壊<rt>ほうかい</rt></ruby>や<ruby>建物<rt>たてもの</rt></ruby>の<ruby>倒壊<rt>とうかい</rt></ruby><span class="id-text">Perancah runtuh atau bangunan roboh.</span></div></td></tr>
+<tr><td><ruby>交通事故<rt>こうつうじこ</rt></ruby></td><td>こうつうじこ</td><td>Kecelakaan lalu lintas</td><td class="poin-cell"><div class="poin-merged"><ruby>公道<rt>こうどう</rt></ruby>を<ruby>移動中<rt>いどうちゅう</rt></ruby>に<ruby>起<rt>お</rt></ruby>きる<ruby>事故<rt>じこ</rt></ruby><span class="id-text">Kecelakaan saat berpindah di jalan umum.</span></div></td></tr>
+<tr><td>4～7<ruby>割<rt>わり</rt></ruby></td><td>よん～ななわり</td><td>40–70%</td><td class="poin-cell"><div class="poin-merged"><ruby>三大災害<rt>さんだいさいがい</rt></ruby>が<ruby>災害全体<rt>さいがいぜんたい</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby><span class="id-text">Proporsi tiga bencana besar dari total kecelakaan.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- ==================== 7.1.1 ==================== -->
+<h2><span class="h2-icon">📋</span><span class="h2-text">7.1.1 <ruby>建設工事<rt>けんせつこうじ</rt></ruby>における<ruby>死亡災害<rt>しぼうさいがい</rt></ruby>の<ruby>状況<rt>じょうきょう</rt></ruby> <small>(Situasi Kecelakaan Fatal)</small></span></h2>
+
+<div class="section-box">
+
+<!-- Item 1 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>】</span><ruby>高所<rt>こうしょ</rt></ruby>からの<ruby>墜落<rt>ついらく</rt></ruby>や、<ruby>工事中<rt>こうじちゅう</rt></ruby>の<ruby>吹<rt>ふ</rt></ruby>き<ruby>抜<rt>ぬ</rt></ruby>けや<ruby>掘削中<rt>くっさくちゅう</rt></ruby>の<ruby>穴<rt>あな</rt></ruby>など<ruby>転落<rt>てんらく</rt></ruby>することによって<ruby>起<rt>お</rt></ruby>こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Jatuh/Tergelincir】</span> Kecelakaan kerja akibat jatuh dari ketinggian, jatuh dari bukaan saat konstruksi, atau jatuh ke lubang galian.</p></div></div>
+</div>
+
+<!-- Item 2 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>転倒<rt>てんとう</rt></ruby>】</span><ruby>物<rt>もの</rt></ruby>などにつまずいて<ruby>転<rt>ころ</rt></ruby>んだり、バランスを<ruby>崩<rt>くず</rt></ruby>して<ruby>転<rt>ころ</rt></ruby>ぶことによって<ruby>起<rt>お</rt></ruby>こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Terjatuh】</span> Kecelakaan kerja akibat tersandung benda atau kehilangan keseimbangan lalu terjatuh.</p></div></div>
+</div>
+
+<!-- Item 3 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>激突<rt>げきとつ</rt></ruby>】</span><ruby>何<rt>なに</rt></ruby>かに<ruby>激<rt>はげ</rt></ruby>しくぶつかることによって<ruby>起<rt>お</rt></ruby>こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Terbentur】</span> Kecelakaan kerja akibat terbentur dengan keras pada sesuatu.</p></div></div>
+</div>
+
+<!-- Item 4 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>飛来<rt>ひらい</rt></ruby>・<ruby>落下<rt>らっか</rt></ruby>】</span>クレーンで<ruby>吊<rt>つ</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げ<ruby>中<rt>ちゅう</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>の<ruby>落下<rt>らっか</rt></ruby>や、<ruby>高所<rt>こうしょ</rt></ruby>から<ruby>工具<rt>こうぐ</rt></ruby>や<ruby>部材<rt>ぶざい</rt></ruby>が<ruby>落下<rt>らっか</rt></ruby>することによって<ruby>起<rt>お</rt></ruby>こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Benda terbang/jatuh】</span> Kecelakaan kerja akibat beban yang diangkat crane jatuh, atau alat/bahan jatuh dari ketinggian.</p></div></div>
+</div>
+
+<!-- Item 5 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby>】</span><ruby>足場<rt>あしば</rt></ruby>などが<ruby>崩<rt>くず</rt></ruby>れたり、<ruby>解体<rt>かいたい</rt></ruby>ちゅうの<ruby>建物<rt>たてもの</rt></ruby>が<ruby>倒<rt>たお</rt></ruby>れることによって<ruby>起<rt>お</rt></ruby>こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Runtuh/Roboh】</span> Kecelakaan kerja akibat perancah runtuh atau bangunan yang dibongkar roboh.</p></div></div>
+</div>
+
+<!-- Item 6 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>激突<rt>げきとつ</rt></ruby>され】</span><ruby>走行中<rt>そうこうちゅう</rt></ruby>の<ruby>重機<rt>じゅうき</rt></ruby>や、<ruby>旋回中<rt>せんかいちゅう</rt></ruby>のバケットなどに<ruby>激突<rt>げきとつ</rt></ruby>されて起こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Terbentur (oleh)】</span> Kecelakaan akibat dihantam alat berat yang bergerak atau bucket yang berputar.</p></div></div>
+</div>
+
+<!-- Item 7 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【はさまれ・<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれ】</span><ruby>機械<rt>きかい</rt></ruby>にはされたり、<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれたりすることで起こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Terjepit/Terlilit】</span> Kecelakaan akibat terjepit atau terlilit mesin.</p></div></div>
+</div>
+
+<!-- Item 8 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>有害物<rt>ゆうがいぶつ</rt></ruby>との<ruby>接触<rt>せっしょく</rt></ruby>】</span><ruby>化学物質<rt>かがくぶっしつ</rt></ruby>などの<ruby>有害物質<rt>ゆうがいぶっしつ</rt></ruby>が、<ruby>人体<rt>じんたい</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>れることで起こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Kontak dengan zat berbahaya】</span> Kecelakaan akibat zat kimia berbahaya menyentuh tubuh manusia.</p></div></div>
+</div>
+
+<!-- Item 9 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>感電<rt>かんでん</rt></ruby>】</span><ruby>通電中<rt>つうでんちゅう</rt></ruby>の<ruby>電線<rt>でんせん</rt></ruby>を<ruby>切断<rt>せつだん</rt></ruby>する、<ruby>漏電<rt>ろうでん</rt></ruby>している<ruby>機器<rt>きき</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>れることなどで、<ruby>電気<rt>でんき</rt></ruby>が<ruby>体<rt>からだ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>流<rt>なが</rt></ruby>れることによって起こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Sengatan listrik】</span> Kecelakaan akibat memotong kabel berarus, menyentuh peralatan yang bocor listrik, sehingga listrik mengalir melalui tubuh.</p></div></div>
+</div>
+
+<!-- Item 10 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>火災<rt>かさい</rt></ruby>】</span>さまざまな<ruby>原因<rt>げんいん</rt></ruby>で<ruby>発生<rt>はっせい</rt></ruby>する<ruby>火災<rt>かさい</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれることによって起こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Kebakaran】</span> Kecelakaan akibat terjebak dalam kebakaran yang disebabkan berbagai hal.</p></div></div>
+</div>
+
+<!-- Item 11 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>交通事故<rt>こうつうじこ</rt></ruby>（<ruby>道路<rt>どうろ</rt></ruby>）】</span><ruby>工事現場<rt>こうじげんば</rt></ruby>で<ruby>通勤中<rt>つうきんちゅう</rt></ruby>に起こる<ruby>交通事故<rt>こうつうじこ</rt></ruby>や、<ruby>道路<rt>どうろ</rt></ruby>に<ruby>面<rt>めん</rt></ruby>した<ruby>場所<rt>ばしょ</rt></ruby>での<ruby>工事中<rt>こうじちゅう</rt></ruby>に<ruby>一般<rt>いっぱん</rt></ruby>の<ruby>自動車<rt>じどうしゃ</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれて起こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Kecelakaan lalu lintas (jalan)】</span> Kecelakaan saat perjalanan ke lokasi atau saat bekerja di jalan dan terlibat dengan kendaraan umum.</p></div></div>
+</div>
+
+<!-- Item 12 -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【おぼれ】</span><ruby>海<rt>うみ</rt></ruby>や<ruby>河川<rt>かせん</rt></ruby>、<ruby>下水道工事<rt>げすいどうこうじ</rt></ruby>などの<ruby>水<rt>みず</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>う<ruby>場所<rt>ばしょ</rt></ruby>で、<ruby>水中<rt>すいちゅう</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちることで起こる<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Tenggelam】</span> Kecelakaan akibat jatuh ke air di laut, sungai, atau pekerjaan saluran air.</p></div></div>
+</div>
+
+</div>
+
+<h4><span class="h4-icon">⚠️</span>12 Jenis Kecelakaan Kerja (Slider)</h4>
+<div class="slider-wrap">
+    <div class="slider-track" id="accidentSlider">
+        <div class="slider-card"><span class="sl-emoji">⬇️</span><span class="sl-title">墜落・転落<br><small style="color:var(--text-secondary);">Jatuh / Tergelincir</small></span><div class="sl-jp">高所からの落下、穴への転落</div><div class="sl-id">Jatuh dari ketinggian, jatuh ke lubang.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🚶</span><span class="sl-title">転倒<br><small style="color:var(--text-secondary);">Terjatuh</small></span><div class="sl-jp">つまずき、バランスを崩す</div><div class="sl-id">Tersandung, kehilangan keseimbangan.</div></div>
+        <div class="slider-card"><span class="sl-emoji">💥</span><span class="sl-title">激突<br><small style="color:var(--text-secondary);">Terbentur</small></span><div class="sl-jp">何かに激しくぶつかる</div><div class="sl-id">Terbentur keras pada sesuatu.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🪨</span><span class="sl-title">飛来・落下<br><small style="color:var(--text-secondary);">Benda Terbang/Jatuh</small></span><div class="sl-jp">クレーンの荷・工具が落下</div><div class="sl-id">Beban crane / alat jatuh.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🏚️</span><span class="sl-title">崩壊・倒壊<br><small style="color:var(--text-secondary);">Runtuh/Roboh</small></span><div class="sl-jp">足場・建物が崩れる</div><div class="sl-id">Perancah / bangunan runtuh.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🚜</span><span class="sl-title">激突され<br><small style="color:var(--text-secondary);">Dihantam</small></span><div class="sl-jp">重機・バケットに激突</div><div class="sl-id">Dihantam alat berat / bucket.</div></div>
+        <div class="slider-card"><span class="sl-emoji">⚙️</span><span class="sl-title">はさまれ・巻き込まれ<br><small style="color:var(--text-secondary);">Terjepit/Terlilit</small></span><div class="sl-jp">機械にはさまれる</div><div class="sl-id">Terjepit / terlilit mesin.</div></div>
+        <div class="slider-card"><span class="sl-emoji">☣️</span><span class="sl-title">有害物との接触<br><small style="color:var(--text-secondary);">Kontak Zat Berbahaya</small></span><div class="sl-jp">化学物質が人体に触れる</div><div class="sl-id">Zat kimia menyentuh tubuh.</div></div>
+        <div class="slider-card"><span class="sl-emoji">⚡</span><span class="sl-title">感電<br><small style="color:var(--text-secondary);">Sengatan Listrik</small></span><div class="sl-jp">電気が体の中を流れる</div><div class="sl-id">Listrik mengalir melalui tubuh.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🔥</span><span class="sl-title">火災<br><small style="color:var(--text-secondary);">Kebakaran</small></span><div class="sl-jp">火災に巻き込まれる</div><div class="sl-id">Terjebak dalam kebakaran.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🚗</span><span class="sl-title">交通事故<br><small style="color:var(--text-secondary);">Kecelakaan Lalu Lintas</small></span><div class="sl-jp">通勤中・道路工事中の事故</div><div class="sl-id">Kecelakaan saat perjalanan / kerja jalan.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🌊</span><span class="sl-title">おぼれ<br><small style="color:var(--text-secondary);">Tenggelam</small></span><div class="sl-jp">水中に落ちる</div><div class="sl-id">Jatuh ke dalam air.</div></div>
+    </div>
+    <div class="slider-nav"><button type="button" data-slider="accidentSlider" data-dir="-1">‹</button><button type="button" data-slider="accidentSlider" data-dir="1">›</button></div>
+    <div class="slider-hint">← Geser / klik panah untuk melihat jenis lainnya →</div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby></span> – Jatuh dari ketinggian / tergelincir.</p>
+<p><span class="keyword"><ruby>転倒<rt>てんとう</rt></ruby></span> – Terjatuh karena tersandung / kehilangan keseimbangan.</p>
+<p><span class="keyword"><ruby>激突<rt>げきとつ</rt></ruby></span> – Terbentur keras.</p>
+<p><span class="keyword"><ruby>飛来<rt>ひらい</rt></ruby>・<ruby>落下<rt>らっか</rt></ruby></span> – Benda terbang / jatuh menimpa.</p>
+<p><span class="keyword"><ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby></span> – Runtuh / roboh.</p>
+<p><span class="keyword"><ruby>激突<rt>げきとつ</rt></ruby>され</span> – Dihantam (oleh alat berat/bucket).</p>
+<p><span class="keyword">はさまれ・<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれ</span> – Terjepit / terlilit mesin.</p>
+<p><span class="keyword"><ruby>有害物<rt>ゆうがいぶつ</rt></ruby>との<ruby>接触<rt>せっしょく</rt></ruby></span> – Kontak dengan zat berbahaya.</p>
+<p><span class="keyword"><ruby>感電<rt>かんでん</rt></ruby></span> – Sengatan listrik.</p>
+<p><span class="keyword"><ruby>火災<rt>かさい</rt></ruby></span> – Kebakaran.</p>
+<p><span class="keyword"><ruby>交通事故<rt>こうつうじこ</rt></ruby>（<ruby>道路<rt>どうろ</rt></ruby>）</span> – Kecelakaan lalu lintas (jalan).</p>
+<p><span class="keyword">おぼれ</span> – Tenggelam.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting – <ruby>死亡災害<rt>しぼうさいがい</rt></ruby>の<ruby>型<rt>かた</rt></ruby></h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby></td><td>ついらく・てんらく</td><td>Jatuh/tergelincir</td><td class="poin-cell"><div class="poin-merged"><ruby>高所<rt>こうしょ</rt></ruby>からの<ruby>落下<rt>らっか</rt></ruby>や<ruby>穴<rt>あな</rt></ruby>への<ruby>転落<rt>てんらく</rt></ruby><span class="id-text">Jatuh dari ketinggian atau jatuh ke lubang.</span></div></td></tr>
+<tr><td><ruby>転倒<rt>てんとう</rt></ruby></td><td>てんとう</td><td>Terjatuh</td><td class="poin-cell"><div class="poin-merged"><ruby>物<rt>もの</rt></ruby>につまずいたりバランスを<ruby>崩<rt>くず</rt></ruby>す<span class="id-text">Tersandung atau kehilangan keseimbangan.</span></div></td></tr>
+<tr><td><ruby>激突<rt>げきとつ</rt></ruby></td><td>げきとつ</td><td>Terbentur</td><td class="poin-cell"><div class="poin-merged"><ruby>何<rt>なに</rt></ruby>かに<ruby>激<rt>はげ</rt></ruby>しくぶつかる<span class="id-text">Terbentur keras pada sesuatu.</span></div></td></tr>
+<tr><td><ruby>飛来<rt>ひらい</rt></ruby>・<ruby>落下<rt>らっか</rt></ruby></td><td>ひらい・らっか</td><td>Benda terbang/jatuh</td><td class="poin-cell"><div class="poin-merged">クレーンの<ruby>荷<rt>に</rt></ruby>や<ruby>工具<rt>こうぐ</rt></ruby>が<ruby>落下<rt>らっか</rt></ruby><span class="id-text">Beban crane atau alat jatuh.</span></div></td></tr>
+<tr><td><ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby></td><td>ほうかい・とうかい</td><td>Runtuh/roboh</td><td class="poin-cell"><div class="poin-merged"><ruby>足場<rt>あしば</rt></ruby>が<ruby>崩<rt>くず</rt></ruby>れたり<ruby>建物<rt>たてもの</rt></ruby>が<ruby>倒<rt>たお</rt></ruby>れる<span class="id-text">Perancah runtuh atau bangunan roboh.</span></div></td></tr>
+<tr><td><ruby>激突<rt>げきとつ</rt></ruby>され</td><td>げきとつされ</td><td>Dihantam</td><td class="poin-cell"><div class="poin-merged"><ruby>重機<rt>じゅうき</rt></ruby>やバケットに<ruby>激突<rt>げきとつ</rt></ruby>される<span class="id-text">Dihantam alat berat atau bucket.</span></div></td></tr>
+<tr><td>はさまれ・<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれ</td><td>はさまれ・まきこまれ</td><td>Terjepit/terlilit</td><td class="poin-cell"><div class="poin-merged"><ruby>機械<rt>きかい</rt></ruby>にはさまれたり<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれる<span class="id-text">Terjepit atau terlilit mesin.</span></div></td></tr>
+<tr><td><ruby>有害物<rt>ゆうがいぶつ</rt></ruby>との<ruby>接触<rt>せっしょく</rt></ruby></td><td>ゆうがいぶつとのせっしょく</td><td>Kontak zat berbahaya</td><td class="poin-cell"><div class="poin-merged"><ruby>化学物質<rt>かがくぶっしつ</rt></ruby>が<ruby>人体<rt>じんたい</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>れる<span class="id-text">Zat kimia menyentuh tubuh.</span></div></td></tr>
+<tr><td><ruby>感電<rt>かんでん</rt></ruby></td><td>かんでん</td><td>Sengatan listrik</td><td class="poin-cell"><div class="poin-merged"><ruby>電気<rt>でんき</rt></ruby>が<ruby>体<rt>からだ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>流<rt>なが</rt></ruby>れる<span class="id-text">Listrik mengalir melalui tubuh.</span></div></td></tr>
+<tr><td><ruby>火災<rt>かさい</rt></ruby></td><td>かさい</td><td>Kebakaran</td><td class="poin-cell"><div class="poin-merged"><ruby>火災<rt>かさい</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれる<span class="id-text">Terjebak dalam kebakaran.</span></div></td></tr>
+<tr><td><ruby>交通事故<rt>こうつうじこ</rt></ruby></td><td>こうつうじこ</td><td>Kecelakaan lalu lintas</td><td class="poin-cell"><div class="poin-merged"><ruby>通勤中<rt>つうきんちゅう</rt></ruby>や<ruby>道路工事中<rt>どうろこうじちゅう</rt></ruby>の<ruby>事故<rt>じこ</rt></ruby><span class="id-text">Kecelakaan saat perjalanan atau kerja jalan.</span></div></td></tr>
+<tr><td>おぼれ</td><td>おぼれ</td><td>Tenggelam</td><td class="poin-cell"><div class="poin-merged"><ruby>水中<rt>すいちゅう</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちる<span class="id-text">Jatuh ke dalam air.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- ==================== 7.1.2 ==================== -->
+<h2><span class="h2-icon">🎯</span><span class="h2-text">7.1.2 <ruby>死亡災害事故<rt>しぼうさいがいじこ</rt></ruby>の<ruby>型<rt>かた</rt></ruby> <small>(Jenis Kecelakaan Fatal)</small></span></h2>
+
+<h3><span class="h3-icon">①</span><ruby>墜落<rt>ついらく</rt></ruby> <small>(Jatuh)</small></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>鉄塔<rt>てっとう</rt></ruby>での<ruby>高所作業<rt>こうしょさぎょう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>うときに<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>するために、<span class="highlight">フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby></span>を<ruby>使<rt>つか</rt></ruby>います。<ruby>架空配線<rt>かくうはいせん</rt></ruby>では、<ruby>安定<rt>あんてい</rt></ruby>した<ruby>作業床<rt>さぎょうゆか</rt></ruby>が<ruby>確保<rt>かくほ</rt></ruby>できる<ruby>高所作業車<rt>こうしょさぎょうしゃ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いますが、<ruby>手<rt>て</rt></ruby>すりから<ruby>乗<rt>の</rt></ruby>り<ruby>出<rt>だ</rt></ruby>すと、バランスを<ruby>崩<rt>くず</rt></ruby>して<ruby>墜落<rt>ついらく</rt></ruby>することがあります。</p>
+        <p><ruby>墜落<rt>ついらく</rt></ruby>による<ruby>死亡災害<rt>しぼうさいがい</rt></ruby>には、<ruby>掘削<rt>くっさく</rt></ruby>した<ruby>穴<rt>あな</rt></ruby>への<ruby>落下事故<rt>らっかじこ</rt></ruby>もあります。バランスを<ruby>崩<rt>くず</rt></ruby>す、<ruby>足<rt>あし</rt></ruby>を<ruby>滑<rt>すべ</rt></ruby>らすなどによって<ruby>墜落<rt>ついらく</rt></ruby>することがあります。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Untuk memastikan keselamatan saat bekerja di ketinggian pada menara besi, digunakan <span class="highlight">full harness (alat penghenti jatuh)</span>. Untuk kabel udara, digunakan kendaraan kerja ketinggian yang menyediakan lantai kerja stabil, tetapi jika keluar melewati pagar, bisa kehilangan keseimbangan dan jatuh.</p>
+        <p>Kecelakaan fatal akibat jatuh juga termasuk jatuh ke lubang galian. Bisa jatuh karena kehilangan keseimbangan atau terpeleset.</p>
+    </div></div>
+</div>
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword">フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby></span> – Alat penghenti jatuh full harness.</p>
+<p><span class="keyword"><ruby>高所作業車<rt>こうしょさぎょうしゃ</rt></ruby></span> – Aerial work platform.</p>
+<p><span class="keyword"><ruby>掘削<rt>くっさく</rt></ruby>した<ruby>穴<rt>あな</rt></ruby></span> – Lubang galian.</p>
+</div>
+</div>
+
+<h3><span class="h3-icon">②</span><ruby>交通事故<rt>こうつうじこ</rt></ruby>（<ruby>道路<rt>どうろ</rt></ruby>） <small>(Kecelakaan Lalu Lintas)</small></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>自動車事故<rt>じどうしゃじこ</rt></ruby>による<ruby>死亡災害<rt>しぼうさいがい</rt></ruby>は、<ruby>建設工事全体<rt>けんせつこうじぜんたい</rt></ruby>として<ruby>多<rt>おお</rt></ruby>い<ruby>災害<rt>さいがい</rt></ruby>です。<span class="highlight"><ruby>工事現場<rt>こうじげんば</rt></ruby>への<ruby>通勤途中<rt>つうきんとちゅう</rt></ruby>の<ruby>交通事故<rt>こうつうじこ</rt></ruby></span>が<ruby>多<rt>おお</rt></ruby>く発生しています。また、<ruby>公道<rt>こうどう</rt></ruby>での<ruby>荷物<rt>にもつ</rt></ruby>の<ruby>積<rt>つ</rt></ruby>み<ruby>下<rt>お</rt></ruby>ろし<ruby>時<rt>じ</rt></ruby>に、<ruby>別<rt>べつ</rt></ruby>の<ruby>車<rt>くるま</rt></ruby>にはねられる<ruby>事故<rt>じこ</rt></ruby>が発生しています。</p>
+        <p><ruby>管布設工事<rt>かんふせつこうじ</rt></ruby>など、<ruby>公道<rt>こうどう</rt></ruby><ruby>上<rt>じょう</rt></ruby>での<ruby>作業<rt>さぎょう</rt></ruby>では、<span class="highlight"><ruby>一般<rt>いっぱん</rt></ruby>の<ruby>車両<rt>しゃりょう</rt></ruby>からのもらい<ruby>事故<rt>じこ</rt></ruby></span>が起こりやすくなります。<ruby>作業内<rt>さぎょうない</rt></ruby>に<ruby>通行車両<rt>つうこうしゃりょう</rt></ruby>が<ruby>入<rt>はい</rt></ruby>らないように、<span class="highlight"><ruby>囲<rt>かこ</rt></ruby>いや<ruby>柵<rt>さく</rt></ruby>、ガードなどの<ruby>保安設備<rt>ほあんせつび</rt></ruby></span>を<ruby>用意<rt>ようい</rt></ruby>し、<span class="highlight"><ruby>誘導員<rt>ゆうどういん</rt></ruby></span>を<ruby>配置<rt>はいち</rt></ruby>します。<ruby>作業員<rt>さぎょういん</rt></ruby>が、<ruby>作業範囲外<rt>さぎょうはんいがい</rt></ruby>で<ruby>作業<rt>さぎょう</rt></ruby>しないことも<ruby>大切<rt>たいせつ</rt></ruby>です。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Kecelakaan fatal akibat kecelakaan mobil adalah kecelakaan yang banyak terjadi di seluruh pekerjaan konstruksi. <span class="highlight">Kecelakaan lalu lintas dalam perjalanan ke lokasi kerja</span> banyak terjadi. Selain itu, saat bongkar muat barang di jalan umum, terjadi kecelakaan tertabrak kendaraan lain.</p>
+        <p>Dalam pekerjaan di jalan umum seperti pemasangan pipa, <span class="highlight">kecelakaan akibat kendaraan umum</span> mudah terjadi. Untuk mencegah kendaraan yang lewat masuk ke area kerja, disiapkan <span class="highlight">peralatan keselamatan seperti pagar, pembatas, guard</span>, dan menempatkan <span class="highlight">petugas pengatur lalu lintas</span>. Penting juga agar pekerja tidak bekerja di luar area kerja.</p>
+    </div></div>
+</div>
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>通勤途中<rt>つうきんとちゅう</rt></ruby></span> – Dalam perjalanan ke tempat kerja.</p>
+<p><span class="keyword"><ruby>管布設工事<rt>かんふせつこうじ</rt></ruby></span> – Pekerjaan pemasangan pipa.</p>
+<p><span class="keyword"><ruby>保安設備<rt>ほあんせつび</rt></ruby></span> – Peralatan keselamatan (pembatas, pagar, guard).</p>
+<p><span class="keyword"><ruby>誘導員<rt>ゆうどういん</rt></ruby></span> – Petugas pengatur lalu lintas.</p>
+</div>
+</div>
+
+<h3><span class="h3-icon">③</span><ruby>激突<rt>げきとつ</rt></ruby>され・はさまれ <small>(Dihantam / Terjepit)</small></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>管布設工事<rt>かんふせつこうじ</rt></ruby>など、<ruby>公道<rt>こうどう</rt></ruby><ruby>上<rt>じょう</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>う<ruby>作業<rt>さぎょう</rt></ruby>では、<span class="highlight">バックホウによる<ruby>事故<rt>じこ</rt></ruby></span>に<ruby>注意<rt>ちゅうい</rt></ruby>します。<ruby>旋回中<rt>せんかいちゅう</rt></ruby>のバケットと<ruby>人<rt>ひと</rt></ruby>との<ruby>激突<rt>げきとつ</rt></ruby>や、バケットと<ruby>物<rt>もの</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>がはさまれるような<ruby>事故<rt>じこ</rt></ruby>です。また、バックホウをトラックなどに<ruby>積<rt>つ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>んだり、おろしたりするときには、<span class="highlight">バックホウの<ruby>転倒事故<rt>てんとうじこ</rt></ruby></span>が発生しやすくなります。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Dalam pekerjaan di jalan umum seperti pemasangan pipa, perhatikan <span class="highlight">kecelakaan akibat backhoe</span>. Kecelakaan seperti benturan antara bucket yang berputar dengan orang, atau orang terjepit antara bucket dan benda. Selain itu, saat menaikkan atau menurunkan backhoe ke truk, <span class="highlight">kecelakaan backhoe terguling</span> mudah terjadi.</p>
+    </div></div>
+</div>
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword">バックホウ</span> – Backhoe / excavator.</p>
+<p><span class="keyword"><ruby>旋回中<rt>せんかいちゅう</rt></ruby></span> – Sedang berputar.</p>
+<p><span class="keyword"><ruby>転倒事故<rt>てんとうじこ</rt></ruby></span> – Kecelakaan terguling.</p>
+</div>
+</div>
+
+<h3><span class="h3-icon">④</span><ruby>飛来<rt>ひらい</rt></ruby>・<ruby>落下<rt>らっか</rt></ruby> <small>(Benda Terbang / Jatuh)</small></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>飛来<rt>ひらい</rt></ruby>・<ruby>落下<rt>らっか</rt></ruby>は、<ruby>飛<rt>と</rt></ruby>んできたり、<ruby>落<rt>お</rt></ruby>ちてきたりする<ruby>物<rt>もの</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たって起こる<ruby>事故<rt>じこ</rt></ruby>です。たとえば、クレーンの<ruby>運搬中<rt>うんぱんちゅう</rt></ruby>の<ruby>物<rt>もの</rt></ruby>にぶつかる、<ruby>落下<rt>らっか</rt></ruby>した<ruby>吊<rt>つ</rt></ruby>り<ruby>荷<rt>に</rt></ruby>の<ruby>下敷<rt>したじ</rt></ruby>きになるなどの<ruby>事故<rt>じこ</rt></ruby>です。<span class="highlight"><ruby>不十分<rt>ふじゅうぶん</rt></ruby>な<ruby>玉掛<rt>たまが</rt></ruby>け、<ruby>吊<rt>つ</rt></ruby>り<ruby>荷<rt>に</rt></ruby>が<ruby>動<rt>うご</rt></ruby>く</span>などが<ruby>事故<rt>じこ</rt></ruby>の<ruby>要因<rt>よういん</rt></ruby>です。<ruby>大切<rt>たいせつ</rt></ruby>なことは、<span class="highlight"><ruby>吊<rt>つ</rt></ruby>り<ruby>荷<rt>に</rt></ruby>の<ruby>下<rt>した</rt></ruby>には<ruby>入<rt>はい</rt></ruby>らないこと</span>です。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Benda terbang/jatuh adalah kecelakaan akibat tertimpa benda yang terbang atau jatuh. Misalnya, tertabrak benda yang diangkut crane, atau tertimpa beban gantung yang jatuh. <span class="highlight">Rigging yang tidak sempurna, beban gantung yang bergerak</span> menjadi faktor kecelakaan. Yang penting adalah <span class="highlight">tidak masuk ke bawah beban gantung</span>.</p>
+    </div></div>
+</div>
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>玉掛<rt>たまが</rt></ruby>け</span> – Rigging / pengikatan beban crane.</p>
+<p><span class="keyword"><ruby>吊<rt>つ</rt></ruby>り<ruby>荷<rt>に</rt></ruby></span> – Beban yang diangkat crane.</p>
+<p><span class="keyword"><ruby>下敷<rt>したじ</rt></ruby>き</span> – Tertimpa / terjepit di bawah.</p>
+</div>
+</div>
+
+<h3><span class="h3-icon">⑤</span><ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby> <small>(Runtuh / Roboh)</small></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>電気工事<rt>でんきこうじ</rt></ruby>では、<span class="highlight"><ruby>仮設電柱<rt>かせつでんちゅう</rt></ruby>が<ruby>折<rt>お</rt></ruby>れて<ruby>倒壊<rt>とうかい</rt></ruby>する<ruby>事故<rt>じこ</rt></ruby></span>や、<ruby>トラック<rt>とらっく</rt></ruby>に<ruby>積<rt>つ</rt></ruby>んでいた<ruby>電柱<rt>でんちゅう</rt></ruby>が<ruby>崩<rt>くず</rt></ruby>れ<ruby>落<rt>お</rt></ruby>ちて<ruby>下敷<rt>したじ</rt></ruby>きになるなどの<ruby>事故<rt>じこ</rt></ruby>が発生しています。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Dalam pekerjaan listrik, terjadi <span class="highlight">kecelakaan tiang listrik sementara patah dan roboh</span>, serta tiang listrik yang dimuat di truk runtuh dan menimpa.</p>
+    </div></div>
+</div>
+</div>
+
+<h3><span class="h3-icon">⑥</span><ruby>感電<rt>かんでん</rt></ruby> <small>(Sengatan Listrik)</small></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>感電<rt>かんでん</rt></ruby>とは、<ruby>人<rt>ひと</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>電気<rt>でんき</rt></ruby>が<ruby>通<rt>とお</rt></ruby>って<ruby>強<rt>つよ</rt></ruby>いショックを<ruby>受<rt>う</rt></ruby>けることです。<ruby>電圧<rt>でんあつ</rt></ruby>がかかっている<ruby>電線<rt>でんせん</rt></ruby>や<ruby>機器<rt>きき</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>れる、<ruby>漏電<rt>ろうでん</rt></ruby>している<ruby>機器<rt>きき</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>る、<ruby>電気回路<rt>でんきかいろ</rt></ruby>をショートさせるなどによって<ruby>感電<rt>かんでん</rt></ruby>は起こります。</p>
+        <p><ruby>感電対策<rt>かんでんたいさく</rt></ruby>としては、<ruby>次<rt>つぎ</rt></ruby>のことを<ruby>行<rt>おこな</rt></ruby>います。</p>
+        <p>□<span class="highlight"><ruby>帯電防止保護具<rt>たいでんぼうしほごぐ</rt></ruby>、<ruby>電気用<rt>でんきよう</rt></ruby>ゴム<ruby>手袋<rt>てぶくろ</rt></ruby>、<ruby>絶縁衣<rt>ぜつえんい</rt></ruby>、<ruby>電気用<rt>でんきよう</rt></ruby>ゴム<ruby>長靴<rt>ながぐつ</rt></ruby>などの<ruby>保護具<rt>ほごぐ</rt></ruby>をつけて<ruby>作業<rt>さぎょう</rt></ruby>します。</span></p>
+        <p>□<span class="highlight"><ruby>作業<rt>さぎょう</rt></ruby>に<ruby>関係<rt>かんけい</rt></ruby>がない<ruby>人<rt>ひと</rt></ruby>の<ruby>現場<rt>げんば</rt></ruby>への<ruby>立<rt>た</rt></ruby>ち<ruby>入<rt>い</rt></ruby>り<ruby>禁止<rt>きんし</rt></ruby>の<ruby>措置<rt>そち</rt></ruby></span>をとります。</p>
+        <p>□<span class="highlight"><ruby>作業<rt>さぎょう</rt></ruby>は<ruby>停電状態<rt>ていでんじょうたい</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>うことを<ruby>徹底<rt>てってい</rt></ruby></span>します。</p>
+        <p>□<span class="highlight"><ruby>停電状態<rt>ていでんじょうたい</rt></ruby>だと思い<ruby>込<rt>こ</rt></ruby>んでの<ruby>感電事故<rt>かんでんじこ</rt></ruby>も発生します。<ruby>作業前<rt>さぎょうまえ</rt></ruby>に<ruby>検電<rt>けんでん</rt></ruby>をして、<ruby>停電状態<rt>ていでんじょうたい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>することを徹底します。</span></p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Sengatan listrik adalah listrik yang mengalir melalui tubuh manusia dan menyebabkan shock kuat. Sengatan listrik terjadi karena menyentuh kabel/peralatan bertegangan, menyentuh peralatan bocor listrik, atau membuat sirkuit pendek.</p>
+        <p>Sebagai tindakan pencegahan sengatan listrik, dilakukan hal berikut:</p>
+        <p>□ Bekerja dengan memakai <span class="highlight">APD anti-listrik statis, sarung tangan karet listrik, pakaian isolasi, sepatu bot karet listrik</span>.</p>
+        <p>□ Mengambil <span class="highlight">tindakan melarang masuk lokasi bagi orang yang tidak berkepentingan</span>.</p>
+        <p>□ <span class="highlight">Menegakkan pekerjaan dalam keadaan mati listrik</span>.</p>
+        <p>□ <span class="highlight">Kecelakaan sengatan listrik karena mengira sudah mati listrik juga terjadi. Sebelum bekerja, lakukan verifikasi tegangan (検電) untuk memastikan mati listrik.</span></p>
+    </div></div>
+</div>
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>帯電防止保護具<rt>たいでんぼうしほごぐ</rt></ruby></span> – Alat pelindung anti-listrik statis.</p>
+<p><span class="keyword"><ruby>絶縁衣<rt>ぜつえんい</rt></ruby></span> – Pakaian isolasi.</p>
+<p><span class="keyword"><ruby>検電<rt>けんでん</rt></ruby></span> – Verifikasi tegangan / cek listrik.</p>
+<p><span class="keyword"><ruby>停電状態<rt>ていでんじょうたい</rt></ruby></span> – Kondisi mati listrik.</p>
+</div>
+</div>
+
+<h3><span class="h3-icon">⑦</span>マンホール<ruby>内<rt>ない</rt></ruby>での<ruby>酸素欠乏<rt>さんそけつぼう</rt></ruby> <small>(Kekurangan Oksigen di Manhole)</small></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p>マンホール<ruby>内<rt>ない</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>では、<span class="highlight"><ruby>酸素欠乏<rt>さんそけつぼう</rt></ruby>や、<ruby>硫化水素中毒<rt>りゅうかすいそちゅうどく</rt></ruby>による<ruby>酸素欠乏症<rt>さんそけつぼうしょう</rt></ruby>の<ruby>死亡災害<rt>しぼうさいがい</rt></ruby></span>が起きています。<ruby>酸素欠乏<rt>さんそけつぼう</rt></ruby>になる<ruby>状況<rt>じょうきょう</rt></ruby>では、<span class="highlight"><ruby>空気呼吸器<rt>くうきこきゅうき</rt></ruby>を<ruby>使用<rt>しよう</rt></ruby>しないで<ruby>救助<rt>きゅうじょ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>った<ruby>人<rt>ひと</rt></ruby>も<ruby>死亡<rt>しぼう</rt></ruby>する<ruby>事故<rt>じこ</rt></ruby></span>も発生しています。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Dalam pekerjaan di dalam manhole, terjadi <span class="highlight">kecelakaan fatal akibat kekurangan oksigen atau keracunan hidrogen sulfida</span>. Dalam situasi kekurangan oksigen, terjadi <span class="highlight">kecelakaan di mana orang yang masuk untuk menyelamatkan tanpa menggunakan alat bantu pernapasan juga meninggal</span>.</p>
+    </div></div>
+</div>
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>酸素欠乏<rt>さんそけつぼう</rt></ruby></span> – Kekurangan oksigen.</p>
+<p><span class="keyword"><ruby>硫化水素中毒<rt>りゅうかすいそちゅうどく</rt></ruby></span> – Keracunan hidrogen sulfida.</p>
+<p><span class="keyword"><ruby>空気呼吸器<rt>くうきこきゅうき</rt></ruby></span> – Alat bantu pernapasan (air respirator).</p>
+</div>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting – <ruby>死亡災害事故<rt>しぼうさいがいじこ</rt></ruby>の<ruby>型<rt>かた</rt></ruby></h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby></td><td>フルハーネスがたついらくせいしようきぐ</td><td>Alat penghenti jatuh full harness</td><td class="poin-cell"><div class="poin-merged"><ruby>高所作業<rt>こうしょさぎょう</rt></ruby>で<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>する<span class="id-text">Menjamin keselamatan saat kerja di ketinggian.</span></div></td></tr>
+<tr><td><ruby>高所作業車<rt>こうしょさぎょうしゃ</rt></ruby></td><td>こうしょさぎょうしゃ</td><td>Aerial work platform</td><td class="poin-cell"><div class="poin-merged"><ruby>安定<rt>あんてい</rt></ruby>した<ruby>作業床<rt>さぎょうゆか</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby><span class="id-text">Menjamin lantai kerja yang stabil.</span></div></td></tr>
+<tr><td><ruby>玉掛<rt>たまが</rt></ruby>け</td><td>たまがけ</td><td>Rigging</td><td class="poin-cell"><div class="poin-merged"><ruby>不十分<rt>ふじゅうぶん</rt></ruby>な<ruby>玉掛<rt>たまが</rt></ruby>けは<ruby>事故<rt>じこ</rt></ruby>の<ruby>要因<rt>よういん</rt></ruby><span class="id-text">Rigging yang tidak sempurna menyebabkan kecelakaan.</span></div></td></tr>
+<tr><td><ruby>吊<rt>つ</rt></ruby>り<ruby>荷<rt>に</rt></ruby></td><td>つりに</td><td>Beban gantung</td><td class="poin-cell"><div class="poin-merged"><ruby>吊<rt>つ</rt></ruby>り<ruby>荷<rt>に</rt></ruby>の<ruby>下<rt>した</rt></ruby>には<ruby>入<rt>はい</rt></ruby>らない<span class="id-text">Jangan masuk ke bawah beban gantung.</span></div></td></tr>
+<tr><td><ruby>仮設電柱<rt>かせつでんちゅう</rt></ruby></td><td>かせつでんちゅう</td><td>Tiang listrik sementara</td><td class="poin-cell"><div class="poin-merged"><ruby>折<rt>お</rt></ruby>れて<ruby>倒壊<rt>とうかい</rt></ruby>する<ruby>事故<rt>じこ</rt></ruby><span class="id-text">Kecelakaan tiang patah dan roboh.</span></div></td></tr>
+<tr><td><ruby>帯電防止保護具<rt>たいでんぼうしほごぐ</rt></ruby></td><td>たいでんぼうしほごぐ</td><td>APD anti-listrik statis</td><td class="poin-cell"><div class="poin-merged"><ruby>感電対策<rt>かんでんたいさく</rt></ruby>で<ruby>使用<rt>しよう</rt></ruby><span class="id-text">Digunakan sebagai tindakan pencegahan sengatan listrik.</span></div></td></tr>
+<tr><td><ruby>検電<rt>けんでん</rt></ruby></td><td>けんでん</td><td>Verifikasi tegangan</td><td class="poin-cell"><div class="poin-merged"><ruby>作業前<rt>さぎょうまえ</rt></ruby>に<ruby>停電状態<rt>ていでんじょうたい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby><span class="id-text">Konfirmasi mati listrik sebelum bekerja.</span></div></td></tr>
+<tr><td><ruby>酸素欠乏<rt>さんそけつぼう</rt></ruby></td><td>さんそけつぼう</td><td>Kekurangan oksigen</td><td class="poin-cell"><div class="poin-merged">マンホール<ruby>内<rt>ない</rt></ruby>で<ruby>発生<rt>はっせい</rt></ruby><span class="id-text">Terjadi di dalam manhole.</span></div></td></tr>
+<tr><td><ruby>空気呼吸器<rt>くうきこきゅうき</rt></ruby></td><td>くうきこきゅうき</td><td>Air respirator</td><td class="poin-cell"><div class="poin-merged"><ruby>酸素欠乏<rt>さんそけつぼう</rt></ruby><ruby>時<rt>じ</rt></ruby>の<ruby>救助<rt>きゅうじょ</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby><span class="id-text">Diperlukan untuk penyelamatan saat kekurangan oksigen.</span></div></td></tr>
+</table>
+</div>
+
+<!-- ==================== 7.1.3 ==================== -->
+<h2><span class="h2-icon">🔌</span><span class="h2-text">7.1.3 <ruby>死亡災害件数<rt>しぼうさいがいけんすう</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いライフライン・<ruby>設備工事<rt>せつびこうじ</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby> <small>(Karakteristik Pekerjaan Lifeline &amp; Fasilitas)</small></span></h2>
+
+<h3><span class="h3-icon">⚡</span>① <ruby>電気設備工事<rt>でんきせつびこうじ</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>と<ruby>事故<rt>じこ</rt></ruby></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>電気設備工事<rt>でんきせつびこうじ</rt></ruby>は、<ruby>電気<rt>でんき</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>うため、<span class="highlight">「<ruby>感電死<rt>かんでんし</rt></ruby>」という<ruby>死亡災害<rt>しぼうさいがい</rt></ruby></span>が発生します。<ruby>高圧線<rt>こうあつせん</rt></ruby>の<ruby>張<rt>は</rt></ruby>り<ruby>替<rt>か</rt></ruby>え<ruby>工事<rt>こうじ</rt></ruby>や、<ruby>架空配線<rt>かくうはいせん</rt></ruby>などの<ruby>高所作業<rt>こうしょさぎょう</rt></ruby>があるため、<span class="highlight"><ruby>墜落事故<rt>ついらくじこ</rt></ruby></span>も発生する恐れがあります。</p>
+        <p><ruby>感電事故<rt>かんでんじこ</rt></ruby>は、<ruby>配線<rt>はいせん</rt></ruby>されている<ruby>電線<rt>でんせん</rt></ruby>を<ruby>切断<rt>せつだん</rt></ruby>するようなときに発生します。<ruby>電気<rt>でんき</rt></ruby>が<ruby>遮断<rt>しゃだん</rt></ruby>されていることを<ruby>確認<rt>かくにん</rt></ruby>していなかった、<ruby>感電対策<rt>かんでんたいさく</rt></ruby>のための<ruby>保護具<rt>ほごぐ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>っていなかったなどが<ruby>原因<rt>げんいん</rt></ruby>で発生する<ruby>事故<rt>じこ</rt></ruby>です。</p>
+        <p><ruby>墜落事故<rt>ついらくじこ</rt></ruby>は、<ruby>電柱上<rt>でんちゅうじょう</rt></ruby>でのケーブル<ruby>取付<rt>とりつ</rt></ruby>け<ruby>作業<rt>さぎょう</rt></ruby>などの<ruby>高所作業時<rt>こうしょさぎょうじ</rt></ruby>に発生します。できるだけ、<span class="highlight"><ruby>高所作業車<rt>こうしょさぎょうしゃ</rt></ruby>などの<ruby>安定<rt>あんてい</rt></ruby>した<ruby>作業床<rt>さぎょうゆか</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>して<ruby>作業<rt>さぎょう</rt></ruby></span>します。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Pekerjaan peralatan listrik menangani listrik, sehingga terjadi <span class="highlight">"kematian akibat sengatan listrik"</span>. Karena ada pekerjaan penggantian kabel tegangan tinggi dan pekerjaan ketinggian seperti kabel udara, <span class="highlight">kecelakaan jatuh</span> juga berisiko terjadi.</p>
+        <p>Kecelakaan sengatan listrik terjadi saat memotong kabel yang terpasang. Kecelakaan ini terjadi karena tidak memastikan listrik sudah terputus, atau tidak menggunakan APD untuk pencegahan sengatan listrik.</p>
+        <p>Kecelakaan jatuh terjadi saat pekerjaan ketinggian seperti pemasangan kabel di atas tiang listrik. Sebisa mungkin, <span class="highlight">gunakan kendaraan kerja ketinggian untuk memastikan lantai kerja yang stabil</span>.</p>
+    </div></div>
+</div>
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>感電死<rt>かんでんし</rt></ruby></span> – Kematian akibat sengatan listrik.</p>
+<p><span class="keyword"><ruby>高圧線<rt>こうあつせん</rt></ruby></span> – Kabel tegangan tinggi.</p>
+<p><span class="keyword"><ruby>架空配線<rt>かくうはいせん</rt></ruby></span> – Kabel udara / overhead.</p>
+<p><span class="keyword"><ruby>電柱上<rt>でんちゅうじょう</rt></ruby></span> – Di atas tiang listrik.</p>
+</div>
+</div>
+
+<h3><span class="h3-icon">⚙️</span>② <ruby>機械設置工事<rt>きかいせっちこうじ</rt></ruby></h3>
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block"><p><ruby>大型<rt>おおがた</rt></ruby>の<ruby>機械<rt>きかい</rt></ruby>の<ruby>設置<rt>せっち</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>、<span class="highlight"><ruby>機械<rt>きかい</rt></ruby>の<ruby>転倒<rt>てんとう</rt></ruby>により<ruby>下敷<rt>したじ</rt></ruby>きになる<ruby>事故<rt>じこ</rt></ruby></span>が発生します。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>Dalam pemasangan mesin besar, terjadi <span class="highlight">kecelakaan tertimpa mesin yang terguling</span>.</p></div></div>
+</div>
+</div>
+
+<h3><span class="h3-icon">🚰</span>③ <ruby>上下水道工事<rt>じょうげすいどうこうじ</rt></ruby></h3>
+<div class="section-box">
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>上下水道工事<rt>じょうげすいどうこうじ</rt></ruby>では、<ruby>管<rt>かん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>すために<ruby>地面<rt>じめん</rt></ruby>に<ruby>溝<rt>みぞ</rt></ruby>を<ruby>掘<rt>ほ</rt></ruby>る<ruby>掘削作業<rt>くっさくさぎょう</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われます。この<ruby>掘削作業<rt>くっさくさぎょう</rt></ruby>に<ruby>関連<rt>かんれん</rt></ruby>した<ruby>事故<rt>じこ</rt></ruby>があります。たとえば、<ruby>掘削<rt>くっさく</rt></ruby>した<ruby>穴<rt>あな</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っている<ruby>状態<rt>じょうたい</rt></ruby>で、<span class="highlight"><ruby>掘削<rt>くっさく</rt></ruby>した<ruby>土砂<rt>どしゃ</rt></ruby>が<ruby>崩<rt>くず</rt></ruby>れて<ruby>生<rt>い</rt></ruby>き<ruby>埋<rt>う</rt></ruby>めになる<ruby>事故<rt>じこ</rt></ruby></span>があります。<span class="highlight"><ruby>掘削<rt>くっさく</rt></ruby>の<ruby>深<rt>ふか</rt></ruby>さが1.5m<ruby>以上<rt>いじょう</rt></ruby>になる<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>原則<rt>げんそく</rt></ruby>として、<ruby>鋼矢板<rt>こうやいた</rt></ruby>などで<ruby>土留<rt>どど</rt></ruby>めを<ruby>行<rt>おこな</rt></ruby>います。</span>また、<ruby>舗装段差<rt>ほそうだんさ</rt></ruby>、<ruby>覆工板<rt>ふっこうばん</rt></ruby><ruby>周<rt>まわ</rt></ruby>りの<ruby>陥没<rt>かんぼつ</rt></ruby>、ケーブル、ホースなどに「つまずく」ことによる<ruby>転落事故<rt>てんらくじこ</rt></ruby>もあります。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Dalam pekerjaan air &amp; limbah, dilakukan penggalian parit di tanah untuk memasang pipa. Ada kecelakaan terkait pekerjaan penggalian ini. Misalnya, saat berada di dalam lubang galian, <span class="highlight">tanah galian runtuh dan terkubur hidup-hidup</span>. <span class="highlight">Jika kedalaman galian melebihi 1,5m, pada prinsipnya dilakukan penahan tanah dengan steel sheet pile dll.</span> Ada juga kecelakaan jatuh karena tersandung perbedaan tinggi perkerasan, keruntuhan di sekitar pelat penutup, kabel, selang, dll.</p>
+    </div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>掘削工事<rt>くっさくこうじ</rt></ruby>ではバックホウを<ruby>使<rt>つか</rt></ruby>うため、バックホウに<ruby>関係<rt>かんけい</rt></ruby>した<ruby>事故<rt>じこ</rt></ruby>も起こりやすくなります。たとえば、<span class="highlight">ブームの<ruby>旋回<rt>せんかい</rt></ruby>による<ruby>接触事故<rt>せっしょくじこ</rt></ruby></span>や、<span class="highlight">バックする<ruby>時<rt>とき</rt></ruby>にひかれる</span>などの<ruby>事故<rt>じこ</rt></ruby>です。バックホウの<ruby>操作員<rt>そうさいん</rt></ruby>と<ruby>連絡<rt>れんらく</rt></ruby>を<ruby>取<rt>と</rt></ruby>りながら、<ruby>溝<rt>みぞ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>作業<rt>さぎょう</rt></ruby>をしている<ruby>人<rt>ひと</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>するための<span class="highlight"><ruby>専任<rt>せんにん</rt></ruby>の<ruby>誘導員<rt>ゆうどういん</rt></ruby></span>を<ruby>置<rt>お</rt></ruby>きます。バックホウ<ruby>自体<rt>じたい</rt></ruby>も、<ruby>転倒<rt>てんとう</rt></ruby>や<ruby>溝<rt>みぞ</rt></ruby>への<ruby>転落事故<rt>てんらくじこ</rt></ruby>を起こす<ruby>危険<rt>きけん</rt></ruby>があります。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Karena pekerjaan penggalian menggunakan backhoe, kecelakaan terkait backhoe juga mudah terjadi. Misalnya, <span class="highlight">kecelakaan kontak akibat putaran boom</span>, atau <span class="highlight">terlindas saat mundur</span>. Sambil berkomunikasi dengan operator backhoe, tempatkan <span class="highlight">petugas pengatur khusus</span> untuk memastikan keselamatan orang yang bekerja di dalam parit. Backhoe sendiri juga berisiko terguling atau jatuh ke parit.</p>
+    </div></div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>掘削<rt>くっさく</rt></ruby></span> – Penggalian.</p>
+<p><span class="keyword"><ruby>土砂<rt>どしゃ</rt></ruby>が<ruby>崩<rt>くず</rt></ruby>れる</span> – Tanah longsor / runtuh.</p>
+<p><span class="keyword"><ruby>生<rt>い</rt></ruby>き<ruby>埋<rt>う</rt></ruby>め</span> – Terkubur hidup-hidup.</p>
+<p><span class="keyword">1.5m<ruby>以上<rt>いじょう</rt></ruby></span> – Lebih dari 1,5 meter.</p>
+<p><span class="keyword"><ruby>鋼矢板<rt>こうやいた</rt></ruby></span> – Steel sheet pile.</p>
+<p><span class="keyword"><ruby>土留<rt>どど</rt></ruby>め</span> – Penahan tanah.</p>
+<p><span class="keyword"><ruby>専任<rt>せんにん</rt></ruby>の<ruby>誘導員<rt>ゆうどういん</rt></ruby></span> – Petugas pengatur khusus.</p>
+</div>
+
+<div class="image-box">
+    <span class="img-emoji">📷</span>
+    <span class="img-title">Gambar 7-2: <ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>のイメージ</span>
+    <p>Ilustrasi kecelakaan jatuh dari ketinggian dan tergelincir.</p>
+</div>
+<div class="image-box">
+    <span class="img-emoji">🚜</span>
+    <span class="img-title">Gambar 7-3: <ruby>建設機械事故<rt>けんせつきかいじこ</rt></ruby>のイメージ</span>
+    <p>Ilustrasi kecelakaan backhoe dan alat berat.</p>
+</div>
+<div class="image-box">
+    <span class="img-emoji">🏚️</span>
+    <span class="img-title">Gambar 7-4: <ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby>のイメージ</span>
+    <p>Ilustrasi runtuhnya perancah dan robohnya bangunan.</p>
+</div>
+</div>
+
+<!-- ==================== 7.2 ==================== -->
+<h2><span class="h2-icon">🛡️</span><span class="h2-text">7.2 <ruby>建設現場<rt>けんせつげんば</rt></ruby>における<ruby>安全活動<rt>あんぜんかつどう</rt></ruby> <small>(Aktivitas Keselamatan di Lokasi Konstruksi)</small></span></h2>
+
+<!-- 7.2.1 -->
+<h3><span class="h3-icon">🔄</span>7.2.1 <ruby>安全施工<rt>あんぜんせこう</rt></ruby>サイクル <small>(Siklus Keselamatan Konstruksi)</small></h3>
+
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>安全施工<rt>あんぜんせこう</rt></ruby>サイクルを<ruby>回<rt>まわ</rt></ruby>すことで、<ruby>労働災害<rt>ろうどうさいがい</rt></ruby>が<ruby>起<rt>お</rt></ruby>こりにくい<ruby>作業現場<rt>さぎょうげんば</rt></ruby>にしていくことができます。<ruby>安全施工<rt>あんぜんせこう</rt></ruby>サイクルは、<ruby>次<rt>つぎ</rt></ruby>の<ruby>狙<rt>ねら</rt></ruby>いを<ruby>達成<rt>たっせい</rt></ruby>することです。</p>
+        <p>a. <span class="highlight"><ruby>施工<rt>せこう</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>の<ruby>一体化<rt>いったいか</rt></ruby>をはかる。</span></p>
+        <p>b. <span class="highlight"><ruby>元請<rt>もとうけ</rt></ruby>と<ruby>他<rt>た</rt></ruby>の<ruby>関係請負人<rt>かんけいうけおいにん</rt></ruby>の<ruby>協力関係<rt>きょうりょくかんけい</rt></ruby>の<ruby>円滑化<rt>えんかつか</rt></ruby>。</span></p>
+        <p>c. <span class="highlight"><ruby>安全衛生活動<rt>あんぜんえいせいかつどう</rt></ruby>を<ruby>習慣化<rt>しゅうかんか</rt></ruby>する。</span></p>
+        <p>d. <span class="highlight"><ruby>安全<rt>あんぜん</rt></ruby>の<ruby>先取<rt>さきど</rt></ruby>りのための<ruby>創意工夫<rt>そういくふう</rt></ruby>をする。</span></p>
+        <p>e. <span class="highlight"><ruby>工事<rt>こうじ</rt></ruby>、<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>事項<rt>じこう</rt></ruby>を<ruby>全員<rt>ぜんいん</rt></ruby>に<ruby>周知<rt>しゅうち</rt></ruby>する。</span></p>
+        <p><ruby>労働災害<rt>ろうどうさいがい</rt></ruby><ruby>防止<rt>ぼうし</rt></ruby>のため、<ruby>一日<rt>いちにち</rt></ruby>の<ruby>安全施工<rt>あんぜんせこう</rt></ruby>サイクルを<ruby>設定<rt>せってい</rt></ruby>し、それを<ruby>回<rt>まわ</rt></ruby>し<ruby>続<rt>つづ</rt></ruby>けることが<ruby>重要<rt>じゅうよう</rt></ruby>です。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p>Dengan menjalankan siklus keselamatan konstruksi, kita dapat menciptakan tempat kerja yang lebih aman. Tujuan siklus keselamatan konstruksi:</p>
+        <p>a. <span class="highlight">Mengintegrasikan pelaksanaan konstruksi dan keselamatan.</span></p>
+        <p>b. <span class="highlight">Melancarkan kerjasama antara kontraktor utama dan sub-kontraktor lainnya.</span></p>
+        <p>c. <span class="highlight">Membiasakan aktivitas keselamatan dan kesehatan.</span></p>
+        <p>d. <span class="highlight">Melakukan inovasi dan kreativitas untuk antisipasi keselamatan.</span></p>
+        <p>e. <span class="highlight">Mengomunikasikan hal-hal yang diperlukan untuk keselamatan kepada semua orang.</span></p>
+        <p><span class="highlight">Penting untuk menetapkan siklus keselamatan harian dan menjalankannya secara konsisten.</span></p>
+    </div></div>
+</div>
+
+<h4><span class="h4-icon">🔁</span>8 Langkah Siklus Keselamatan (Slider)</h4>
+<div class="slider-wrap">
+    <div class="slider-track" id="cycleSlider">
+        <div class="slider-card"><span class="sl-emoji">🌅</span><span class="sl-title">①<ruby>作業前<rt>さぎょうまえ</rt></ruby>の<ruby>安全朝礼<rt>あんぜんちょうれい</rt></ruby><br><small style="color:var(--text-secondary);">Rapat Pagi Keselamatan</small></span><div class="sl-jp"><ruby>元請<rt>もとうけ</rt></ruby>・<ruby>関係請負人<rt>かんけいうけおいにん</rt></ruby>が<ruby>全員参加<rt>ぜんいんさんか</rt></ruby>して、<ruby>作業所長<rt>さぎょうしょちょう</rt></ruby><ruby>等<rt>など</rt></ruby>による<ruby>前日<rt>ぜんじつ</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>パトロール<ruby>結果<rt>けっか</rt></ruby><ruby>等<rt>など</rt></ruby>の<ruby>発表<rt>はっぴょう</rt></ruby>、<ruby>当日<rt>とうじつ</rt></ruby>の<ruby>作業安全指示<rt>さぎょうあんぜんしじ</rt></ruby>、ラジオ<ruby>体操<rt>たいそう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。</div><div class="sl-id">Kontraktor utama &amp; sub-kontraktor semua hadir. Kepala lokasi menyampaikan hasil patroli keselamatan &amp; instruksi keselamatan hari ini, senam radio.</div></div>
+        <div class="slider-card"><span class="sl-emoji">💬</span><span class="sl-title">②<ruby>安全<rt>あんぜん</rt></ruby>ミーティング<br><small style="color:var(--text-secondary);">Safety Meeting</small></span><div class="sl-jp"><ruby>職長<rt>しょくちょう</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に、<ruby>職種<rt>しょくしゅ</rt></ruby>ごとの<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いを<ruby>行<rt>おこな</rt></ruby>います。<ruby>前日<rt>ぜんじつ</rt></ruby>の<ruby>作業工程結果<rt>さぎょうこうていけっか</rt></ruby>の<ruby>反省<rt>はんせい</rt></ruby>、<ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>作業工程<rt>さぎょうこうてい</rt></ruby>に関する<ruby>危険予知<rt>きけんよち</rt></ruby>（KY）<ruby>活動<rt>かつどう</rt></ruby>、<ruby>新規入場者教育<rt>しんきにゅうじょうしゃきょういく</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。</div><div class="sl-id">Dipimpin mandor, diskusi per jenis pekerjaan. Refleksi, aktivitas prakiraan bahaya (KY), pendidikan pekerja baru.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🔍</span><span class="sl-title">③<ruby>作業開始前点検<rt>さぎょうかいしまえてんけん</rt></ruby><br><small style="color:var(--text-secondary);">Inspeksi Sebelum Kerja</small></span><div class="sl-jp"><ruby>作業開始前<rt>さぎょうかいしまえ</rt></ruby>に、<ruby>使用機械<rt>しようきかい</rt></ruby>・<ruby>工具<rt>こうぐ</rt></ruby><ruby>等<rt>など</rt></ruby>の<ruby>点検<rt>てんけん</rt></ruby>、<ruby>作業確認<rt>さぎょうかくにん</rt></ruby>などの<ruby>安全点検<rt>あんぜんてんけん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。</div><div class="sl-id">Inspeksi mesin, alat, dan konfirmasi pekerjaan sebelum mulai bekerja.</div></div>
+        <div class="slider-card"><span class="sl-emoji">👷</span><span class="sl-title">④<ruby>作業中<rt>さぎょうちゅう</rt></ruby>の<ruby>指導<rt>しどう</rt></ruby>・<ruby>監督<rt>かんとく</rt></ruby><br><small style="color:var(--text-secondary);">Bimbingan &amp; Pengawasan</small></span><div class="sl-jp"><ruby>現場監督者<rt>げんばかんとくしゃ</rt></ruby>（<ruby>職長<rt>しょくちょう</rt></ruby>・<ruby>作業主任者<rt>さぎょうしゅにんしゃ</rt></ruby><ruby>等<rt>など</rt></ruby>）により、<ruby>作業員<rt>さぎょういん</rt></ruby>へ<ruby>指導監督<rt>しどうかんとく</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。</div><div class="sl-id">Pengawas lokasi (mandor, pengawas pekerjaan) memberikan bimbingan &amp; pengawasan.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🦺</span><span class="sl-title">⑤<ruby>安全<rt>あんぜん</rt></ruby>パトロール<br><small style="color:var(--text-secondary);">Patroli Keselamatan</small></span><div class="sl-jp"><ruby>作業所長<rt>さぎょうしょちょう</rt></ruby><ruby>等<rt>など</rt></ruby>と<ruby>協力業者<rt>きょうりょくぎょうしゃ</rt></ruby>による<ruby>安全<rt>あんぜん</rt></ruby>パトロールを<ruby>実施<rt>じっし</rt></ruby>して、<ruby>各職長<rt>かくしょくちょう</rt></ruby>などへの<ruby>指示<rt>しじ</rt></ruby>・<ruby>指導<rt>しどう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。</div><div class="sl-id">Patroli oleh kepala lokasi &amp; kontraktor mitra, memberikan instruksi &amp; bimbingan.</div></div>
+        <div class="slider-card"><span class="sl-emoji">📋</span><span class="sl-title">⑥<ruby>安全工程打合<rt>あんぜんこうていうちあ</rt></ruby>せ<br><small style="color:var(--text-secondary);">Rapat Koordinasi</small></span><div class="sl-jp"><ruby>元請<rt>もとうけ</rt></ruby>と<ruby>各専門工事業者<rt>かくせんもんこうじぎょうしゃ</rt></ruby>により、<ruby>翌日<rt>よくじつ</rt></ruby>の<ruby>業種間<rt>ぎょうしゅかん</rt></ruby>の<ruby>連絡<rt>れんらく</rt></ruby>および<ruby>調整<rt>ちょうせい</rt></ruby>と、<ruby>作業方法<rt>さぎょうほうほう</rt></ruby>などの<ruby>検討<rt>けんとう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。</div><div class="sl-id">Komunikasi &amp; koordinasi antar jenis pekerjaan untuk besok, serta membahas metode kerja.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🧹</span><span class="sl-title">⑦<ruby>持<rt>も</rt></ruby>ち<ruby>場<rt>ば</rt></ruby>の<ruby>後片付<rt>あとかたづ</rt></ruby>け<br><small style="color:var(--text-secondary);">Pembersihan Area Kerja</small></span><div class="sl-jp"><ruby>関係者全員<rt>かんけいしゃぜんいん</rt></ruby>による<ruby>持<rt>も</rt></ruby>ち<ruby>場<rt>ば</rt></ruby>の<ruby>整理<rt>せいり</rt></ruby>・<ruby>整頓<rt>せいとん</rt></ruby>・<ruby>清掃<rt>せいそう</rt></ruby>・<ruby>清潔<rt>せいけつ</rt></ruby>などを<ruby>行<rt>おこな</rt></ruby>います。</div><div class="sl-id">Pemilahan, penataan, pembersihan, dan kebersihan di area kerja oleh semua pihak.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🔚</span><span class="sl-title">⑧<ruby>終業時<rt>しゅうぎょうじ</rt></ruby>の<ruby>安全確認<rt>あんぜんかくにん</rt></ruby><br><small style="color:var(--text-secondary);">Konfirmasi Akhir Kerja</small></span><div class="sl-jp"><ruby>元請<rt>もとうけ</rt></ruby>と<ruby>各専門工事業者<rt>かくせんもんこうじぎょうしゃ</rt></ruby>の<ruby>責任者<rt>せきにんしゃ</rt></ruby>により、<ruby>火災<rt>かさい</rt></ruby>・<ruby>盗難<rt>とうなん</rt></ruby>・<ruby>公衆災害<rt>こうしゅうさいがい</rt></ruby>などの<ruby>防止対策<rt>ぼうしたいさく</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。</div><div class="sl-id">Konfirmasi langkah pencegahan kebakaran, pencurian, dan kecelakaan publik oleh penanggung jawab.</div></div>
+    </div>
+    <div class="slider-nav"><button type="button" data-slider="cycleSlider" data-dir="-1">‹</button><button type="button" data-slider="cycleSlider" data-dir="1">›</button></div>
+    <div class="slider-hint">← Geser / klik panah untuk melihat langkah lainnya →</div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>安全朝礼<rt>あんぜんちょうれい</rt></ruby></span> – Rapat pagi keselamatan.</p>
+<p><span class="keyword">KY<ruby>活動<rt>かつどう</rt></ruby></span> – Aktivitas prakiraan bahaya.</p>
+<p><span class="keyword"><ruby>新規入場者教育<rt>しんきにゅうじょうしゃきょういく</rt></ruby></span> – Pendidikan pekerja baru masuk lokasi.</p>
+<p><span class="keyword"><ruby>作業開始前点検<rt>さぎょうかいしまえてんけん</rt></ruby></span> – Inspeksi sebelum mulai kerja.</p>
+<p><span class="keyword"><ruby>安全<rt>あんぜん</rt></ruby>パトロール</span> – Patroli keselamatan.</p>
+<p><span class="keyword"><ruby>後片付<rt>あとかたづ</rt></ruby>け</span> – Pembersihan setelah kerja.</p>
+<p><span class="keyword"><ruby>整理<rt>せいり</rt></ruby>・<ruby>整頓<rt>せいとん</rt></ruby>・<ruby>清掃<rt>せいそう</rt></ruby>・<ruby>清潔<rt>せいけつ</rt></ruby></span> – 5S (Seiri, Seiton, Seisou, Seiketsu).</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting – <ruby>安全施工<rt>あんぜんせこう</rt></ruby>サイクル</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td><ruby>安全施工<rt>あんぜんせこう</rt></ruby>サイクル</td><td>あんぜんせこうサイクル</td><td>Siklus keselamatan konstruksi</td><td class="poin-cell"><div class="poin-merged"><ruby>労働災害<rt>ろうどうさいがい</rt></ruby>が<ruby>起<rt>お</rt></ruby>こりにくい<ruby>現場<rt>げんば</rt></ruby>にする<span class="id-text">Menciptakan lokasi kerja yang lebih aman.</span></div></td></tr>
+<tr><td><ruby>一体化<rt>いったいか</rt></ruby></td><td>いったいか</td><td>Integrasi</td><td class="poin-cell"><div class="poin-merged"><ruby>施工<rt>せこう</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>の<ruby>一体化<rt>いったいか</rt></ruby><span class="id-text">Integrasi pelaksanaan dan keselamatan.</span></div></td></tr>
+<tr><td><ruby>円滑化<rt>えんかつか</rt></ruby></td><td>えんかつか</td><td>Melancarkan</td><td class="poin-cell"><div class="poin-merged"><ruby>協力関係<rt>きょうりょくかんけい</rt></ruby>の<ruby>円滑化<rt>えんかつか</rt></ruby><span class="id-text">Melancarkan hubungan kerjasama.</span></div></td></tr>
+<tr><td><ruby>習慣化<rt>しゅうかんか</rt></ruby></td><td>しゅうかんか</td><td>Membiasakan</td><td class="poin-cell"><div class="poin-merged"><ruby>安全衛生活動<rt>あんぜんえいせいかつどう</rt></ruby>の<ruby>習慣化<rt>しゅうかんか</rt></ruby><span class="id-text">Membiasakan aktivitas K3.</span></div></td></tr>
+<tr><td><ruby>先取<rt>さきど</rt></ruby>り</td><td>さきどり</td><td>Antisipasi</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>の<ruby>先取<rt>さきど</rt></ruby>りの<ruby>創意工夫<rt>そういくふう</rt></ruby><span class="id-text">Inovasi untuk antisipasi keselamatan.</span></div></td></tr>
+<tr><td><ruby>周知<rt>しゅうち</rt></ruby></td><td>しゅうち</td><td>Mengomunikasikan</td><td class="poin-cell"><div class="poin-merged"><ruby>必要<rt>ひつよう</rt></ruby>な<ruby>事項<rt>じこう</rt></ruby>を<ruby>全員<rt>ぜんいん</rt></ruby>に<ruby>周知<rt>しゅうち</rt></ruby><span class="id-text">Mengomunikasikan hal penting ke semua orang.</span></div></td></tr>
+<tr><td><ruby>安全朝礼<rt>あんぜんちょうれい</rt></ruby></td><td>あんぜんちょうれい</td><td>Rapat pagi keselamatan</td><td class="poin-cell"><div class="poin-merged"><ruby>元請<rt>もとうけ</rt></ruby>と<ruby>関係請負人<rt>かんけいうけおいにん</rt></ruby>が<ruby>全員参加<rt>ぜんいんさんか</rt></ruby><span class="id-text">Kontraktor utama dan sub-kontraktor hadir semua.</span></div></td></tr>
+<tr><td><ruby>作業開始前点検<rt>さぎょうかいしまえてんけん</rt></ruby></td><td>さぎょうかいしまえてんけん</td><td>Inspeksi sebelum kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>使用機械<rt>しようきかい</rt></ruby>・<ruby>工具<rt>こうぐ</rt></ruby>の<ruby>点検<rt>てんけん</rt></ruby><span class="id-text">Inspeksi mesin dan alat yang digunakan.</span></div></td></tr>
+<tr><td><ruby>安全<rt>あんぜん</rt></ruby>パトロール</td><td>あんぜんパトロール</td><td>Patroli keselamatan</td><td class="poin-cell"><div class="poin-merged"><ruby>作業所長<rt>さぎょうしょちょう</rt></ruby>と<ruby>協力業者<rt>きょうりょくぎょうしゃ</rt></ruby>が<ruby>実施<rt>じっし</rt></ruby><span class="id-text">Dilakukan kepala lokasi dan kontraktor mitra.</span></div></td></tr>
+<tr><td><ruby>安全工程打合<rt>あんぜんこうていうちあ</rt></ruby>せ</td><td>あんぜんこうていうちあわせ</td><td>Rapat koordinasi keselamatan</td><td class="poin-cell"><div class="poin-merged"><ruby>翌日<rt>よくじつ</rt></ruby>の<ruby>業種間<rt>ぎょうしゅかん</rt></ruby>の<ruby>連絡<rt>れんらく</rt></ruby>・<ruby>調整<rt>ちょうせい</rt></ruby><span class="id-text">Komunikasi &amp; koordinasi antar jenis pekerjaan besok.</span></div></td></tr>
+<tr><td><ruby>後片付<rt>あとかたづ</rt></ruby>け</td><td>あとかたづけ</td><td>Pembersihan setelah kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>整理<rt>せいり</rt></ruby>・<ruby>整頓<rt>せいとん</rt></ruby>・<ruby>清掃<rt>せいそう</rt></ruby>・<ruby>清潔<rt>せいけつ</rt></ruby><span class="id-text">Pemilahan, penataan, pembersihan, kebersihan.</span></div></td></tr>
+<tr><td><ruby>終業時<rt>しゅうぎょうじ</rt></ruby>の<ruby>安全確認<rt>あんぜんかくにん</rt></ruby></td><td>しゅうぎょうじのあんぜんかくにん</td><td>Konfirmasi keselamatan akhir kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>火災<rt>かさい</rt></ruby>・<ruby>盗難<rt>とうなん</rt></ruby>・<ruby>公衆災害<rt>こうしゅうさいがい</rt></ruby>の<ruby>防止<rt>ぼうし</rt></ruby><span class="id-text">Pencegahan kebakaran, pencurian, kecelakaan publik.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- 7.2.2 -->
+<h3><span class="h3-icon">📖</span>7.2.2 <ruby>新入者安全衛生教育<rt>しんにゅうしゃあんぜんえいせいきょういく</rt></ruby> <small>(Pendidikan K3 Pekerja Baru)</small></h3>
+
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>新入者安全衛生教育<rt>しんにゅうしゃあんぜんえいせいきょういく</rt></ruby>とは、<ruby>事業者<rt>じぎょうしゃ</rt></ruby>が<ruby>新<rt>あたら</rt></ruby>しく<ruby>労働者<rt>ろうどうしゃ</rt></ruby>を<ruby>雇<rt>やと</rt></ruby>い<ruby>入<rt>い</rt></ruby>れたときに行う<ruby>安全教育<rt>あんぜんきょういく</rt></ruby>です。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>Pendidikan K3 pekerja baru adalah pendidikan keselamatan yang dilakukan perusahaan saat merekrut pekerja baru. Pelaksanaannya diatur dalam Peraturan Keselamatan dan Kesehatan Kerja.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[1] <span class="highlight"><ruby>機械<rt>きかい</rt></ruby><ruby>等<rt>など</rt></ruby>、<ruby>原材料<rt>げんざいりょう</rt></ruby><ruby>等<rt>など</rt></ruby>の<ruby>危険性<rt>きけんせい</rt></ruby>または<ruby>有害性<rt>ゆうがいせい</rt></ruby>およびこれらの<ruby>取扱<rt>とりあつか</rt></ruby>い<ruby>方法<rt>ほうほう</rt></ruby>に関すること。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[1] <span class="highlight">Bahaya atau toksisitas mesin, bahan baku, dan cara penanganannya.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[2] <span class="highlight"><ruby>安全装置<rt>あんぜんそうち</rt></ruby>、<ruby>有害物抑制装置<rt>ゆうがいぶつよくせいそうち</rt></ruby>または<ruby>保護具<rt>ほごぐ</rt></ruby>の<ruby>性能<rt>せいのう</rt></ruby>およびこれらの<ruby>取扱<rt>とりあつか</rt></ruby>い<ruby>方法<rt>ほうほう</rt></ruby>に関すること。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[2] <span class="highlight">Kinerja perangkat keselamatan, perangkat penekan zat berbahaya, atau APD dan cara penggunaannya.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[3] <span class="highlight"><ruby>作業手順<rt>さぎょうてじゅん</rt></ruby>に関すること。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[3] <span class="highlight">Prosedur kerja.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[4] <span class="highlight"><ruby>作業開始時<rt>さぎょうかいしじ</rt></ruby>の<ruby>点検<rt>てんけん</rt></ruby>に関すること。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[4] <span class="highlight">Inspeksi saat memulai pekerjaan.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[5] <span class="highlight"><ruby>当該業務<rt>とうがいぎょうむ</rt></ruby>に関して<ruby>発生<rt>はっせい</rt></ruby>するおそれのある<ruby>疾病<rt>しっぺい</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>及び<ruby>予防<rt>よぼう</rt></ruby>に関すること。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[5] <span class="highlight">Penyebab dan pencegahan penyakit yang mungkin timbul dari pekerjaan.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[6] <span class="highlight"><ruby>整理<rt>せいり</rt></ruby>、<ruby>整頓<rt>せいとん</rt></ruby>および<ruby>清潔<rt>せいけつ</rt></ruby>の<ruby>保持<rt>ほじ</rt></ruby>に関すること。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[6] <span class="highlight">Pemilahan, penataan, dan pemeliharaan kebersihan.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[7] <span class="highlight"><ruby>事故時<rt>じこじ</rt></ruby><ruby>等<rt>など</rt></ruby>における<ruby>応急措置<rt>おうきゅうそち</rt></ruby>および<ruby>退避<rt>たいひ</rt></ruby>に関すること。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[7] <span class="highlight">Tindakan darurat dan evakuasi saat kecelakaan.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[8] <span class="highlight"><ruby>前各号<rt>ぜんかくごう</rt></ruby>に<ruby>掲<rt>かか</rt></ruby>げるもののほか、<ruby>当該業務<rt>とうがいぎょうむ</rt></ruby>に関する<ruby>安全<rt>あんぜん</rt></ruby>または<ruby>衛生<rt>えいせい</rt></ruby>のために<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>事項<rt>じこう</rt></ruby>。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[8] <span class="highlight">Selain hal tersebut, hal lain yang diperlukan untuk keselamatan atau kesehatan.</span></p></div></div>
+</div>
+
+<h4><span class="h4-icon">📋</span>8 Item Pendidikan K3</h4>
+<div class="step-grid">
+    <div class="step-card"><div class="sc-top"><span class="sc-num">1</span><span class="sc-title">危険性・有害性</span></div><div style="font-size:9.5pt;">Bahaya &amp; toksisitas mesin/bahan.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">2</span><span class="sc-title">保護具・安全装置</span></div><div style="font-size:9.5pt;">APD &amp; perangkat keselamatan.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">3</span><span class="sc-title">作業手順</span></div><div style="font-size:9.5pt;">Prosedur kerja.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">4</span><span class="sc-title">作業開始時点検</span></div><div style="font-size:9.5pt;">Inspeksi saat mulai kerja.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">5</span><span class="sc-title">疾病の原因・予防</span></div><div style="font-size:9.5pt;">Penyebab &amp; pencegahan penyakit.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">6</span><span class="sc-title">整理・整頓・清潔</span></div><div style="font-size:9.5pt;">Rapi, teratur, bersih.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">7</span><span class="sc-title">応急措置・退避</span></div><div style="font-size:9.5pt;">P3K &amp; evakuasi.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">8</span><span class="sc-title">その他必要事項</span></div><div style="font-size:9.5pt;">Hal penting lainnya.</div></div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>新入者安全衛生教育<rt>しんにゅうしゃあんぜんえいせいきょういく</rt></ruby></span> – Pendidikan K3 pekerja baru.</p>
+<p><span class="keyword"><ruby>労働安全衛生規則<rt>ろうどうあんぜんえいせいきそく</rt></ruby></span> – Peraturan Keselamatan dan Kesehatan Kerja.</p>
+<p><span class="keyword"><ruby>保護具<rt>ほごぐ</rt></ruby></span> – Alat pelindung diri (APD).</p>
+<p><span class="keyword"><ruby>応急措置<rt>おうきゅうそち</rt></ruby></span> – Tindakan darurat / P3K.</p>
+<p><span class="keyword"><ruby>退避<rt>たいひ</rt></ruby></span> – Evakuasi.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td><ruby>新入者安全衛生教育<rt>しんにゅうしゃあんぜんえいせいきょういく</rt></ruby></td><td>しんにゅうしゃあんぜんえいせいきょういく</td><td>Pendidikan K3 pekerja baru</td><td class="poin-cell"><div class="poin-merged"><ruby>新<rt>あたら</rt></ruby>しく<ruby>労働者<rt>ろうどうしゃ</rt></ruby>を<ruby>雇<rt>やと</rt></ruby>い<ruby>入<rt>い</rt></ruby>れたときに行う<ruby>安全教育<rt>あんぜんきょういく</rt></ruby><span class="id-text">Pendidikan keselamatan saat merekrut pekerja baru.</span></div></td></tr>
+<tr><td><ruby>危険性<rt>きけんせい</rt></ruby>・<ruby>有害性<rt>ゆうがいせい</rt></ruby></td><td>きけんせい・ゆうがいせい</td><td>Bahaya &amp; toksisitas</td><td class="poin-cell"><div class="poin-merged"><ruby>機械<rt>きかい</rt></ruby>や<ruby>原材料<rt>げんざいりょう</rt></ruby>の<ruby>危険性<rt>きけんせい</rt></ruby>・<ruby>有害性<rt>ゆうがいせい</rt></ruby><span class="id-text">Bahaya dan toksisitas mesin/bahan baku.</span></div></td></tr>
+<tr><td><ruby>安全装置<rt>あんぜんそうち</rt></ruby></td><td>あんぜんそうち</td><td>Perangkat keselamatan</td><td class="poin-cell"><div class="poin-merged"><ruby>安全装置<rt>あんぜんそうち</rt></ruby>の<ruby>性能<rt>せいのう</rt></ruby>と<ruby>取扱<rt>とりあつか</rt></ruby>い<ruby>方法<rt>ほうほう</rt></ruby><span class="id-text">Kinerja dan cara penggunaan perangkat keselamatan.</span></div></td></tr>
+<tr><td><ruby>保護具<rt>ほごぐ</rt></ruby></td><td>ほごぐ</td><td>Alat pelindung diri (APD)</td><td class="poin-cell"><div class="poin-merged"><ruby>保護具<rt>ほごぐ</rt></ruby>の<ruby>性能<rt>せいのう</rt></ruby>と<ruby>取扱<rt>とりあつか</rt></ruby>い<ruby>方法<rt>ほうほう</rt></ruby><span class="id-text">Kinerja dan cara penggunaan APD.</span></div></td></tr>
+<tr><td><ruby>作業手順<rt>さぎょうてじゅん</rt></ruby></td><td>さぎょうてじゅん</td><td>Prosedur kerja</td><td class="poin-cell"><div class="poin-merged"><ruby>作業手順<rt>さぎょうてじゅん</rt></ruby>に関すること<span class="id-text">Mengenai prosedur kerja.</span></div></td></tr>
+<tr><td><ruby>疾病<rt>しっぺい</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>・<ruby>予防<rt>よぼう</rt></ruby></td><td>しっぺいのげんいん・よぼう</td><td>Penyebab &amp; pencegahan penyakit</td><td class="poin-cell"><div class="poin-merged"><ruby>業務<rt>ぎょうむ</rt></ruby>に<ruby>関連<rt>かんれん</rt></ruby>する<ruby>疾病<rt>しっぺい</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>と<ruby>予防<rt>よぼう</rt></ruby><span class="id-text">Penyebab dan pencegahan penyakit terkait kerja.</span></div></td></tr>
+<tr><td><ruby>応急措置<rt>おうきゅうそち</rt></ruby></td><td>おうきゅうそち</td><td>Tindakan darurat / P3K</td><td class="poin-cell"><div class="poin-merged"><ruby>事故時<rt>じこじ</rt></ruby>の<ruby>応急措置<rt>おうきゅうそち</rt></ruby><span class="id-text">Tindakan darurat saat kecelakaan.</span></div></td></tr>
+<tr><td><ruby>退避<rt>たいひ</rt></ruby></td><td>たいひ</td><td>Evakuasi</td><td class="poin-cell"><div class="poin-merged"><ruby>事故時<rt>じこじ</rt></ruby>の<ruby>退避<rt>たいひ</rt></ruby><ruby>方法<rt>ほうほう</rt></ruby><span class="id-text">Metode evakuasi saat kecelakaan.</span></div></td></tr>
+<tr><td><ruby>整理<rt>せいり</rt></ruby>・<ruby>整頓<rt>せいとん</rt></ruby>・<ruby>清潔<rt>せいけつ</rt></ruby></td><td>せいり・せいとん・せいけつ</td><td>5S (rapi, teratur, bersih)</td><td class="poin-cell"><div class="poin-merged"><ruby>整理<rt>せいり</rt></ruby>・<ruby>整頓<rt>せいとん</rt></ruby>・<ruby>清潔<rt>せいけつ</rt></ruby>の<ruby>保持<rt>ほじ</rt></ruby><span class="id-text">Pemeliharaan kerapian, keteraturan, kebersihan.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- 7.2.3 -->
+<h3><span class="h3-icon">🚧</span>7.2.3 <ruby>新規入場者教育<rt>しんきにゅうじょうしゃきょういく</rt></ruby> <small>(Pendidikan Pekerja Baru Masuk Lokasi)</small></h3>
+
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>新<rt>あたら</rt></ruby>しく<ruby>工事現場<rt>こうじげんば</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>作業員<rt>さぎょういん</rt></ruby>を「<span class="highlight"><ruby>新規入場者<rt>しんきにゅうじょうしゃ</rt></ruby></span>」といいます。<ruby>建設現場<rt>けんせつげんば</rt></ruby>での<ruby>死亡災害<rt>しぼうさいがい</rt></ruby>は、その<ruby>半数<rt>はんすう</rt></ruby>が<ruby>入場後<rt>にゅうじょうご</rt></ruby>まもなく発生しています。<span class="highlight">「<ruby>新規入場者教育<rt>しんきにゅうじょうしゃきょういく</rt></ruby>」を<ruby>義務<rt>ぎむ</rt></ruby>づけました。</span></p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>Pekerja yang baru masuk ke lokasi konstruksi disebut <span class="highlight">"新規入場者" (peserta baru)</span>. Hampir setengah dari kecelakaan fatal di konstruksi terjadi dalam waktu singkat setelah masuk lokasi. <span class="highlight">"Pendidikan untuk peserta baru" diwajibkan.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>【<ruby>新規入場者教育<rt>しんきにゅうじょうしゃきょういく</rt></ruby>の<ruby>実施<rt>じっし</rt></ruby>】</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>【Pelaksanaan Pendidikan Pekerja Baru Masuk Lokasi】</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[1] <span class="highlight"><ruby>元方事業者<rt>もとかたじぎょうしゃ</rt></ruby>及び<ruby>関係請負人<rt>かんけいうけおいにん</rt></ruby>の<ruby>労働者<rt>ろうどうしゃ</rt></ruby>が<ruby>混在<rt>こんざい</rt></ruby>して<ruby>作業<rt>おこな</rt></ruby>う<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>状況<rt>じょうきょう</rt></ruby></span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[1] <span class="highlight">Situasi tempat di mana pekerja dari kontraktor utama dan sub-kontraktor bekerja bersama.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[2] <span class="highlight"><ruby>労働者<rt>ろうどうしゃ</rt></ruby>に<ruby>危険<rt>きけん</rt></ruby>を<ruby>生<rt>しょう</rt></ruby>ずる<ruby>箇所<rt>かしょ</rt></ruby>の<ruby>状況<rt>じょうきょう</rt></ruby>（<ruby>危険有害箇所<rt>きけんゆうがいかしょ</rt></ruby>と<ruby>立入禁止区域<rt>たちいりきんしくいき</rt></ruby>）</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[2] <span class="highlight">Situasi tempat berbahaya bagi pekerja (tempat berbahaya/beracun dan area terlarang masuk).</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[3] <span class="highlight"><ruby>混在作業場所<rt>こんざいさぎょうばしょ</rt></ruby>において<ruby>行<rt>おこな</rt></ruby>われる<ruby>作業<rt>さぎょう</rt></ruby><ruby>相互<rt>そうご</rt></ruby>の<ruby>連絡<rt>れんらく</rt></ruby>・<ruby>調整関係<rt>ちょうせいかんけい</rt></ruby></span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[3] <span class="highlight">Hubungan komunikasi dan koordinasi antar pekerjaan di tempat kerja bersama.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[4] <span class="highlight"><ruby>災害発生時<rt>さいがいはっせいじ</rt></ruby>の<ruby>避難<rt>ひなん</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby></span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[4] <span class="highlight">Metode evakuasi saat terjadi kecelakaan.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[5] <span class="highlight"><ruby>指揮命令系統<rt>しきめいれいけいとう</rt></ruby></span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[5] <span class="highlight">Sistem komando dan perintah.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[6] <span class="highlight"><ruby>担当<rt>たんとう</rt></ruby>する<ruby>作業内容<rt>さぎょうないよう</rt></ruby>と<ruby>労働災害防止対策<rt>ろうどうさいがいぼうしたいさく</rt></ruby></span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[6] <span class="highlight">Isi pekerjaan yang menjadi tanggung jawab dan langkah pencegahan kecelakaan.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[7] <span class="highlight"><ruby>安全衛生<rt>あんぜんえいせい</rt></ruby>に関する<ruby>規程<rt>きてい</rt></ruby></span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[7] <span class="highlight">Peraturan tentang keselamatan dan kesehatan.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>[8] <span class="highlight"><ruby>建設現場<rt>けんせつげんば</rt></ruby>の<ruby>安全衛生管理<rt>あんぜんえいせいかんり</rt></ruby>の<ruby>基本方針<rt>きほんほうしん</rt></ruby>、<ruby>目標<rt>もくひょう</rt></ruby>、その<ruby>他<rt>た</rt></ruby><ruby>基本的<rt>きほんてき</rt></ruby>な<ruby>労働災害防止対策<rt>ろうどうさいがいぼうしたいさく</rt></ruby></span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>[8] <span class="highlight">Kebijakan dasar manajemen K3, tujuan, dan langkah pencegahan kecelakaan dasar lainnya.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>①<ruby>請負業者<rt>うけおいぎょうしゃ</rt></ruby>が<ruby>初<rt>はじ</rt></ruby>めて<ruby>現場<rt>げんば</rt></ruby>に<ruby>入<rt>はい</rt></ruby>り<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>開始<rt>かいし</rt></ruby>する<ruby>当日<rt>とうじつ</rt></ruby>の<ruby>作業前<rt>さぎょうまえ</rt></ruby> – <ruby>元方<rt>もとかた</rt></ruby>（<ruby>施工者<rt>せこうしゃ</rt></ruby>）<ruby>側<rt>がわ</rt></ruby>の<ruby>担当者<rt>たんとうしゃ</rt></ruby>、<ruby>職長<rt>しょくちょう</rt></ruby>・<ruby>安全衛生責任者<rt>あんぜんえいせいせきにんしゃ</rt></ruby>が<ruby>教育<rt>きょういく</rt></ruby>を<ruby>実施<rt>じっし</rt></ruby>します。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>① <span class="highlight">Sebelum kerja pada hari kontraktor pertama kali masuk dan mulai bekerja</span> – Dilakukan oleh pihak kontraktor utama (pelaksana), mandor, dan penanggung jawab K3.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p>②<ruby>請負業者<rt>うけおいぎょうしゃ</rt></ruby><ruby>側<rt>がわ</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>たに<ruby>作業関係者<rt>さぎょうかんけいしゃ</rt></ruby>が<ruby>加<rt>くわ</rt></ruby>わった<ruby>当日<rt>とうじつ</rt></ruby>の<ruby>作業前<rt>さぎょうまえ</rt></ruby> – <ruby>職長<rt>しょくちょう</rt></ruby>・<ruby>安全衛生責任者<rt>あんぜんえいせいせきにんしゃ</rt></ruby>が<ruby>教育<rt>きょういく</rt></ruby>を<ruby>実施<rt>じっし</rt></ruby>します。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>② <span class="highlight">Sebelum kerja pada hari ada pekerja baru bergabung di sisi kontraktor</span> – Dilakukan oleh mandor dan penanggung jawab K3.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><ruby>実施<rt>じっし</rt></ruby>は、<ruby>現場事務所<rt>げんばじむしょ</rt></ruby>の<ruby>会議室<rt>かいぎしつ</rt></ruby>や<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせ<ruby>室<rt>しつ</rt></ruby>などで、<span class="highlight">30<ruby>分程度<rt>ぷんていど</rt></ruby></span>行います。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">Pelaksanaan dilakukan di ruang rapat kantor lokasi, sekitar 30 menit.</span></p></div></div>
+</div>
+
+<h4><span class="h4-icon">📋</span>8 Item Pendidikan Pekerja Baru</h4>
+<div class="step-grid">
+    <div class="step-card"><div class="sc-top"><span class="sc-num">1</span><span class="sc-title">混在作業の状況</span></div><div style="font-size:9.5pt;">Situasi kerja bersama.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">2</span><span class="sc-title">危険有害箇所</span></div><div style="font-size:9.5pt;">Tempat berbahaya/beracun.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">3</span><span class="sc-title">連絡・調整関係</span></div><div style="font-size:9.5pt;">Komunikasi &amp; koordinasi.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">4</span><span class="sc-title">避難の方法</span></div><div style="font-size:9.5pt;">Metode evakuasi.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">5</span><span class="sc-title">指揮命令系統</span></div><div style="font-size:9.5pt;">Sistem komando.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">6</span><span class="sc-title">作業内容と対策</span></div><div style="font-size:9.5pt;">Isi kerja &amp; langkah pencegahan.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">7</span><span class="sc-title">安全衛生規程</span></div><div style="font-size:9.5pt;">Peraturan K3.</div></div>
+    <div class="step-card"><div class="sc-top"><span class="sc-num">8</span><span class="sc-title">基本方針・目標</span></div><div style="font-size:9.5pt;">Kebijakan dasar &amp; tujuan.</div></div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>新規入場者<rt>しんきにゅうじょうしゃ</rt></ruby></span> – Pekerja baru masuk lokasi.</p>
+<p><span class="keyword"><ruby>元方事業者<rt>もとかたじぎょうしゃ</rt></ruby></span> – Kontraktor utama.</p>
+<p><span class="keyword"><ruby>関係請負人<rt>かんけいうけおいにん</rt></ruby></span> – Sub-kontraktor terkait.</p>
+<p><span class="keyword"><ruby>混在<rt>こんざい</rt></ruby></span> – Bekerja bersama.</p>
+<p><span class="keyword"><ruby>危険有害箇所<rt>きけんゆうがいかしょ</rt></ruby></span> – Tempat berbahaya/beracun.</p>
+<p><span class="keyword"><ruby>立入禁止区域<rt>たちいりきんしくいき</rt></ruby></span> – Area terlarang masuk.</p>
+<p><span class="keyword"><ruby>指揮命令系統<rt>しきめいれいけいとう</rt></ruby></span> – Sistem komando.</p>
+<p><span class="keyword">30<ruby>分程度<rt>ぷんていど</rt></ruby></span> – Sekitar 30 menit.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td><ruby>新規入場者<rt>しんきにゅうじょうしゃ</rt></ruby></td><td>しんきにゅうじょうしゃ</td><td>Pekerja baru masuk lokasi</td><td class="poin-cell"><div class="poin-merged"><ruby>新<rt>あたら</rt></ruby>しく<ruby>工事現場<rt>こうじげんば</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>作業員<rt>さぎょういん</rt></ruby><span class="id-text">Pekerja yang baru masuk lokasi konstruksi.</span></div></td></tr>
+<tr><td><ruby>元方事業者<rt>もとかたじぎょうしゃ</rt></ruby></td><td>もとかたじぎょうしゃ</td><td>Kontraktor utama</td><td class="poin-cell"><div class="poin-merged"><ruby>元請<rt>もとうけ</rt></ruby>の<ruby>事業者<rt>じぎょうしゃ</rt></ruby><span class="id-text">Perusahaan kontraktor utama.</span></div></td></tr>
+<tr><td><ruby>関係請負人<rt>かんけいうけおいにん</rt></ruby></td><td>かんけいうけおいにん</td><td>Sub-kontraktor terkait</td><td class="poin-cell"><div class="poin-merged"><ruby>関係<rt>かんけい</rt></ruby>する<ruby>請負業者<rt>うけおいぎょうしゃ</rt></ruby><span class="id-text">Kontraktor yang terkait.</span></div></td></tr>
+<tr><td><ruby>混在<rt>こんざい</rt></ruby></td><td>こんざい</td><td>Bekerja bersama</td><td class="poin-cell"><div class="poin-merged"><ruby>異<rt>こと</rt></ruby>なる<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>労働者<rt>ろうどうしゃ</rt></ruby>が<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby><span class="id-text">Pekerja dari perusahaan berbeda bekerja bersama.</span></div></td></tr>
+<tr><td><ruby>危険有害箇所<rt>きけんゆうがいかしょ</rt></ruby></td><td>きけんゆうがいかしょ</td><td>Tempat berbahaya/beracun</td><td class="poin-cell"><div class="poin-merged"><ruby>危険<rt>きけん</rt></ruby>や<ruby>有害<rt>ゆうがい</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby><span class="id-text">Tempat yang berbahaya atau beracun.</span></div></td></tr>
+<tr><td><ruby>立入禁止区域<rt>たちいりきんしくいき</rt></ruby></td><td>たちいりきんしくいき</td><td>Area terlarang masuk</td><td class="poin-cell"><div class="poin-merged"><ruby>入<rt>はい</rt></ruby>ってはいけない<ruby>区域<rt>くいき</rt></ruby><span class="id-text">Area yang dilarang dimasuki.</span></div></td></tr>
+<tr><td><ruby>指揮命令系統<rt>しきめいれいけいとう</rt></ruby></td><td>しきめいれいけいとう</td><td>Sistem komando</td><td class="poin-cell"><div class="poin-merged"><ruby>命令<rt>めいれい</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わる<ruby>系統<rt>けいとう</rt></ruby><span class="id-text">Jalur penyampaian perintah.</span></div></td></tr>
+<tr><td><ruby>避難<rt>ひなん</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby></td><td>ひなんのほうほう</td><td>Metode evakuasi</td><td class="poin-cell"><div class="poin-merged"><ruby>災害発生時<rt>さいがいはっせいじ</rt></ruby>の<ruby>逃<rt>に</rt></ruby>げ<ruby>方<rt>かた</rt></ruby><span class="id-text">Cara menyelamatkan diri saat bencana.</span></div></td></tr>
+<tr><td>30<ruby>分程度<rt>ぷんていど</rt></ruby></td><td>さんじゅっぷんていど</td><td>Sekitar 30 menit</td><td class="poin-cell"><div class="poin-merged"><ruby>教育<rt>きょういく</rt></ruby>の<ruby>実施時間<rt>じっしじかん</rt></ruby><span class="id-text">Waktu pelaksanaan pendidikan.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- 7.2.4 -->
+<h3><span class="h3-icon">🦺</span>7.2.4 <ruby>安全作業<rt>あんぜんさぎょう</rt></ruby>のための<ruby>装備<rt>そうび</rt></ruby> <small>(Perlengkapan untuk Pekerjaan Aman)</small></h3>
+
+<div class="section-box">
+
+<!-- NEW: Intro + Photo of Basic Equipment -->
+<div class="pair">
+    <div class="jp-block"><p><ruby>下<rt>した</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>は、<ruby>安全作業<rt>あんぜんさぎょう</rt></ruby>のための<ruby>装備<rt>そうび</rt></ruby>です。フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby>（①）、ヘルメット（②）、フック（③）、<ruby>安全靴<rt>あんぜんぐつ</rt></ruby>（④）が<ruby>基本的<rt>きほんてき</rt></ruby>な<ruby>装備<rt>そうび</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>Foto di bawah ini adalah perlengkapan untuk pekerjaan aman. Full harness (①), helm (②), hook (③), dan sepatu safety (④) adalah perlengkapan dasar.</p></div></div>
+</div>
+
+<div class="image-box">
+    <span class="img-emoji">🦺</span>
+    <span class="img-title">Gambar 7-5: <ruby>安全作業<rt>あんぜんさぎょう</rt></ruby>のための<ruby>装備<rt>そうび</rt></ruby> (Perlengkapan untuk Pekerjaan Aman)</span>
+    <p>① フルハーネス型墜落制止用器具<br>② ヘルメット<br>③ フック<br>④ 安全靴</p>
+</div>
+
+<!-- NEW: Helmet -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【ヘルメット】</span><ruby>頭<rt>あたま</rt></ruby>を<ruby>保護<rt>ほご</rt></ruby>するための<ruby>基本的<rt>きほんてき</rt></ruby>な<ruby>装備<rt>そうび</rt></ruby>です。<ruby>落下物<rt>らっかぶつ</rt></ruby>や<ruby>飛来物<rt>ひらいぶつ</rt></ruby>から<ruby>頭<rt>あたま</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ります。<ruby>建設現場<rt>けんせつげんば</rt></ruby>では<ruby>着用<rt>ちゃくよう</rt></ruby>が<ruby>義務<rt>ぎむ</rt></ruby>づけられています。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Helm】</span> Perlengkapan dasar untuk melindungi kepala. Melindungi kepala dari benda jatuh atau benda terbang. Di lokasi konstruksi, penggunaannya diwajibkan.</p></div></div>
+</div>
+
+<!-- NEW: Hook -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【フック】</span>フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby>を<ruby>親綱<rt>おやづな</rt></ruby>や<ruby>安全<rt>あんぜん</rt></ruby>ブロックに<ruby>取<rt>と</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けるための<ruby>金具<rt>かなぐ</rt></ruby>です。<ruby>墜落<rt>ついらく</rt></ruby>を<ruby>防止<rt>ぼうし</rt></ruby>するために<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>役割<rt>やくわり</rt></ruby>を<ruby>持<rt>も</rt></ruby>ちます。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Hook】</span> Perangkat logam untuk memasang full harness ke tali utama (lifeline) atau safety block. Memiliki peran penting untuk mencegah jatuh.</p></div></div>
+</div>
+
+<!-- NEW: Safety Shoes -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>安全靴<rt>あんぜんぐつ</rt></ruby>】</span><ruby>足<rt>あし</rt></ruby>を<ruby>保護<rt>ほご</rt></ruby>するための<ruby>基本的<rt>きほんてき</rt></ruby>な<ruby>装備<rt>そうび</rt></ruby>です。<ruby>先芯<rt>さきしん</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っているため、<ruby>落下物<rt>らっかぶつ</rt></ruby>から<ruby>足先<rt>あしさき</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ります。また、<ruby>滑<rt>すべ</rt></ruby>りにくい<ruby>底<rt>そこ</rt></ruby>になっているため、<ruby>転倒<rt>てんとう</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぎます。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Sepatu Safety】</span> Perlengkapan dasar untuk melindungi kaki. Karena dilengkapi dengan ujung besi (steel toe), melindungi ujung kaki dari benda jatuh. Juga memiliki sol anti-slip, sehingga mencegah terjatuh.</p></div></div>
+</div>
+
+<!-- EXISTING: Full Harness -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby>】</span><ruby>墜落<rt>ついらく</rt></ruby>を<ruby>制止<rt>せいし</rt></ruby>するための<ruby>器具<rt>きぐ</rt></ruby>です。<span class="highlight">2022<ruby>年<rt>ねん</rt></ruby>1<ruby>月<rt>がつ</rt></ruby>2<ruby>日<rt>にち</rt></ruby>からは、<ruby>作業床<rt>さぎょうゆか</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さが6.75mを<ruby>超<rt>こ</rt></ruby>える<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>装着<rt>そうちゃく</rt></ruby>することが<ruby>義務<rt>ぎむ</rt></ruby>づけられました。</span>ただし、<ruby>墜落事故<rt>ついらくじこ</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>建設業<rt>けんせつぎょう</rt></ruby>については、<span class="highlight">5mを<ruby>超<rt>こ</rt></ruby>える<ruby>高<rt>たか</rt></ruby>さの<ruby>作業<rt>さぎょう</rt></ruby>でも、フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby>の<ruby>使用<rt>しよう</rt></ruby>が<ruby>求<rt>もと</rt></ruby>められています。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Alat penghenti jatuh tipe full harness】</span> Alat untuk menghentikan jatuh. <span class="highlight">Mulai 2 Januari 2022, wajib digunakan jika ketinggian lantai kerja melebihi 6,75m.</span> Namun, untuk industri konstruksi yang banyak terjadi kecelakaan jatuh, <span class="highlight">penggunaan full harness juga diwajibkan untuk pekerjaan di ketinggian di atas 5m.</span></p></div></div>
+</div>
+
+<!-- EXISTING: Safety Glasses -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>保護<rt>ほご</rt></ruby>メガネ】</span><ruby>工事現場<rt>こうじげんば</rt></ruby>や<ruby>材料<rt>ざいりょう</rt></ruby>の<ruby>加工現場<rt>かこうげんば</rt></ruby>で<ruby>発生<rt>はっせい</rt></ruby>する、<ruby>金属<rt>きんぞく</rt></ruby>や<ruby>木<rt>き</rt></ruby>の<ruby>粉<rt>ふん</rt></ruby>じん、<ruby>火花<rt>ひばな</rt></ruby>、<ruby>熱<rt>ねつ</rt></ruby>、<ruby>煙<rt>けむり</rt></ruby>（<ruby>有毒<rt>ゆうどく</rt></ruby>ガスを<ruby>含<rt>ふく</rt></ruby>む）、レーザーなどの<ruby>有害光線<rt>ゆうがいこうせん</rt></ruby>などから<ruby>目<rt>め</rt></ruby>を<ruby>守<rt>まも</rt></ruby>るためのメガネです。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Kacamata pelindung】</span> Kacamata untuk melindungi mata dari debu logam/kayu, percikan api, panas, asap (termasuk gas beracun), sinar laser, dll.</p></div></div>
+</div>
+
+<!-- EXISTING: Safety Mask -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>保護<rt>ほご</rt></ruby>マスク】</span>ホコリなどのちりを<ruby>防<rt>ふせ</rt></ruby>ぐためのマスクです。<ruby>使<rt>つか</rt></ruby>い<ruby>捨<rt>す</rt></ruby>て<ruby>式<rt>しき</rt></ruby>とフィルタ<ruby>取換<rt>とりか</rt></ruby>え<ruby>式<rt>しき</rt></ruby>があります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Masker pelindung】</span> Masker untuk mencegah debu. Ada tipe sekali pakai dan tipe ganti filter.</p></div></div>
+</div>
+
+<!-- EXISTING: Gloves -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【<ruby>手袋<rt>てぶくろ</rt></ruby>】</span><ruby>切削<rt>せっさく</rt></ruby>・<ruby>切断加工<rt>せつだんかこう</rt></ruby>や<ruby>塗装工事<rt>とそうこうじ</rt></ruby>、<ruby>各種取付工事<rt>かくしゅとりつけこうじ</rt></ruby>、<ruby>化学物質<rt>かがくぶっしつ</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>う<ruby>工事<rt>こうじ</rt></ruby>などを<ruby>行<rt>おこな</rt></ruby>うときに、<ruby>手<rt>て</rt></ruby>を<ruby>保護<rt>ほご</rt></ruby>するために<ruby>用<rt>もち</rt></ruby>います。<span class="highlight">ただし、「<ruby>丸<rt>まる</rt></ruby>のこ、ボール<ruby>盤<rt>ばん</rt></ruby>、<ruby>面取<rt>めんと</rt></ruby>り<ruby>盤<rt>ばん</rt></ruby>、パイプねじ<ruby>切機<rt>きりき</rt></ruby>などの<ruby>回転<rt>かいてん</rt></ruby>する<ruby>刃物<rt>はもの</rt></ruby>」を<ruby>使<rt>つか</rt></ruby>うときは、<ruby>手袋<rt>てぶくろ</rt></ruby>（<ruby>軍手<rt>ぐんて</rt></ruby>）が<ruby>回転<rt>かいてん</rt></ruby>する<ruby>刃<rt>は</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれる<ruby>事故<rt>じこ</rt></ruby>につながるため、<ruby>手袋<rt>てぶくろ</rt></ruby>（<ruby>軍手<rt>ぐんて</rt></ruby>）を<ruby>使<rt>つか</rt></ruby>ってはいけません。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Sarung tangan】</span> Digunakan untuk melindungi tangan saat pemotongan, pengecatan, pemasangan, penanganan bahan kimia, dll. <span class="highlight">Namun, saat menggunakan "alat potong berputar seperti gergaji bundar, bor, mesin pemotong, mesin ulir pipa", sarung tangan (katun) dapat tersangkut pada pisau berputar dan menyebabkan kecelakaan, jadi jangan gunakan sarung tangan (katun).</span></p></div></div>
+</div>
+
+<!-- EXISTING: Shield Helmet -->
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">【シールド<ruby>面付<rt>めんつ</rt></ruby>きヘルメット】</span>ヘルメットと<ruby>顔全体<rt>かおぜんたい</rt></ruby>を<ruby>保護<rt>ほご</rt></ruby>するシールドが<ruby>一体<rt>いったい</rt></ruby>になっているヘルメットです。<ruby>主<rt>おも</rt></ruby>に<ruby>溶接工事<rt>ようせつこうじ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">【Helm dengan pelindung wajah】</span> Helm yang terintegrasi dengan pelindung seluruh wajah. Terutama digunakan dalam pengelasan.</p></div></div>
+</div>
+
+<!-- UPDATED: 8 Role Cards -->
+<h4><span class="h4-icon">🦺</span>8 Perlengkapan Keselamatan</h4>
+<div class="role-grid">
+    <div class="role-card"><span class="rc-emoji">🪢</span><span class="rc-num">1</span><span class="rc-jp">フルハーネス</span><span class="rc-id">Full Harness<br>Wajib >5m (konstruksi)</span></div>
+    <div class="role-card"><span class="rc-emoji">⛑️</span><span class="rc-num">2</span><span class="rc-jp">ヘルメット</span><span class="rc-id">Helm</span></div>
+    <div class="role-card"><span class="rc-emoji">🪝</span><span class="rc-num">3</span><span class="rc-jp">フック</span><span class="rc-id">Hook</span></div>
+    <div class="role-card"><span class="rc-emoji">👟</span><span class="rc-num">4</span><span class="rc-jp"><ruby>安全靴<rt>あんぜんぐつ</rt></ruby></span><span class="rc-id">Sepatu Safety</span></div>
+    <div class="role-card"><span class="rc-emoji">👓</span><span class="rc-num">5</span><span class="rc-jp"><ruby>保護<rt>ほご</rt></ruby>メガネ</span><span class="rc-id">Kacamata Pelindung</span></div>
+    <div class="role-card"><span class="rc-emoji">😷</span><span class="rc-num">6</span><span class="rc-jp"><ruby>保護<rt>ほご</rt></ruby>マスク</span><span class="rc-id">Masker Pelindung</span></div>
+    <div class="role-card"><span class="rc-emoji">🧤</span><span class="rc-num">7</span><span class="rc-jp"><ruby>手袋<rt>てぶくろ</rt></ruby></span><span class="rc-id">Sarung Tangan<br>❌ jangan untuk alat putar</span></div>
+    <div class="role-card"><span class="rc-emoji">⛑️</span><span class="rc-num">8</span><span class="rc-jp">シールド<ruby>面付<rt>めんつ</rt></ruby>き</span><span class="rc-id">Helm + Pelindung Wajah</span></div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword">フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby></span> – Wajib di atas 5m (konstruksi) / 6,75m (umum).</p>
+<p><span class="keyword">ヘルメット</span> – Helm, pelindung kepala (wajib).</p>
+<p><span class="keyword">フック</span> – Hook, pengait full harness ke lifeline.</p>
+<p><span class="keyword"><ruby>安全靴<rt>あんぜんぐつ</rt></ruby></span> – Sepatu safety, ujung besi + anti-slip.</p>
+<p><span class="keyword"><ruby>保護<rt>ほご</rt></ruby>メガネ</span> – Kacamata pelindung.</p>
+<p><span class="keyword"><ruby>保護<rt>ほご</rt></ruby>マスク</span> – Masker pelindung.</p>
+<p><span class="keyword"><ruby>手袋<rt>てぶくろ</rt></ruby></span> – Sarung tangan. <b>Jangan</b> gunakan saat alat potong berputar!</p>
+<p><span class="keyword">シールド<ruby>面付<rt>めんつ</rt></ruby>きヘルメット</span> – Helm dengan pelindung wajah.</p>
+<p><span class="keyword"><ruby>溶接工事<rt>ようせつこうじ</rt></ruby></span> – Pekerjaan pengelasan.</p>
+</div>
+
+<!-- UPDATED: Kotoba with new items -->
+<h4><span class="h4-icon">📚</span>Kotoba Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby></td><td>フルハーネスがたついらくせいしようきぐ</td><td>Alat penghenti jatuh full harness</td><td class="poin-cell"><div class="poin-merged"><ruby>作業床<rt>さぎょうゆか</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さが6.75mを<ruby>超<rt>こ</rt></ruby>えると<ruby>義務<rt>ぎむ</rt></ruby>。ただし<ruby>建設業<rt>けんせつぎょう</rt></ruby>は5m<ruby>超<rt>こ</rt></ruby>でも<ruby>使用<rt>しよう</rt></ruby>が<ruby>求<rt>もと</rt></ruby>められる<span class="id-text">Wajib >6,75m; konstruksi >5m dianjurkan.</span></div></td></tr>
+<tr><td>ヘルメット</td><td>ヘルメット</td><td>Helm</td><td class="poin-cell"><div class="poin-merged"><ruby>落下物<rt>らっかぶつ</rt></ruby>や<ruby>飛来物<rt>ひらいぶつ</rt></ruby>から<ruby>頭<rt>あたま</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<span class="id-text">Melindungi kepala dari benda jatuh/terbang.</span></div></td></tr>
+<tr><td>フック</td><td>フック</td><td>Hook</td><td class="poin-cell"><div class="poin-merged">フルハーネスを<ruby>親綱<rt>おやづな</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>付<rt>つ</rt></ruby>ける<ruby>金具<rt>かなぐ</rt></ruby><span class="id-text">Perangkat logam untuk memasang full harness ke lifeline.</span></div></td></tr>
+<tr><td><ruby>安全靴<rt>あんぜんぐつ</rt></ruby></td><td>あんぜんぐつ</td><td>Sepatu safety</td><td class="poin-cell"><div class="poin-merged"><ruby>先芯<rt>さきしん</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っている<span class="id-text">Dilengkapi ujung besi (steel toe).</span></div></td></tr>
+<tr><td><ruby>保護<rt>ほご</rt></ruby>メガネ</td><td>ほごメガネ</td><td>Kacamata pelindung</td><td class="poin-cell"><div class="poin-merged"><ruby>粉<rt>ふん</rt></ruby>じん・<ruby>火花<rt>ひばな</rt></ruby>・<ruby>有害光線<rt>ゆうがいこうせん</rt></ruby>から<ruby>目<rt>め</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<span class="id-text">Melindungi mata dari debu, percikan, sinar berbahaya.</span></div></td></tr>
+<tr><td><ruby>保護<rt>ほご</rt></ruby>マスク</td><td>ほごマスク</td><td>Masker pelindung</td><td class="poin-cell"><div class="poin-merged">ホコリなどのちりを<ruby>防<rt>ふせ</rt></ruby>ぐ<span class="id-text">Mencegah debu.</span></div></td></tr>
+<tr><td><ruby>手袋<rt>てぶくろ</rt></ruby></td><td>てぶくろ</td><td>Sarung tangan</td><td class="poin-cell"><div class="poin-merged"><ruby>切削<rt>せっさく</rt></ruby>・<ruby>塗装<rt>とそう</rt></ruby>・<ruby>化学物質<rt>かがくぶっしつ</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>うとき<ruby>使用<rt>しよう</rt></ruby>。ただし<ruby>回転<rt>かいてん</rt></ruby>する<ruby>刃物<rt>はもの</rt></ruby>には<ruby>使用禁止<rt>しようきんし</rt></ruby><span class="id-text">Untuk pemotongan, pengecatan, kimia. Dilarang untuk alat potong berputar.</span></div></td></tr>
+<tr><td>シールド<ruby>面付<rt>めんつ</rt></ruby>きヘルメット</td><td>シールドめんつきヘルメット</td><td>Helm dengan pelindung wajah</td><td class="poin-cell"><div class="poin-merged"><ruby>溶接工事<rt>ようせつこうじ</rt></ruby>で<ruby>使用<rt>しよう</rt></ruby><span class="id-text">Digunakan untuk pengelasan.</span></div></td></tr>
+<tr><td><ruby>溶接工事<rt>ようせつこうじ</rt></ruby></td><td>ようせつこうじ</td><td>Pekerjaan pengelasan</td><td class="poin-cell"><div class="poin-merged">シールド<ruby>面付<rt>めんつ</rt></ruby>きヘルメットを<ruby>使用<rt>しよう</rt></ruby><span class="id-text">Menggunakan helm dengan pelindung wajah.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- 7.2.5 -->
+<h3><span class="h3-icon">☀️</span>7.2.5 <ruby>熱中症対策<rt>ねっちゅうしょうたいさく</rt></ruby> <small>(Pencegahan Heatstroke)</small></h3>
+
+<div class="section-box">
+
+<div class="pair">
+    <div class="jp-block"><p><ruby>日本<rt>にほん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>は<ruby>気温<rt>きおん</rt></ruby>30℃を<ruby>超<rt>こ</rt></ruby>える「<span class="highlight"><ruby>真夏日<rt>まなつび</rt></ruby></span>」や、35℃を<ruby>超<rt>こ</rt></ruby>える「<span class="highlight"><ruby>猛暑日<rt>もうしょび</rt></ruby></span>」が<ruby>多<rt>おお</rt></ruby>くあります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>Musim panas di Jepang banyak hari dengan suhu >30°C ("真夏日") dan >35°C ("猛暑日").</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><ruby>熱<rt>あつ</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>う<ruby>作業<rt>さぎょう</rt></ruby>は、<ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>起<rt>お</rt></ruby>こします。<span class="highlight"><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>になると、めまい・<ruby>失神<rt>しっしん</rt></ruby>、<ruby>筋肉痛<rt>きんにくつう</rt></ruby>・<ruby>筋肉<rt>きんにく</rt></ruby>の<ruby>硬直<rt>こうちょく</rt></ruby>、<ruby>大量<rt>たいりょう</rt></ruby>の<ruby>発汗<rt>はっかん</rt></ruby>、<ruby>頭痛<rt>ずつう</rt></ruby>・<ruby>気分<rt>きぶん</rt></ruby>の<ruby>不快<rt>ふかい</rt></ruby>・<ruby>吐<rt>は</rt></ruby>き<ruby>気<rt>け</rt></ruby>などの<ruby>症状<rt>しょうじょう</rt></ruby>が<ruby>現<rt>あらわ</rt></ruby>れ、<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けられなくなるだけではなく、<ruby>死<rt>し</rt></ruby>に<ruby>至<rt>いた</rt></ruby>ることもあります。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>Pekerjaan di tempat panas menyebabkan heatstroke. <span class="highlight">Gejala heatstroke: pusing/pingsan, nyeri otot/kekakuan otot, berkeringat banyak, sakit kepala/mual/muntah, dan bisa menyebabkan kematian.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><ruby>管理者<rt>かんりしゃ</rt></ruby>は、<span class="highlight"><ruby>大型扇風機<rt>おおがたせんぷうき</rt></ruby>、<ruby>遮光<rt>しゃこう</rt></ruby>ネット、ドライミスト、<ruby>休憩場所<rt>きゅうけいばしょ</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>、エアコン<ruby>設備<rt>せつび</rt></ruby>、<ruby>給水器<rt>きゅうすいき</rt></ruby><ruby>設置<rt>せっち</rt></ruby>、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>・<ruby>製氷機<rt>せいひょうき</rt></ruby>・<ruby>飲料水<rt>いんりょうすい</rt></ruby><ruby>自販機<rt>じはんき</rt></ruby>の<ruby>設置<rt>せっち</rt></ruby>などを行っています。</span></p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>Manajer melakukan: <span class="highlight">kipas angin besar, jaring pelindung sinar matahari, dry mist, penyediaan tempat istirahat, AC, penyediaan air minum, kulkas, mesin es, mesin penjual minuman.</span></p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight"><ruby>猛暑日<rt>もうしょび</rt></ruby>には、<ruby>出勤時刻<rt>しゅっきんじこく</rt></ruby>と<ruby>退社時刻<rt>たいしゃじこく</rt></ruby>を<ruby>早<rt>はや</rt></ruby>めること</span>が行われる<ruby>場合<rt>ばあい</rt></ruby>もあります。<span class="highlight"><ruby>作業員<rt>さぎょういん</rt></ruby>としては、<ruby>決<rt>き</rt></ruby>められた<ruby>休憩時間<rt>きゅうけいじかん</rt></ruby>には、エアコンが<ruby>設置<rt>せっち</rt></ruby>されている<ruby>休憩場所<rt>きゅうけいばしょ</rt></ruby>など<ruby>涼<rt>すず</rt></ruby>しいところで<ruby>休<rt>やす</rt></ruby>み、<ruby>作業<rt>さぎょう</rt></ruby>の<ruby>前後<rt>ぜんご</rt></ruby>には<ruby>水分<rt>すいぶん</rt></ruby>や<ruby>塩分<rt>えんぶん</rt></ruby>を<ruby>取<rt>と</rt></ruby>ることを<ruby>心<rt>こころ</rt></ruby>がけましょう。</span>また、<span class="highlight"><ruby>通気性<rt>つうきせい</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>作業服<rt>さぎょうふく</rt></ruby>や、<ruby>熱<rt>ねつ</rt></ruby>を<ruby>吸収<rt>きゅうしゅう</rt></ruby>しやすい<ruby>安全<rt>あんぜん</rt></ruby>チョッキ</span>なども<ruby>利用<rt>りよう</rt></ruby>しましょう。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p><span class="highlight">Pada hari sangat panas, jam masuk dan pulang dapat dipercepat.</span> <span class="highlight">Sebagai pekerja, pada jam istirahat, istirahatlah di tempat sejuk ber-AC, dan minum air serta garam sebelum/sesudah bekerja.</span> Gunakan juga <span class="highlight">pakaian kerja breathable dan rompi keselamatan penyerap panas</span>.</p></div></div>
+</div>
+
+<div class="level-grid">
+    <div class="level-card lv4"><span class="lv-emoji">🌡️</span><span class="lv-name">真夏日</span><span class="lv-kanji">Hari Suhu ≥30°C</span><div class="lv-desc">Suhu udara melebihi 30°C.</div></div>
+    <div class="level-card lv5"><span class="lv-emoji">🔥</span><span class="lv-name">猛暑日</span><span class="lv-kanji">Hari Suhu ≥35°C</span><div class="lv-desc">Suhu udara melebihi 35°C. Ekstra hati-hati!</div></div>
+    <div class="level-card lv2"><span class="lv-emoji">💧</span><span class="lv-name">水分・塩分</span><span class="lv-kanji">Cairan &amp; Garam</span><div class="lv-desc">Minum sebelum &amp; sesudah kerja.</div></div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby></span> – Heatstroke / sengatan panas.</p>
+<p><span class="keyword"><ruby>真夏日<rt>まなつび</rt></ruby></span> – Hari suhu ≥ 30°C.</p>
+<p><span class="keyword"><ruby>猛暑日<rt>もうしょび</rt></ruby></span> – Hari suhu ≥ 35°C.</p>
+<p><span class="keyword"><ruby>水分<rt>すいぶん</rt></ruby></span> – Cairan / air.</p>
+<p><span class="keyword"><ruby>塩分<rt>えんぶん</rt></ruby></span> – Garam / elektrolit.</p>
+<p><span class="keyword"><ruby>通気性<rt>つうきせい</rt></ruby></span> – Sirkulasi udara / breathable.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby></td><td>ねっちゅうしょう</td><td>Heatstroke</td><td class="poin-cell"><div class="poin-merged"><ruby>熱<rt>あつ</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>での<ruby>作業<rt>さぎょう</rt></ruby>で<ruby>発生<rt>はっせい</rt></ruby><span class="id-text">Terjadi saat kerja di tempat panas.</span></div></td></tr>
+<tr><td><ruby>真夏日<rt>まなつび</rt></ruby></td><td>まなつび</td><td>Hari suhu ≥30°C</td><td class="poin-cell"><div class="poin-merged"><ruby>気温<rt>きおん</rt></ruby>30℃を<ruby>超<rt>こ</rt></ruby>える<ruby>日<rt>ひ</rt></ruby><span class="id-text">Hari dengan suhu di atas 30°C.</span></div></td></tr>
+<tr><td><ruby>猛暑日<rt>もうしょび</rt></ruby></td><td>もうしょび</td><td>Hari suhu ≥35°C</td><td class="poin-cell"><div class="poin-merged"><ruby>気温<rt>きおん</rt></ruby>35℃を<ruby>超<rt>こ</rt></ruby>える<ruby>日<rt>ひ</rt></ruby><span class="id-text">Hari dengan suhu di atas 35°C.</span></div></td></tr>
+<tr><td><ruby>水分<rt>すいぶん</rt></ruby></td><td>すいぶん</td><td>Cairan / air</td><td class="poin-cell"><div class="poin-merged"><ruby>作業<rt>さぎょう</rt></ruby>の<ruby>前後<rt>ぜんご</rt></ruby>に<ruby>取<rt>と</rt></ruby>る<span class="id-text">Diambil sebelum/sesudah bekerja.</span></div></td></tr>
+<tr><td><ruby>塩分<rt>えんぶん</rt></ruby></td><td>えんぶん</td><td>Garam / elektrolit</td><td class="poin-cell"><div class="poin-merged"><ruby>水分<rt>すいぶん</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>補給<rt>ほきゅう</rt></ruby><span class="id-text">Dipasok bersama cairan.</span></div></td></tr>
+<tr><td><ruby>通気性<rt>つうきせい</rt></ruby></td><td>つうきせい</td><td>Sirkulasi udara</td><td class="poin-cell"><div class="poin-merged"><ruby>通気性<rt>つうきせい</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>作業服<rt>さぎょうふく</rt></ruby><span class="id-text">Pakaian kerja dengan sirkulasi udara baik.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- 7.2.6 -->
+<h3><span class="h3-icon">✳️</span>7.2.6 <ruby>安全作業<rt>あんぜんさぎょう</rt></ruby>を<ruby>意識<rt>いしき</rt></ruby>するためのマーク <small>(Tanda Kesadaran Keselamatan)</small></h3>
+
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>建設現場<rt>けんせつげんば</rt></ruby>のいろいろな<ruby>場所<rt>ばしょ</rt></ruby>に、<ruby>白<rt>しろ</rt></ruby>い<ruby>背景<rt>はいけい</rt></ruby>に<ruby>緑<rt>みどり</rt></ruby>の<ruby>十字<rt>じゅうじ</rt></ruby>がデザインされたマークが<ruby>見<rt>み</rt></ruby>られます。このマークは<span class="highlight">「<ruby>緑十字<rt>みどりじゅうじ</rt></ruby>」</span>と<ruby>呼<rt>よ</rt></ruby>ばれ、<ruby>安全<rt>あんぜん</rt></ruby>や<ruby>衛生<rt>えいせい</rt></ruby>のシンボルとなっています。<ruby>工事現場<rt>こうじげんば</rt></ruby>では、まず<ruby>安全<rt>あんぜん</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>重要<rt>じゅうよう</rt></ruby>であるため、しばしば「<span class="highlight"><ruby>安全第一<rt>あんぜんだいいち</rt></ruby></span>」の<ruby>文字<rt>もじ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にデザインして<ruby>使<rt>つか</rt></ruby>われます。</p>
+        <p>ヘルメットや、<ruby>怪我<rt>けが</rt></ruby>したときに<ruby>応急処置<rt>おうきゅうしょち</rt></ruby>をするための<ruby>薬<rt>くすり</rt></ruby>や<ruby>道具<rt>どうぐ</rt></ruby>が<ruby>入<rt>はい</rt></ruby>った「<span class="highlight"><ruby>救急箱<rt>きゅうきゅうばこ</rt></ruby></span>」にも<ruby>緑十字<rt>みどりじゅうじ</rt></ruby>のマークが<ruby>付<rt>つ</rt></ruby>けられています。「<ruby>衛生<rt>えいせい</rt></ruby>」を<ruby>表<rt>あらわ</rt></ruby>す「<span class="highlight"><ruby>白十字<rt>はくじゅうじ</rt></ruby></span>」と<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせた、<span class="highlight"><ruby>安全衛生旗<rt>あんぜんえいせいき</rt></ruby></span>が<ruby>掲<rt>かか</rt></ruby>げられることもあります。</p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p><span class="highlight">Di berbagai tempat di lokasi konstruksi, terlihat tanda dengan desain salib hijau di latar belakang putih.</span> Tanda ini disebut <span class="highlight">"緑十字" (Salib Hijau)</span> dan merupakan simbol keselamatan dan kesehatan. <span class="highlight">Di lokasi konstruksi, karena keselamatan adalah yang terpenting, tanda ini sering dirancang bersama dengan tulisan "安全第一" (Keselamatan nomor satu).</span></p>
+        <p><span class="highlight">Helm dan "kotak P3K" yang berisi obat-obatan dan alat untuk pertolongan pertama saat cedera juga diberi tanda Salib Hijau.</span> <span class="highlight">Bendera Keselamatan dan Kesehatan</span> yang menggabungkan "Salib Putih" untuk kesehatan juga dapat dikibarkan.</p>
+    </div></div>
+</div>
+
+<div class="role-grid">
+    <div class="role-card"><span class="rc-emoji">✳️</span><span class="rc-jp"><ruby>緑十字<rt>みどりじゅうじ</rt></ruby></span><span class="rc-id">Salib Hijau<br>Simbol K3</span></div>
+    <div class="role-card"><span class="rc-emoji">🛡️</span><span class="rc-jp"><ruby>安全第一<rt>あんぜんだいいち</rt></ruby></span><span class="rc-id">Keselamatan Nomor Satu</span></div>
+    <div class="role-card"><span class="rc-emoji">🩹</span><span class="rc-jp"><ruby>救急箱<rt>きゅうきゅうばこ</rt></ruby></span><span class="rc-id">Kotak P3K</span></div>
+    <div class="role-card"><span class="rc-emoji">🏳️</span><span class="rc-jp"><ruby>安全衛生旗<rt>あんぜんえいせいき</rt></ruby></span><span class="rc-id">Bendera K3</span></div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword"><ruby>緑十字<rt>みどりじゅうじ</rt></ruby></span> – Salib Hijau, simbol keselamatan &amp; kesehatan.</p>
+<p><span class="keyword"><ruby>安全第一<rt>あんぜんだいいち</rt></ruby></span> – Keselamatan nomor satu.</p>
+<p><span class="keyword"><ruby>救急箱<rt>きゅうきゅうばこ</rt></ruby></span> – Kotak P3K.</p>
+<p><span class="keyword"><ruby>白十字<rt>はくじゅうじ</rt></ruby></span> – Salib Putih, simbol kesehatan.</p>
+<p><span class="keyword"><ruby>安全衛生旗<rt>あんぜんえいせいき</rt></ruby></span> – Bendera keselamatan &amp; kesehatan.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td><ruby>緑十字<rt>みどりじゅうじ</rt></ruby></td><td>みどりじゅうじ</td><td>Salib Hijau</td><td class="poin-cell"><div class="poin-merged"><ruby>安全<rt>あんぜん</rt></ruby>や<ruby>衛生<rt>えいせい</rt></ruby>のシンボル<span class="id-text">Simbol keselamatan dan kesehatan.</span></div></td></tr>
+<tr><td><ruby>安全第一<rt>あんぜんだいいち</rt></ruby></td><td>あんぜんだいいち</td><td>Keselamatan nomor satu</td><td class="poin-cell"><div class="poin-merged"><ruby>工事現場<rt>こうじげんば</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>重要<rt>じゅうよう</rt></ruby><span class="id-text">Yang paling penting di lokasi konstruksi.</span></div></td></tr>
+<tr><td><ruby>救急箱<rt>きゅうきゅうばこ</rt></ruby></td><td>きゅうきゅうばこ</td><td>Kotak P3K</td><td class="poin-cell"><div class="poin-merged"><ruby>応急処置<rt>おうきゅうしょち</rt></ruby>の<ruby>薬<rt>くすり</rt></ruby>や<ruby>道具<rt>どうぐ</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っている<span class="id-text">Berisi obat dan alat pertolongan pertama.</span></div></td></tr>
+<tr><td><ruby>白十字<rt>はくじゅうじ</rt></ruby></td><td>はくじゅうじ</td><td>Salib Putih</td><td class="poin-cell"><div class="poin-merged"><ruby>衛生<rt>えいせい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<span class="id-text">Melambangkan kesehatan.</span></div></td></tr>
+<tr><td><ruby>安全衛生旗<rt>あんぜんえいせいき</rt></ruby></td><td>あんぜんえいせいき</td><td>Bendera keselamatan &amp; kesehatan</td><td class="poin-cell"><div class="poin-merged"><ruby>緑十字<rt>みどりじゅうじ</rt></ruby>と<ruby>白十字<rt>はくじゅうじ</rt></ruby>を<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせた<ruby>旗<rt>はた</rt></ruby><span class="id-text">Bendera kombinasi Salib Hijau dan Salib Putih.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- 7.2.7 -->
+<h3><span class="h3-icon">🧠</span>7.2.7 ヒューマンエラーに<ruby>対<rt>たい</rt></ruby>する<ruby>理解<rt>りかい</rt></ruby> <small>(Pemahaman Human Error)</small></h3>
+
+<div class="section-box">
+<div class="pair">
+    <div class="jp-block">
+        <p><ruby>人間<rt>にんげん</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby>となって<ruby>起<rt>お</rt></ruby>こるミスを「<span class="highlight">ヒューマンエラー</span>」といいます。うっかりしていたために起こるミスだけではなく、やるべき<ruby>作業<rt>さぎょう</rt></ruby>をやらなかった「<ruby>手抜<rt>てぬ</rt></ruby>き」によるミスも<ruby>含<rt>ふく</rt></ruby>まれます。また、ヒューマンエラーは、<ruby>人<rt>ひと</rt></ruby>に対する<ruby>事故<rt>じこ</rt></ruby>だけではなく、<ruby>出来上<rt>できあ</rt></ruby>がったときの<ruby>建造物<rt>けんぞうぶつ</rt></ruby>の<ruby>品質<rt>ひんしつ</rt></ruby>や、<ruby>工程<rt>こうてい</rt></ruby>の<ruby>遅<rt>おく</rt></ruby>れにも<ruby>影響<rt>えいきょう</rt></ruby>します。<span class="highlight">ヒューマンエラーが<ruby>起<rt>お</rt></ruby>こる<ruby>原因<rt>げんいん</rt></ruby>は12<ruby>種類<rt>しゅるい</rt></ruby>あるとされています。</span></p>
+    </div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span>
+        <p><span class="highlight">Kesalahan yang disebabkan manusia disebut "human error".</span> Tidak hanya kelalaian, tetapi juga termasuk "memotong jalur" (tidak melakukan pekerjaan yang seharusnya). Human error tidak hanya mempengaruhi kecelakaan pada manusia, tetapi juga kualitas bangunan dan keterlambatan jadwal. <span class="highlight">Ada 12 jenis penyebab human error.</span></p>
+    </div></div>
+</div>
+
+<h4><span class="h4-icon">🧠</span>12 Jenis Human Error (Slider)</h4>
+<div class="slider-wrap">
+    <div class="slider-track" id="humanErrorSlider">
+        <div class="slider-card"><span class="sl-emoji">🧩</span><span class="sl-title">①<ruby>認知<rt>にんち</rt></ruby>ミス<br><small style="color:var(--text-secondary);">Kesalahan Kognisi</small></span><div class="sl-jp"><ruby>思<rt>おも</rt></ruby>い<ruby>込<rt>こ</rt></ruby>みが<ruby>原因<rt>げんいん</rt></ruby></div><div class="sl-id">Karena asumsi/anggapan salah.</div></div>
+        <div class="slider-card"><span class="sl-emoji">👀</span><span class="sl-title">②<ruby>不注意<rt>ふちゅうい</rt></ruby><br><small style="color:var(--text-secondary);">Kurang Perhatian</small></span><div class="sl-jp"><ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>足<rt>た</rt></ruby>りない</div><div class="sl-id">Kurangnya perhatian.</div></div>
+        <div class="slider-card"><span class="sl-emoji">💤</span><span class="sl-title">③<ruby>注意<rt>ちゅうい</rt></ruby>・<ruby>意識<rt>いしき</rt></ruby>の<ruby>低下<rt>ていか</rt></ruby><br><small style="color:var(--text-secondary);">Penurunan Kesadaran</small></span><div class="sl-jp"><ruby>単純作業<rt>たんじゅんさぎょう</rt></ruby>の<ruby>繰<rt>く</rt></ruby>り返し</div><div class="sl-id">Saat pekerjaan sederhana berulang.</div></div>
+        <div class="slider-card"><span class="sl-emoji">📚</span><span class="sl-title">④<ruby>経験<rt>けいけん</rt></ruby>・<ruby>知識不足<rt>ちしきぶそく</rt></ruby><br><small style="color:var(--text-secondary);">Kurang Pengalaman</small></span><div class="sl-jp"><ruby>工具<rt>こうぐ</rt></ruby>を<ruby>適切<rt>てきせつ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えない</div><div class="sl-id">Tidak bisa pakai alat dengan tepat.</div></div>
+        <div class="slider-card"><span class="sl-emoji">😌</span><span class="sl-title">⑤<ruby>慣<rt>な</rt></ruby>れによる<ruby>手抜<rt>てぬ</rt></ruby>き<br><small style="color:var(--text-secondary);">Terbiasa → Memotong Jalur</small></span><div class="sl-jp"><ruby>手順<rt>てじゅん</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ばす</div><div class="sl-id">Melewatkan prosedur.</div></div>
+        <div class="slider-card"><span class="sl-emoji">👥</span><span class="sl-title">⑥<ruby>集団欠陥<rt>しゅうだんけっかん</rt></ruby><br><small style="color:var(--text-secondary);">Cacat Kolektif</small></span><div class="sl-jp"><ruby>不安全行動<rt>ふあんぜんこうどう</rt></ruby>の<ruby>雰囲気<rt>ふんいき</rt></ruby></div><div class="sl-id">Suasana "tidak apa-apa tidak aman".</div></div>
+        <div class="slider-card"><span class="sl-emoji">🛤️</span><span class="sl-title">⑦<ruby>近道<rt>ちかみち</rt></ruby>・<ruby>省略行動<rt>しょうりゃくこうどう</rt></ruby><br><small style="color:var(--text-secondary);">Memotong Jalan</small></span><div class="sl-jp"><ruby>効率的<rt>こうりつてき</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby>したい</div><div class="sl-id">Ingin bekerja efisien.</div></div>
+        <div class="slider-card"><span class="sl-emoji">📢</span><span class="sl-title">⑧<ruby>連絡不足<rt>れんらくぶそく</rt></ruby><br><small style="color:var(--text-secondary);">Kurang Komunikasi</small></span><div class="sl-jp"><ruby>指示内容<rt>しじないよう</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わらない</div><div class="sl-id">Instruksi tidak tersampaikan jelas.</div></div>
+        <div class="slider-card"><span class="sl-emoji">🤸</span><span class="sl-title">⑨<ruby>場面行動本能<rt>ばめんこうどうほんのう</rt></ruby><br><small style="color:var(--text-secondary);">Insting Situasional</small></span><div class="sl-jp"><ruby>思<rt>おも</rt></ruby>わずとってしまう<ruby>行動<rt>こうどう</rt></ruby></div><div class="sl-id">Tindakan spontan tanpa sadar.</div></div>
+        <div class="slider-card"><span class="sl-emoji">😱</span><span class="sl-title">⑩パニック<br><small style="color:var(--text-secondary);">Panik</small></span><div class="sl-jp"><ruby>急<rt>きゅう</rt></ruby>に<ruby>驚<rt>おどろ</rt></ruby>いたり<ruby>慌<rt>あわ</rt></ruby>てる</div><div class="sl-id">Terkejut atau panik tiba-tiba.</div></div>
+        <div class="slider-card"><span class="sl-emoji">👴</span><span class="sl-title">⑪<ruby>心身<rt>しんしん</rt></ruby>の<ruby>機能低下<rt>きのうていか</rt></ruby><br><small style="color:var(--text-secondary);">Penurunan Fisik &amp; Mental</small></span><div class="sl-jp"><ruby>加齢<rt>かれい</rt></ruby>による<ruby>足腰<rt>あしこし</rt></ruby>・<ruby>視力<rt>しりょく</rt></ruby>の<ruby>低下<rt>ていか</rt></ruby></div><div class="sl-id">Penurunan fungsi fisik karena penuaan.</div></div>
+        <div class="slider-card"><span class="sl-emoji">😪</span><span class="sl-title">⑫<ruby>疲労<rt>ひろう</rt></ruby><br><small style="color:var(--text-secondary);">Kelelahan</small></span><div class="sl-jp"><ruby>疲労<rt>ひろう</rt></ruby>がたまり<ruby>注意力<rt>ちゅういりょく</rt></ruby>が<ruby>低下<rt>ていか</rt></ruby></div><div class="sl-id">Kelelahan menumpuk, perhatian menurun.</div></div>
+    </div>
+    <div class="slider-nav"><button type="button" data-slider="humanErrorSlider" data-dir="-1">‹</button><button type="button" data-slider="humanErrorSlider" data-dir="1">›</button></div>
+    <div class="slider-hint">← Geser / klik panah untuk melihat jenis lainnya →</div>
+</div>
+
+<h4><span class="h4-icon">📋</span>Penjelasan Lengkap 12 Jenis</h4>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">①<ruby>認知<rt>にんち</rt></ruby>ミス</span> – <ruby>思<rt>おも</rt></ruby>い<ruby>込<rt>こ</rt></ruby>みが<ruby>原因<rt>げんいん</rt></ruby>で起こるヒューマンエラーです。<ruby>相手<rt>あいて</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby>や<ruby>合図<rt>あいず</rt></ruby>を<ruby>見間違<rt>みまちが</rt></ruby>うことにつながります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>① <span class="highlight">Kesalahan kognisi</span> – Karena asumsi salah. Menyebabkan salah mengartikan instruksi atau isyarat.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">②<ruby>不注意<rt>ふちゅうい</rt></ruby></span> – <ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>足<rt>た</rt></ruby>りないことによって起こるヒューマンエラーです。<ruby>特<rt>とく</rt></ruby>に1つの<ruby>作業<rt>さぎょう</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>すると、<ruby>周<rt>まわ</rt></ruby>りに対する<ruby>注意力<rt>ちゅういりょく</rt></ruby>が<ruby>低下<rt>ていか</rt></ruby>して、<ruby>事故<rt>じこ</rt></ruby>につながります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>② <span class="highlight">Kurang perhatian</span> – Karena kurang perhatian. Fokus pada satu pekerjaan menurunkan perhatian sekitar.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">③<ruby>注意<rt>ちゅうい</rt></ruby>や<ruby>意識<rt>いしき</rt></ruby>の<ruby>低下<rt>ていか</rt></ruby></span> – <ruby>特<rt>とく</rt></ruby>に<ruby>単純<rt>たんじゅん</rt></ruby>な<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>しているときに起こります。<ruby>無意識<rt>むいしき</rt></ruby>で<ruby>動作<rt>どうさ</rt></ruby>をするようになります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>③ <span class="highlight">Penurunan perhatian &amp; kesadaran</span> – Terutama saat pekerjaan sederhana berulang. Bergerak tanpa sadar.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">④<ruby>経験不足<rt>けいけんぶそく</rt></ruby>・<ruby>知識不足<rt>ちしきぶそく</rt></ruby></span> – <ruby>経験<rt>けいけん</rt></ruby>が<ruby>足<rt>た</rt></ruby>りない、<ruby>知<rt>し</rt></ruby>らないことで起こるヒューマンエラーです。<ruby>工具<rt>こうぐ</rt></ruby>が<ruby>適切<rt>てきせつ</rt></ruby>に<ruby>使用<rt>しよう</rt></ruby>できない、<ruby>作業工程<rt>さぎょうこうてい</rt></ruby>を<ruby>正<rt>ただ</rt></ruby>しく<ruby>理解<rt>りかい</rt></ruby>していない、その<ruby>作業<rt>さぎょう</rt></ruby>にひそむ<ruby>事故<rt>じこ</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>できないなどが<ruby>原因<rt>げんいん</rt></ruby>となります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>④ <span class="highlight">Kurang pengalaman &amp; pengetahuan</span> – Tidak bisa pakai alat, tidak paham prosedur, tidak bisa prediksi bahaya.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">⑤<ruby>慣<rt>な</rt></ruby>れによる<ruby>手抜<rt>てぬ</rt></ruby>き</span> – <ruby>人間<rt>にんげん</rt></ruby>は、<ruby>慣<rt>な</rt></ruby>れることで<ruby>自信<rt>じしん</rt></ruby>がつき、その<ruby>結果<rt>けっか</rt></ruby>、<ruby>初心者<rt>しょしんしゃ</rt></ruby>の<ruby>頃<rt>ころ</rt></ruby>には<ruby>注意<rt>ちゅうい</rt></ruby>していたことや、やるべき<ruby>手順<rt>てじゅん</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ばしてしまうことを<ruby>行<rt>おこな</rt></ruby>いがちです。<ruby>事故<rt>じこ</rt></ruby>は、<ruby>慣<rt>な</rt></ruby>れてきて<ruby>気持<rt>きも</rt></ruby>ちが<ruby>緩<rt>ゆる</rt></ruby>んだときに起こりやすくなります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>⑤ <span class="highlight">Memotong jalur karena terbiasa</span> – Percaya diri berlebihan, melewatkan prosedur. Kecelakaan mudah terjadi saat kewaspadaan menurun.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">⑥<ruby>集団欠陥<rt>しゅうだんけっかん</rt></ruby></span> – <ruby>集団<rt>しゅうだん</rt></ruby>で起こるヒューマンエラーです。<ruby>工期<rt>こうき</rt></ruby>に<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>いそうもない<ruby>場合<rt>ばあい</rt></ruby>、「<ruby>不安全行動<rt>ふあんぜんこうどう</rt></ruby>をとっても<ruby>仕方<rt>しかた</rt></ruby>がない」という<ruby>雰囲気<rt>ふんいき</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれやすくなります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>⑥ <span class="highlight">Cacat kolektif</span> – Tekanan kelompok. Muncul suasana "tidak apa-apa melakukan tindakan tidak aman".</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">⑦<ruby>近道行動<rt>ちかみちこうどう</rt></ruby>・<ruby>省略行動<rt>しょうりゃくこうどう</rt></ruby></span> – <ruby>効率的<rt>こうりつてき</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めたいという<ruby>気持<rt>きも</rt></ruby>ちから、<ruby>本来<rt>ほんらい</rt></ruby>やるべき<ruby>行動<rt>こうどう</rt></ruby>を<ruby>省略<rt>しょうりゃく</rt></ruby>してしまうことによって起こるヒューマンエラーです。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>⑦ <span class="highlight">Tindakan memotong jalan / menghilangkan langkah</span> – Ingin efisien sehingga menghilangkan tindakan yang seharusnya.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">⑧<ruby>連絡不足<rt>れんらくぶそく</rt></ruby></span> – <ruby>指示内容<rt>しじないよう</rt></ruby>がはっきり<ruby>伝<rt>つた</rt></ruby>わらないために起こるヒューマンエラーです。<ruby>指示<rt>しじ</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>理解<rt>りかい</rt></ruby>しないまま、<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めてしまうことで、<ruby>事故<rt>じこ</rt></ruby>や<ruby>工事<rt>こうじ</rt></ruby>の<ruby>遅<rt>おく</rt></ruby>れなどを<ruby>引<rt>ひ</rt></ruby>き<ruby>起<rt>お</rt></ruby>こします。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>⑧ <span class="highlight">Kurang komunikasi</span> – Instruksi tidak tersampaikan jelas, melanjutkan pekerjaan tanpa paham.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">⑨<ruby>場面行動本能<rt>ばめんこうどうほんのう</rt></ruby></span> – ある<ruby>場面<rt>ばめん</rt></ruby>になると<ruby>思<rt>おも</rt></ruby>わずとってしまう<ruby>行動<rt>こうどう</rt></ruby>です。<ruby>特<rt>とく</rt></ruby>に1<ruby>点<rt>てん</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>すると、まわりが<ruby>見<rt>み</rt></ruby>えなくなります。<ruby>脚立<rt>きゃたつ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>で<ruby>倒<rt>たお</rt></ruby>れそうになったとき、<ruby>工具<rt>こうぐ</rt></ruby>を<ruby>放<rt>ほう</rt></ruby>り<ruby>出<rt>だ</rt></ruby>してしまうなどの<ruby>行動<rt>こうどう</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>⑨ <span class="highlight">Insting tindakan situasional</span> – Tindakan spontan saat situasi tertentu, misal melempar alat saat hampir jatuh dari tangga.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">⑩パニック</span> – <ruby>急<rt>きゅう</rt></ruby>に<ruby>驚<rt>おどろ</rt></ruby>いたり<ruby>慌<rt>あわ</rt></ruby>てることで、とっさに<ruby>不安全行動<rt>ふあんぜんこうどう</rt></ruby>をとったり、<ruby>不適切<rt>ふてきせつ</rt></ruby>な<ruby>指示行動<rt>しじこうどう</rt></ruby>をとることが起こりやすくなります。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>⑩ <span class="highlight">Panik</span> – Terkejut/panik tiba-tiba menyebabkan tindakan tidak aman.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">⑪<ruby>心身<rt>しんしん</rt></ruby>の<ruby>機能低下<rt>きのうていか</rt></ruby></span> – <ruby>若<rt>わか</rt></ruby>いころにはできたことも、<ruby>加齢<rt>かれい</rt></ruby>によってできなくなる<ruby>場合<rt>ばあい</rt></ruby>があります。<ruby>足腰<rt>あしこし</rt></ruby>の<ruby>機能低下<rt>きのうていか</rt></ruby>や、<ruby>視力<rt>しりょく</rt></ruby>の<ruby>低下<rt>ていか</rt></ruby>などは<ruby>少<rt>すこ</rt></ruby>しずつ起こるので、<ruby>気<rt>き</rt></ruby>が<ruby>付<rt>つ</rt></ruby>きにくいことです。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>⑪ <span class="highlight">Penurunan fungsi fisik &amp; mental</span> – Penuaan, penurunan fungsi kaki/pinggang dan penglihatan.</p></div></div>
+</div>
+
+<div class="pair">
+    <div class="jp-block"><p><span class="highlight">⑫<ruby>疲労<rt>ひろう</rt></ruby></span> – <ruby>疲労<rt>ひろう</rt></ruby>がたまり、<ruby>注意力<rt>ちゅういりょく</rt></ruby>が<ruby>低下<rt>ていか</rt></ruby>すると、<ruby>事故<rt>じこ</rt></ruby>につながります。<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>睡眠<rt>すいみん</rt></ruby>、<ruby>栄養補給<rt>えいようほきゅう</rt></ruby>など<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>健康管理<rt>けんこうかんり</rt></ruby>をしっかりと<ruby>行<rt>おこな</rt></ruby>うことが<ruby>大切<rt>たいせつ</rt></ruby>です。</p></div>
+    <button class="trans-toggle" type="button"><span class="t-icon">🇮🇩</span><span class="t-label">Lihat Arti (インドネシア語訳)</span><span class="t-arrow">▼</span></button>
+    <div class="trans-panel"><div class="trans-panel-inner"><span class="id-tag">🇮🇩 INDONESIA</span><p>⑫ <span class="highlight">Kelelahan</span> – Kelelahan menumpuk, perhatian menurun, menyebabkan kecelakaan. Penting kelola kesehatan.</p></div></div>
+</div>
+
+<h4><span class="h4-icon">🔍</span>Analisis Kata Kunci</h4>
+<div class="analysis" style="background:var(--analysis-bg);border:1px solid var(--analysis-border);padding:15px;border-radius:8px;">
+<p><span class="keyword">ヒューマンエラー</span> – Human error / kesalahan manusia.</p>
+<p><span class="keyword"><ruby>認知<rt>にんち</rt></ruby>ミス</span> – Kesalahan kognisi.</p>
+<p><span class="keyword"><ruby>不注意<rt>ふちゅうい</rt></ruby></span> – Kurang perhatian.</p>
+<p><span class="keyword"><ruby>経験不足<rt>けいけんぶそく</rt></ruby>・<ruby>知識不足<rt>ちしきぶそく</rt></ruby></span> – Kurang pengalaman &amp; pengetahuan.</p>
+<p><span class="keyword"><ruby>慣<rt>な</rt></ruby>れによる<ruby>手抜<rt>てぬ</rt></ruby>き</span> – Memotong jalur karena terbiasa.</p>
+<p><span class="keyword"><ruby>集団欠陥<rt>しゅうだんけっかん</rt></ruby></span> – Cacat kolektif / tekanan kelompok.</p>
+<p><span class="keyword"><ruby>近道行動<rt>ちかみちこうどう</rt></ruby>・<ruby>省略行動<rt>しょうりゃくこうどう</rt></ruby></span> – Memotong jalan / menghilangkan langkah.</p>
+<p><span class="keyword"><ruby>連絡不足<rt>れんらくぶそく</rt></ruby></span> – Kurang komunikasi.</p>
+<p><span class="keyword"><ruby>場面行動本能<rt>ばめんこうどうほんのう</rt></ruby></span> – Insting tindakan situasional.</p>
+<p><span class="keyword">パニック</span> – Panik.</p>
+<p><span class="keyword"><ruby>心身<rt>しんしん</rt></ruby>の<ruby>機能低下<rt>きのうていか</rt></ruby></span> – Penurunan fungsi fisik &amp; mental.</p>
+<p><span class="keyword"><ruby>疲労<rt>ひろう</rt></ruby></span> – Kelelahan.</p>
+</div>
+
+<h4><span class="h4-icon">📚</span>Kotoba Penting – ヒューマンエラー</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Kosakata</th><th>よみかた</th><th>Indonesia</th><th>Poin Penting (Jepang + Arti)</th></tr>
+<tr><td>ヒューマンエラー</td><td>ヒューマンエラー</td><td>Human error</td><td class="poin-cell"><div class="poin-merged"><ruby>人間<rt>にんげん</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby>で起こるミス<span class="id-text">Kesalahan yang disebabkan manusia.</span></div></td></tr>
+<tr><td><ruby>認知<rt>にんち</rt></ruby>ミス</td><td>にんちミス</td><td>Kesalahan kognisi</td><td class="poin-cell"><div class="poin-merged"><ruby>思<rt>おも</rt></ruby>い<ruby>込<rt>こ</rt></ruby>みが<ruby>原因<rt>げんいん</rt></ruby><span class="id-text">Disebabkan asumsi/anggapan.</span></div></td></tr>
+<tr><td><ruby>不注意<rt>ふちゅうい</rt></ruby></td><td>ふちゅうい</td><td>Kurang perhatian</td><td class="poin-cell"><div class="poin-merged"><ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>足<rt>た</rt></ruby>りない<span class="id-text">Kurangnya perhatian.</span></div></td></tr>
+<tr><td><ruby>注意<rt>ちゅうい</rt></ruby>や<ruby>意識<rt>いしき</rt></ruby>の<ruby>低下<rt>ていか</rt></ruby></td><td>ちゅういやいしきのていか</td><td>Penurunan perhatian &amp; kesadaran</td><td class="poin-cell"><div class="poin-merged"><ruby>単純作業<rt>たんじゅんさぎょう</rt></ruby>の<ruby>繰<rt>く</rt></ruby>り返しで起こる<span class="id-text">Terjadi saat pekerjaan sederhana berulang.</span></div></td></tr>
+<tr><td><ruby>経験不足<rt>けいけんぶそく</rt></ruby>・<ruby>知識不足<rt>ちしきぶそく</rt></ruby></td><td>けいけんぶそく・ちしきぶそく</td><td>Kurang pengalaman &amp; pengetahuan</td><td class="poin-cell"><div class="poin-merged"><ruby>工具<rt>こうぐ</rt></ruby>を<ruby>適切<rt>てきせつ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えない<span class="id-text">Tidak bisa menggunakan alat dengan tepat.</span></div></td></tr>
+<tr><td><ruby>慣<rt>な</rt></ruby>れによる<ruby>手抜<rt>てぬ</rt></ruby>き</td><td>なれによるてぬき</td><td>Memotong jalur karena terbiasa</td><td class="poin-cell"><div class="poin-merged"><ruby>手順<rt>てじゅん</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ばしてしまう<span class="id-text">Melewatkan prosedur.</span></div></td></tr>
+<tr><td><ruby>集団欠陥<rt>しゅうだんけっかん</rt></ruby></td><td>しゅうだんけっかん</td><td>Cacat kolektif</td><td class="poin-cell"><div class="poin-merged"><ruby>不安全行動<rt>ふあんぜんこうどう</rt></ruby>をとっても<ruby>仕方<rt>しかた</rt></ruby>がないという<ruby>雰囲気<rt>ふんいき</rt></ruby><span class="id-text">Suasana "tidak apa-apa melakukan tidak aman".</span></div></td></tr>
+<tr><td><ruby>近道行動<rt>ちかみちこうどう</rt></ruby>・<ruby>省略行動<rt>しょうりゃくこうどう</rt></ruby></td><td>ちかみちこうどう・しょうりゃくこうどう</td><td>Memotong jalan / menghilangkan langkah</td><td class="poin-cell"><div class="poin-merged"><ruby>効率的<rt>こうりつてき</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby>したい<ruby>気持<rt>きも</rt></ruby>ち<span class="id-text">Ingin bekerja efisien.</span></div></td></tr>
+<tr><td><ruby>連絡不足<rt>れんらくぶそく</rt></ruby></td><td>れんらくぶそく</td><td>Kurang komunikasi</td><td class="poin-cell"><div class="poin-merged"><ruby>指示内容<rt>しじないよう</rt></ruby>がはっきり<ruby>伝<rt>つた</rt></ruby>わらない<span class="id-text">Instruksi tidak tersampaikan jelas.</span></div></td></tr>
+<tr><td><ruby>場面行動本能<rt>ばめんこうどうほんのう</rt></ruby></td><td>ばめんこうどうほんのう</td><td>Insting tindakan situasional</td><td class="poin-cell"><div class="poin-merged"><ruby>思<rt>おも</rt></ruby>わずとってしまう<ruby>行動<rt>こうどう</rt></ruby><span class="id-text">Tindakan spontan tanpa sadar.</span></div></td></tr>
+<tr><td>パニック</td><td>パニック</td><td>Panik</td><td class="poin-cell"><div class="poin-merged"><ruby>急<rt>きゅう</rt></ruby>に<ruby>驚<rt>おどろ</rt></ruby>いたり<ruby>慌<rt>あわ</rt></ruby>てる<span class="id-text">Terkejut atau panik tiba-tiba.</span></div></td></tr>
+<tr><td><ruby>心身<rt>しんしん</rt></ruby>の<ruby>機能低下<rt>きのうていか</rt></ruby></td><td>しんしんのきのうていか</td><td>Penurunan fungsi fisik &amp; mental</td><td class="poin-cell"><div class="poin-merged"><ruby>加齢<rt>かれい</rt></ruby>による<ruby>足腰<rt>あしこし</rt></ruby>や<ruby>視力<rt>しりょく</rt></ruby>の<ruby>低下<rt>ていか</rt></ruby><span class="id-text">Penurunan kaki/pinggang dan penglihatan karena penuaan.</span></div></td></tr>
+<tr><td><ruby>疲労<rt>ひろう</rt></ruby></td><td>ひろう</td><td>Kelelahan</td><td class="poin-cell"><div class="poin-merged"><ruby>疲労<rt>ひろう</rt></ruby>がたまり<ruby>注意力<rt>ちゅういりょく</rt></ruby>が<ruby>低下<rt>ていか</rt></ruby><span class="id-text">Kelelahan menumpuk, perhatian menurun.</span></div></td></tr>
+</table>
+</div>
+</div>
+
+<!-- ==================== RINGKASAN ==================== -->
+<h2><span class="h2-icon">📝</span><span class="h2-text">RINGKASAN MATERI – BAB 7</span></h2>
+
+<div class="section-box">
+<div class="table-wrap">
+<table>
+<tr><th>Topik</th><th>Poin Utama</th><th>Kata Kunci</th></tr>
+<tr><td><ruby>三大災害<rt>さんだいさいがい</rt></ruby></td><td><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>, <ruby>建設機械<rt>けんせつきかい</rt></ruby>・クレーン, <ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby> → 4～7<ruby>割<rt>わり</rt></ruby></td><td>さんだいさいがい, ついらく, ほうかい</td></tr>
+<tr><td><ruby>事故<rt>じこ</rt></ruby>の<ruby>型<rt>かた</rt></ruby></td><td><ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>, <ruby>転倒<rt>てんとう</rt></ruby>, <ruby>激突<rt>げきとつ</rt></ruby>, <ruby>飛来<rt>ひらい</rt></ruby>・<ruby>落下<rt>らっか</rt></ruby>, <ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby>, はさまれ・<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>まれ, <ruby>感電<rt>かんでん</rt></ruby>, おぼれ</td><td>ついらく, てんとう, げきとつ, ひらい, ほうかい, かんでん</td></tr>
+<tr><td><ruby>安全施工<rt>あんぜんせこう</rt></ruby>サイクル</td><td>5<ruby>狙<rt>ねら</rt></ruby>い (a–e) + 8ステップ (①–⑧)</td><td>いったいか, えんかつか, しゅうかんか, さきどり, しゅうち</td></tr>
+<tr><td><ruby>新入者安全衛生教育<rt>しんにゅうしゃあんぜんえいせいきょういく</rt></ruby></td><td>8<ruby>項目<rt>こうもく</rt></ruby>: <ruby>危険性<rt>きけんせい</rt></ruby>, <ruby>保護具<rt>ほごぐ</rt></ruby>, <ruby>手順<rt>てじゅん</rt></ruby>, <ruby>点検<rt>てんけん</rt></ruby>, <ruby>疾病<rt>しっぺい</rt></ruby>, <ruby>整理整頓<rt>せいりせいとん</rt></ruby>, <ruby>応急措置<rt>おうきゅうそち</rt></ruby>, その<ruby>他<rt>た</rt></ruby></td><td>きけんせい, ほごぐ, てじゅん, てんけん, おうきゅうそち</td></tr>
+<tr><td><ruby>新規入場者教育<rt>しんきにゅうじょうしゃきょういく</rt></ruby></td><td>8<ruby>項目<rt>こうもく</rt></ruby>: <ruby>混在<rt>こんざい</rt></ruby>, <ruby>危険有害箇所<rt>きけんゆうがいかしょ</rt></ruby>, <ruby>連絡調整<rt>れんらくちょうせい</rt></ruby>, <ruby>避難<rt>ひなん</rt></ruby>, <ruby>指揮命令<rt>しきめいれい</rt></ruby>, <ruby>作業内容<rt>さぎょうないよう</rt></ruby>, <ruby>規程<rt>きてい</rt></ruby>, <ruby>基本方針<rt>きほんほうしん</rt></ruby></td><td>しんきにゅうじょうしゃ, こんざい, ひなん, しきめいれい</td></tr>
+<tr><td><ruby>安全装備<rt>あんぜんそうび</rt></ruby></td><td><ruby>基本<rt>きほん</rt></ruby>4<ruby>点<rt>てん</rt></ruby>: フルハーネス (5m<ruby>超<rt>こ</rt></ruby>), ヘルメット, フック, <ruby>安全靴<rt>あんぜんぐつ</rt></ruby> + <ruby>保護<rt>ほご</rt></ruby>メガネ, <ruby>保護<rt>ほご</rt></ruby>マスク, <ruby>手袋<rt>てぶくろ</rt></ruby> (NG for <ruby>回転刃物<rt>かいてんはもの</rt></ruby>), シールド<ruby>面付<rt>めんつ</rt></ruby>きヘルメット</td><td>フルハーネス, ヘルメット, フック, あんぜんぐつ</td></tr>
+<tr><td><ruby>熱中症対策<rt>ねっちゅうしょうたいさく</rt></ruby></td><td><ruby>真夏日<rt>まなつび</rt></ruby>, <ruby>猛暑日<rt>もうしょび</rt></ruby>, <ruby>水分<rt>すいぶん</rt></ruby>・<ruby>塩分<rt>えんぶん</rt></ruby><ruby>補給<rt>ほきゅう</rt></ruby>, <ruby>通気性<rt>つうきせい</rt></ruby>, <ruby>休憩<rt>きゅうけい</rt></ruby></td><td>ねっちゅうしょう, まなつび, もうしょび, すいぶん, えんぶん</td></tr>
+<tr><td><ruby>緑十字<rt>みどりじゅうじ</rt></ruby></td><td><ruby>安全<rt>あんぜん</rt></ruby>・<ruby>衛生<rt>えいせい</rt></ruby>のシンボル, <ruby>安全第一<rt>あんぜんだいいち</rt></ruby>, <ruby>救急箱<rt>きゅうきゅうばこ</rt></ruby>, <ruby>安全衛生旗<rt>あんぜんえいせいき</rt></ruby></td><td>みどりじゅうじ, あんぜんだいいち, きゅうきゅうばこ</td></tr>
+<tr><td>ヒューマンエラー</td><td>12<ruby>種類<rt>しゅるい</rt></ruby>: <ruby>認知<rt>にんち</rt></ruby>, <ruby>不注意<rt>ふちゅうい</rt></ruby>, <ruby>意識低下<rt>いしきていか</rt></ruby>, <ruby>経験不足<rt>けいけんぶそく</rt></ruby>, <ruby>慣<rt>な</rt></ruby>れ, <ruby>集団欠陥<rt>しゅうだんけっかん</rt></ruby>, <ruby>省略<rt>しょうりゃく</rt></ruby>, <ruby>連絡不足<rt>れんらくぶそく</rt></ruby>, <ruby>場面行動<rt>ばめんこうどう</rt></ruby>, パニック, <ruby>心身低下<rt>しんしんていか</rt></ruby>, <ruby>疲労<rt>ひろう</rt></ruby></td><td>にんちミス, ふちゅうい, けいけんぶそく, ひろう</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ==================== TIPS UJIAN ==================== -->
+<h2><span class="h2-icon">📌</span><span class="h2-text">TIPS MENGHADAPI UJIAN SSW KENSETSU</span></h2>
+
+<div class="section-box">
+<ul>
+<li><b><ruby>三大災害<rt>さんだいさいがい</rt></ruby> (3 bencana besar):</b> <ruby>墜落<rt>ついらく</rt></ruby>・<ruby>転落<rt>てんらく</rt></ruby>, <ruby>建設機械<rt>けんせつきかい</rt></ruby>・クレーンなど<ruby>災害<rt>さいがい</rt></ruby>, <ruby>崩壊<rt>ほうかい</rt></ruby>・<ruby>倒壊<rt>とうかい</rt></ruby><ruby>災害<rt>さいがい</rt></ruby> – <b>wajib hafal!</b></li>
+<li><b><ruby>安全施工<rt>あんぜんせこう</rt></ruby>サイクル:</b> 5 tujuan (a–e) dan 8 langkah (①–⑧).</li>
+<li><b>フルハーネス<ruby>型<rt>がた</rt></ruby><ruby>墜落制止用器具<rt>ついらくせいしようきぐ</rt></ruby>:</b> wajib di atas <b>5m</b> (konstruksi) / <b>6.75m</b> (umum).</li>
+<li><b><ruby>基本装備<rt>きほんそうび</rt></ruby> 4<ruby>点<rt>てん</rt></ruby>:</b> フルハーネス, ヘルメット, フック, <ruby>安全靴<rt>あんぜんぐつ</rt></ruby>.</li>
+<li><b><ruby>手袋<rt>てぶくろ</rt></ruby> (sarung tangan):</b> <b>JANGAN</b> digunakan saat menggunakan alat potong berputar (<ruby>丸<rt>まる</rt></ruby>のこ, ボール<ruby>盤<rt>ばん</rt></ruby>, dll.).</li>
+<li><b><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby> (heatstroke):</b> <ruby>真夏日<rt>まなつび</rt></ruby> (≥30°C), <ruby>猛暑日<rt>もうしょび</rt></ruby> (≥35°C), <ruby>水分<rt>すいぶん</rt></ruby>・<ruby>塩分<rt>えんぶん</rt></ruby><ruby>補給<rt>ほきゅう</rt></ruby>.</li>
+<li><b><ruby>緑十字<rt>みどりじゅうじ</rt></ruby> (Salib Hijau):</b> simbol keselamatan &amp; kesehatan, ada di helm, kotak P3K, bendera.</li>
+<li><b>ヒューマンエラー 12<ruby>種類<rt>しゅるい</rt></ruby>:</b> <ruby>認知<rt>にんち</rt></ruby>ミス, <ruby>不注意<rt>ふちゅうい</rt></ruby>, <ruby>注意<rt>ちゅうい</rt></ruby>/<ruby>意識低下<rt>いしきていか</rt></ruby>, <ruby>経験<rt>けいけん</rt></ruby>/<ruby>知識不足<rt>ちしきぶそく</rt></ruby>, <ruby>慣<rt>な</rt></ruby>れ<ruby>手抜<rt>てぬ</rt></ruby>き, <ruby>集団欠陥<rt>しゅうだんけっかん</rt></ruby>, <ruby>近道<rt>ちかみち</rt></ruby>/<ruby>省略<rt>しょうりゃく</rt></ruby>, <ruby>連絡不足<rt>れんらくぶそく</rt></ruby>, <ruby>場面行動本能<rt>ばめんこうどうほんのう</rt></ruby>, パニック, <ruby>心身機能低下<rt>しんしんきのうていか</rt></ruby>, <ruby>疲労<rt>ひろう</rt></ruby>.</li>
+<li><b><ruby>新規入場者教育<rt>しんきにゅうじょうしゃきょういく</rt></ruby> &amp; <ruby>新入者安全衛生教育<rt>しんにゅうしゃあんぜんえいせいきょういく</rt></ruby>:</b> masing-masing 8 item.</li>
+</ul>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+    <p style="font-weight:700;color:var(--text);font-size:11pt;letter-spacing:1px;margin:0 0 6px;">
+        ⚡ REY KENSETSU – LIFELINE ⚡
+    </p>
+    <p style="font-size:10pt;color:var(--text);margin:0 0 4px;">
+        Disusun khusus oleh <b>Rey</b> untuk pendalaman materi <b>SSW Kensetsu Bab 7</b><br>
+        Referensi belajar mandiri – fokus pada keselamatan konstruksi Jepang
+    </p>
+    <p style="font-size:10pt;color:var(--h4-color);margin:0 0 4px;">
+        📱 Ikuti kami di Instagram: 
+        <a href="https://instagram.com/san.aelah" target="_blank" rel="noopener noreferrer" style="color:var(--h4-color);text-decoration:none;font-weight:700;">
+            <b>@san.aelah</b>
+        </a>
+    </p>
+    <p style="font-size:9pt;color:var(--text-secondary);margin:5px 0 0;">
+        <ruby>安全第一<rt>あんぜんだいいち</rt></ruby>！ (Utamakan Keselamatan!) 🦺
+    </p>
+</div>
+
+</div><!-- /.container -->
+
+<script>
+(function(){
+    var toggle=document.getElementById('themeToggle');
+    var icon=document.getElementById('themeIcon');
+    var root=document.documentElement;
+    function applyTheme(theme){
+        if(theme==='dark'){
+            root.setAttribute('data-theme','dark');
+            icon.textContent='☀️';
+            var meta=document.querySelector('meta[name="theme-color"]');
+            if(meta)meta.setAttribute('content','#0b1220');
+        }else{
+            root.removeAttribute('data-theme');
+            icon.textContent='🌙';
+            var meta2=document.querySelector('meta[name="theme-color"]');
+            if(meta2)meta2.setAttribute('content','#0f172a');
+        }
+    }
+    var currentTheme=root.getAttribute('data-theme')==='dark'?'dark':'light';
+    applyTheme(currentTheme);
+    toggle.addEventListener('click',function(){
+        var isDark=root.getAttribute('data-theme')==='dark';
+        var newTheme=isDark?'light':'dark';
+        applyTheme(newTheme);
+        try{localStorage.setItem('ssw-theme-bab7',newTheme);}catch(e){}
+    });
+})();
+
+(function(){
+    document.querySelectorAll('.trans-toggle').forEach(function(btn){
+        btn.addEventListener('click',function(){
+            var panel=btn.nextElementSibling;
+            if(!panel||!panel.classList.contains('trans-panel'))return;
+            var isOpen=panel.classList.contains('open');
+            if(isOpen){
+                panel.classList.remove('open');
+                btn.classList.remove('open');
+                btn.querySelector('.t-label').textContent='Lihat Arti (インドネシア語訳)';
+                btn.querySelector('.t-icon').textContent='🇮🇩';
+            }else{
+                panel.classList.add('open');
+                btn.classList.add('open');
+                btn.querySelector('.t-label').textContent='Tutup Arti (閉じる)';
+                btn.querySelector('.t-icon').textContent='📖';
+            }
+        });
+    });
+})();
+
+(function(){
+    function wrapTables(){
+        document.querySelectorAll('table').forEach(function(t){
+            if(!t.parentElement.classList.contains('table-wrap')){
+                var wrap=document.createElement('div');
+                wrap.className='table-wrap';
+                t.parentNode.insertBefore(wrap,t);
+                wrap.appendChild(t);
+            }
+        });
+    }
+    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',wrapTables);}else{wrapTables();}
+})();
+
+(function(){
+    function buildTOC(){
+        var tocList=document.getElementById('tocList');
+        if(!tocList)return;
+        var headings=document.querySelectorAll('h2,h3');
+        headings.forEach(function(h,i){
+            var id='section-'+i;
+            h.id=id;
+            var icon=h.querySelector('.h2-icon,.h3-icon');
+            var iconText=icon?icon.textContent:'📄';
+            var text=h.querySelector('.h2-text')?h.querySelector('.h2-text').textContent.trim().replace(/\s+/g,' '):h.textContent.trim().replace(/\s+/g,' ');
+            if(text.length>50)text=text.substring(0,50)+'…';
+            var li=document.createElement('li');
+            var a=document.createElement('a');
+            a.href='#'+id;
+            a.innerHTML='<span class="toc-icon">'+iconText+'</span>'+text;
+            if(h.tagName==='H3'){a.style.paddingLeft='26px';a.style.fontSize='9.5pt';}
+            a.addEventListener('click',function(){document.getElementById('tocPanel').classList.remove('open');});
+            li.appendChild(a);
+            tocList.appendChild(li);
+        });
+    }
+    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',buildTOC);}else{buildTOC();}
+})();
+
+(function(){
+    var tocToggle=document.getElementById('tocToggle');
+    var tocPanel=document.getElementById('tocPanel');
+    if(tocToggle&&tocPanel){
+        tocToggle.addEventListener('click',function(e){
+            e.stopPropagation();
+            tocPanel.classList.toggle('open');
+        });
+        document.addEventListener('click',function(e){
+            if(!tocPanel.contains(e.target)&&e.target!==tocToggle){tocPanel.classList.remove('open');}
+        });
+    }
+})();
+
+(function(){
+    var backTop=document.getElementById('backTop');
+    if(!backTop)return;
+    window.addEventListener('scroll',function(){
+        if(window.scrollY>400){backTop.classList.add('visible');}
+        else{backTop.classList.remove('visible');}
+    });
+    backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+
+(function(){
+    var bar=document.getElementById('progressBar');
+    if(!bar)return;
+    function updateProgress(){
+        var scrollTop=window.scrollY;
+        var docHeight=document.documentElement.scrollHeight-window.innerHeight;
+        var progress=docHeight>0?(scrollTop/docHeight)*100:0;
+        bar.style.width=progress+'%';
+    }
+    window.addEventListener('scroll',updateProgress,{passive:true});
+    window.addEventListener('resize',updateProgress);
+    updateProgress();
+})();
+
+(function(){
+    document.querySelectorAll('.slider-nav button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+            var sliderId=btn.getAttribute('data-slider');
+            var dir=parseInt(btn.getAttribute('data-dir'),10);
+            var track=document.getElementById(sliderId);
+            if(!track)return;
+            var card=track.querySelector('.slider-card');
+            if(!card)return;
+            var cardWidth=card.offsetWidth+14;
+            track.scrollBy({left:dir*cardWidth,behavior:'smooth'});
+        });
+    });
+})();
+</script>
+</body>
+</html>
