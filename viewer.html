@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal — SSW Portal</title>
+<style>
+  body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0a0f1c; }
+  iframe { width: 100%; height: 100%; border: none; }
+  .logout-btn {
+    position: fixed; bottom: 20px; left: 20px; z-index: 99999;
+    background: #ef4444; color: #fff; border: none;
+    padding: 12px 22px; border-radius: 30px;
+    font-weight: 700; cursor: pointer; box-shadow: 0 4px 16px rgba(239,68,68,0.5);
+    font-family: system-ui, sans-serif; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div id="loading" style="color:#fff;text-align:center;padding-top:40vh;font-family:sans-serif">⏳ Memverifikasi akses...</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script>
+(async () => {
+  // Ambil parameter dari URL (misal: ?file=latsol-lifeline-1.pdf&target=latsol-lifeline)
+  const urlParams = new URLSearchParams(window.location.search);
+  const file = urlParams.get('file');
+  const target = urlParams.get('target');
+
+  if (!file || !target) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  // Cek izin akses di localStorage
+  const unlocked = JSON.parse(localStorage.getItem('unlocked_pakets') || '[]');
+  let isAllowed = false;
+
+  if (target === 'latsol-lifeline' && (unlocked.includes('paket-latsol-lifeline') || unlocked.includes('paket-full-lifeline'))) isAllowed = true;
+  if (target === 'latsol-kenchiku' && (unlocked.includes('paket-latsol-kenchiku') || unlocked.includes('paket-full-kenchiku'))) isAllowed = true;
+
+  if (!isAllowed) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  // Verifikasi kecocokan device dengan Firebase
+  try {
+    if (!auth.currentUser) await auth.signInAnonymously();
+    const uid = auth.currentUser.uid;
+    const activeCodes = JSON.parse(localStorage.getItem('active_codes') || '[]');
+    
+    // Cari kode yang cocok
+    const matched = activeCodes.find(c => 
+      (target === 'latsol-lifeline' && (c.paket === 'paket-latsol-lifeline' || c.paket === 'paket-full-lifeline')) ||
+      (target === 'latsol-kenchiku' && (c.paket === 'paket-latsol-kenchiku' || c.paket === 'paket-full-kenchiku'))
+    );
+
+    if (!matched) { window.location.href = 'index.html'; return; }
+
+    const hash = await hashCode(matched.code);
+    const doc = await db.collection('codes').doc(hash).get();
+
+    if (!doc.exists || doc.data().sessionId !== uid) {
+      window.location.href = 'index.html';
+      return;
+    }
+
+    // Lolos verifikasi, tampilkan PDF
+    document.getElementById('loading').style.display = 'none';
+    const iframe = document.createElement('iframe');
+    iframe.src = file;
+    document.body.appendChild(iframe);
+
+    // Tombol Logout
+    const btn = document.createElement('button');
+    btn.className = 'logout-btn';
+    btn.textContent = '🚪 Logout';
+    btn.onclick = async () => {
+      if (!confirm('Logout sekarang? Kode akan dilepas.')) return;
+      try { await db.collection('codes').doc(hash).update({ sessionId: null }); } catch(e) {}
+      localStorage.removeItem('active_codes');
+      localStorage.removeItem('unlocked_pakets');
+      window.location.href = 'index.html';
+    };
+    document.body.appendChild(btn);
+
+  } catch (e) {
+    window.location.href = 'index.html';
+  }
+})();
+</script>
+</body>
+</html>
