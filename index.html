@@ -44,7 +44,15 @@
   .section-head.pdfs .section-count{background:linear-gradient(135deg,var(--teal),#06b6d4)}
 
   /* Grid */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    /* Cari kode .grid yang lama, lalu ganti dengan ini */
+  .grid {
+    display: grid;
+    /* Menggunakan auto-fit dan max 320px agar tidak melar */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
+    gap: 20px;
+    justify-content: center; /* <--- INI KUNCI AGAR KE TENGAH */
+    margin: 0 auto;
+  }
 
   /* Cards */
   .card{background:linear-gradient(145deg,rgba(30,41,59,.8),rgba(15,23,42,.9));border:1px solid var(--border);border-radius:18px;padding:24px;position:relative;overflow:hidden;transition:.3s ease;display:flex;flex-direction:column;gap:12px}
