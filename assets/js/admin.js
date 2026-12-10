@@ -1,4 +1,3 @@
-// ============ ADMIN PANEL LOGIC ============
 function generateCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const bytes = new Uint8Array(12);
@@ -11,22 +10,22 @@ function generateCode() {
   return out;
 }
 
-async function login() {
+function login() {
   const email = document.getElementById('adminEmail').value.trim();
   const pw = document.getElementById('adminPass').value;
-  try {
-    await auth.signInWithEmailAndPassword(email, pw);
-  } catch (e) {
-    document.getElementById('loginError').textContent = '❌ ' + e.message;
-  }
+  // Menggunakan firebase.auth() langsung, bukan variabel 'auth'
+  firebase.auth().signInWithEmailAndPassword(email, pw)
+    .catch(e => {
+      document.getElementById('loginError').textContent = '❌ ' + e.message;
+    });
 }
 
-async function logoutAdmin() {
-  await auth.signOut();
-  location.reload();
+function logoutAdmin() {
+  firebase.auth().signOut().then(() => location.reload());
 }
 
-auth.onAuthStateChanged(user => {
+// Pantau status login
+firebase.auth().onAuthStateChanged(user => {
   if (user && user.email) {
     document.getElementById('loginView').style.display = 'none';
     document.getElementById('panelView').style.display = 'block';
@@ -44,16 +43,12 @@ async function createCodes() {
   const qty = parseInt(document.getElementById('genQty').value) || 1;
   const output = document.getElementById('genOutput');
   
-  if (qty > 50) {
-    alert("Maksimal 50 kode sekali generate ya!");
-    return;
-  }
-
+  if (qty > 50) { alert("Maksimal 50 kode sekali generate ya!"); return; }
   output.innerHTML = '<p>⏳ Generating...</p>';
 
   try {
     const generated = [];
-    // Gunakan Firestore Batch (Kirim sekaligus dalam 1 request)
+    const db = firebase.firestore(); // Panggil langsung
     const batch = db.batch(); 
 
     for (let i = 0; i < qty; i++) {
@@ -63,36 +58,25 @@ async function createCodes() {
       const docRef1 = db.collection('codes').doc(hash);
       const docRef2 = db.collection('codes_admin').doc(hash);
 
-      // Masukkan ke antrean batch, bukan ditembak langsung
-      batch.set(docRef1, {
-        type, bab, sessionId: null,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-      
-      batch.set(docRef2, {
-        code, type, bab,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      batch.set(docRef1, { type, bab, sessionId: null, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      batch.set(docRef2, { code, type, bab, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
       
       generated.push({ code, type, bab });
     }
 
-    // Tembak semuanya sekaligus!
     await batch.commit();
 
     output.innerHTML = `
       <div class="success-box">
         <h4>✅ ${qty} kode berhasil dibuat!</h4>
-        <p style="color:#991b1b;font-weight:700">⚠️ SIMPAN KODE DI BAWAH. Kode hanya bisa dilihat dari halaman ini.</p>
+        <p style="color:#991b1b;font-weight:700">⚠️ SIMPAN KODE DI BAWAH.</p>
         <ul class="code-list">
           ${generated.map(g => `<li><code>${g.code}</code> <span class="tag">${g.type}/bab${g.bab}</span></li>`).join('')}
         </ul>
         <button class="btn" onclick="copyAll()">📋 Copy Semua</button>
       </div>`;
-      
     window._lastGenerated = generated.map(g => g.code).join('\n');
-    loadCodes(); // Refresh tabel di bawah
-
+    loadCodes();
   } catch (error) {
     output.innerHTML = `<p style="color:#ef4444;font-weight:700">❌ Gagal Generate: ${error.message}</p>`;
     console.error(error);
@@ -108,10 +92,10 @@ async function loadCodes() {
   const list = document.getElementById('codesList');
   list.innerHTML = '<p>⏳ Memuat...</p>';
   try {
+    const db = firebase.firestore();
     const snap = await db.collection('codes_admin').orderBy('createdAt', 'desc').limit(200).get();
     if (snap.empty) { list.innerHTML = '<p>Belum ada kode.</p>'; return; }
 
-    // Ambil status sessionId dari collection codes
     const statusMap = {};
     const codesSnap = await db.collection('codes').get();
     codesSnap.forEach(d => { statusMap[d.id] = d.data().sessionId; });
@@ -142,12 +126,13 @@ function copyCode(c) { navigator.clipboard.writeText(c); alert('✅ ' + c); }
 
 async function unlock(hash) {
   if (!confirm('Unlock kode ini? Device lama akan logout otomatis.')) return;
-  await db.collection('codes').doc(hash).update({ sessionId: null });
+  await firebase.firestore().collection('codes').doc(hash).update({ sessionId: null });
   loadCodes();
 }
 
 async function deleteCode(hash) {
   if (!confirm('Hapus kode ini permanen?')) return;
+  const db = firebase.firestore();
   await db.collection('codes').doc(hash).delete();
   await db.collection('codes_admin').doc(hash).delete();
   loadCodes();
