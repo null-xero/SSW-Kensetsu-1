@@ -54,6 +54,18 @@
     <button class="btn red" style="margin-bottom:20px" onclick="logoutAdmin()">🚪 Logout Admin</button>
 
     <div class="panel">
+             <div class="field">
+          <label>Jumlah</label>
+          <input type="number" id="genQty" value="1" min="1" max="50">
+        </div>
+        <!-- TAMBAHKAN BAGIAN INI -->
+        <div class="field">
+          <label>Nama Pemilik Kode (Opsional)</label>
+          <input type="text" id="genName" placeholder="Misal: Budi Santoso">
+        </div>
+        <!-- SAMPAI SINI -->
+      </div>
+      <button class="btn" onclick="createCodes()">✨ Generate</button>
       <h3>➕ Generate Kode Baru</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
         <div class="field">
