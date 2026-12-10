@@ -15,9 +15,9 @@
   .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#94a3b8}
   input,select{width:100%;padding:10px 14px;background:#0a0f1c;border:1px solid #1e293b;border-radius:8px;color:#f1f5f9;font-family:inherit;font-size:14px;outline:none}
   input:focus,select:focus{border-color:#3b82f6}
-  .btn{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border:none;padding:12px 22px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+  .btn{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border:none;padding:12px 22px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s; margin-top: 10px;}
   .btn:hover{transform:scale(1.02)}
-  .btn.red{background:#ef4444}
+  .btn.red{background:#ef4444; margin-top: 0;}
   .success-box{background:rgba(22,163,74,.15);border:1px solid #16a34a;padding:16px;border-radius:10px;margin-top:16px}
   .code-list{list-style:none;margin:12px 0;max-height:300px;overflow-y:auto}
   .code-list li{padding:8px 12px;background:#0a0f1c;margin-bottom:6px;border-radius:6px;font-family:monospace;display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -49,30 +49,22 @@
     </div>
   </div>
 
-  <!-- PANEL -->
+  <!-- PANEL ADMIN -->
   <div id="panelView" style="display:none">
     <button class="btn red" style="margin-bottom:20px" onclick="logoutAdmin()">🚪 Logout Admin</button>
 
+    <!-- BOX GENERATE -->
     <div class="panel">
-             <div class="field">
-          <label>Jumlah</label>
-          <input type="number" id="genQty" value="1" min="1" max="50">
-        </div>
-        <!-- TAMBAHKAN BAGIAN INI -->
-        <div class="field">
-          <label>Nama Pemilik Kode (Opsional)</label>
-          <input type="text" id="genName" placeholder="Misal: Budi Santoso">
-        </div>
-        <!-- SAMPAI SINI -->
-      </div>
-      <button class="btn" onclick="createCodes()">✨ Generate</button>
       <h3>➕ Generate Kode Baru</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+      
+      <!-- Grid Input yang Rapi -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
         <div class="field">
-          <label>Tipe</label>
+          <label>Tipe Modul</label>
           <select id="genType">
             <option value="lifeline">Lifeline</option>
             <option value="kenchiku">Kenchiku</option>
+            <option value="latihan">Latihan Soal (Gemini)</option>
           </select>
         </div>
         <div class="field">
@@ -86,16 +78,22 @@
           </select>
         </div>
         <div class="field">
-          <label>Jumlah</label>
+          <label>Jumlah Kode</label>
           <input type="number" id="genQty" value="1" min="1" max="50">
         </div>
+        <div class="field">
+          <label>Nama Pemilik (Opsional)</label>
+          <input type="text" id="genName" placeholder="Misal: Budi Santoso">
+        </div>
       </div>
-      <button class="btn" onclick="createCodes()">✨ Generate</button>
+      
+      <button class="btn" onclick="createCodes()">✨ Generate Kode</button>
       <div id="genOutput"></div>
     </div>
 
+    <!-- BOX DAFTAR KODE -->
     <div class="panel">
-      <h3>📋 Semua Kode</h3>
+      <h3>📋 Daftar Semua Kode</h3>
       <div id="codesList">⏳ Memuat...</div>
     </div>
   </div>
@@ -104,8 +102,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-<!-- PERHATIKAN TAMBAHAN ?v=2 DI BAWAH INI -->
-<script src="assets/js/firebase-config.js?v=2"></script>
-<script src="assets/js/admin.js?v=2"></script>
+<script src="assets/js/firebase-config.js?v=3"></script>
+<script src="assets/js/admin.js?v=3"></script>
 </body>
 </html>
