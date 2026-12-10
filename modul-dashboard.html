@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Modul — SSW Portal</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#050816;color:#f1f5f9;min-height:100vh;padding:40px 20px}
+  .container{max-width:1000px;margin:0 auto}
+  
+  .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;flex-wrap:wrap;gap:20px;border-bottom:1px solid #1e293b;padding-bottom:20px}
+  h1{font-size:28px;font-weight:900;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .btn-logout{background:#ef4444;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;transition:.2s}
+  .btn-logout:hover{transform:scale(1.05);background:#dc2626}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+  .bab-card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:24px;text-align:center;text-decoration:none;color:#fff;transition:.3s;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .bab-card:hover{transform:translateY(-5px);border-color:#3b82f6;box-shadow:0 10px 20px rgba(59,130,246,0.15)}
+  .bab-emoji{font-size:32px}
+  .bab-title{font-size:16px;font-weight:800}
+  .bab-sub{font-size:12px;color:#94a3b8}
+  
+  #loading{text-align:center;padding:50px;font-size:18px;color:#94a3b8;display:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div id="loading">⏳ Memverifikasi Akses...</div>
+
+  <div id="content" style="display:none">
+    <div class="header">
+      <h1 id="modulTitle">Modul</h1>
+      <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+    </div>
+    
+    <div class="grid" id="babGrid">
+      <!-- Kartu Bab akan di-generate oleh JS -->
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script>
+(async () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const type = urlParams.get('type'); // 'lifeline' atau 'kenchiku'
+
+  if (!type || (type !== 'lifeline' && type !== 'kenchiku')) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  // 1. Cek Izin di LocalStorage
+  const unlocked = JSON.parse(localStorage.getItem('unlocked_pakets') || '[]');
+  let isAllowed = false;
+  if (type === 'lifeline' && (unlocked.includes('paket-modul-lifeline') || unlocked.includes('paket-full-lifeline'))) isAllowed = true;
+  if (type === 'kenchiku' && (unlocked.includes('paket-modul-kenchiku') || unlocked.includes('paket-full-kenchiku'))) isAllowed = true;
+
+  if (!isAllowed) { window.location.href = 'index.html'; return; }
+
+  // 2. Validasi Device ke Firebase
+  try {
+    if (!auth.currentUser) await auth.signInAnonymously();
+    const uid = auth.currentUser.uid;
+    const activeCodes = JSON.parse(localStorage.getItem('active_codes') || '[]');
+    
+    const matched = activeCodes.find(c => 
+      (type === 'lifeline' && (c.paket === 'paket-modul-lifeline' || c.paket === 'paket-full-lifeline')) ||
+      (type === 'kenchiku' && (c.paket === 'paket-modul-kenchiku' || c.paket === 'paket-full-kenchiku'))
+    );
+
+    if (!matched) { window.location.href = 'index.html'; return; }
+
+    const hash = await hashCode(matched.code);
+    const doc = await db.collection('codes').doc(hash).get();
+
+    if (!doc.exists || doc.data().sessionId !== uid) {
+      window.location.href = 'index.html';
+      return;
+    }
+
+    // 3. Tampilkan Dashboard
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+    
+    const titleEl = document.getElementById('modulTitle');
+    titleEl.textContent = type === 'lifeline' ? '🏗️ Modul Lifeline' : '🏢 Modul Kenchiku';
+    
+    // Buat tombol Bab 1 - 7
+    let gridHtml = '';
+    for (let i = 1; i <= 7; i++) {
+      gridHtml += `
+        <a href="${type}-bab${i}.html" class="bab-card">
+          <div class="bab-emoji">📖</div>
+          <div class="bab-title">Bab ${i}</div>
+          <div class="bab-sub">Klik untuk membuka materi</div>
+        </a>
+      `;
+    }
+    document.getElementById('babGrid').innerHTML = gridHtml;
+
+  } catch (e) {
+    window.location.href = 'index.html';
+  }
+})();
+
+async function logout() {
+  if (!confirm('Logout sekarang? Kode akan dilepas & bisa dipakai di device lain.')) return;
+  
+  try {
+    const activeCodes = JSON.parse(localStorage.getItem('active_codes') || '[]');
+    for (const item of activeCodes) {
+      const hash = await hashCode(item.code);
+      await db.collection('codes').doc(hash).update({ sessionId: null });
+    }
+  } catch(e) {}
+  
+  localStorage.removeItem('active_codes');
+  localStorage.removeItem('unlocked_pakets');
+  window.location.href = 'index.html';
+}
+</script>
+</body>
+</html>
