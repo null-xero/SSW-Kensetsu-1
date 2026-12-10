@@ -76,30 +76,3 @@ function injectLogoutButton(matched) {
   document.body.appendChild(btn);
 }
 
-/*function injectLogoutButton(matched) {
-  const btn = document.createElement('button');
-  btn.textContent = '🚪 Logout';
-  btn.style.cssText = `
-    position:fixed; bottom:20px; left:20px; z-index:99999;
-    background:#ef4444; color:#fff; border:none;
-    padding:12px 22px; border-radius:30px;
-    font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(239,68,68,0.5);
-    font-family:system-ui,sans-serif; font-size:14px;
-  `;
-  btn.onclick = async () => {
-    if (!confirm('Logout sekarang? Kode akan dilepas & bisa dipakai di device lain.')) return;
-    try {
-      const hash = await hashCode(matched.code);
-      await db.collection('codes').doc(hash).update({ sessionId: null });
-    } catch(e) {}
-    
-    // Hapus dari localStorage
-    const active = JSON.parse(localStorage.getItem('active_codes') || '[]');
-    localStorage.setItem('active_codes', JSON.stringify(active.filter(c => c.code !== matched.code)));
-    
-    // Bersihkan paket yang terbuka (sederhananya hapus semua)
-    localStorage.removeItem('unlocked_pakets');
-    location.href = 'index.html';
-  };
-  document.body.appendChild(btn);
-}*/
