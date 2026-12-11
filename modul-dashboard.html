@@ -33,12 +33,13 @@
     <div class="header">
   <h1 id="modulTitle">Modul</h1>
   
-  <!-- KODE BARU MULAI DARI SINI -->
+  <!-- KODE BARU MULAI DI SINI -->
   <div style="display: flex; gap: 10px;">
-    <button id="installBtn" style="display:none; background:#22c55e; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer; transition:.2s;">📲 Install App</button>
+    <button id="installBtn" style="display:none; background:#22c55e; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer;">📲 Install App</button>
+    <button id="manualInstallBtn" onclick="showInstallGuide()" style="background:#f59e0b; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer;">📲 Cara Install</button>
     <button class="btn-logout" onclick="logout()">🚪 Logout</button>
   </div>
-  <!-- SAMPAI SINI -->
+  <!-- KODE BARU SELESAI -->
   
 </div>
     
@@ -135,22 +136,43 @@ async function logout() {
 <script>
   let deferredPrompt;
 
+  // 1. Logika Tombol Install Otomatis (Android Chrome)
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
     
+    // Sembunyikan tombol manual, tampilkan tombol otomatis
+    const manualBtn = document.getElementById('manualInstallBtn');
+    if (manualBtn) manualBtn.style.display = 'none';
+    
     const installBtn = document.getElementById('installBtn');
-    if(installBtn) {
+    if (installBtn) {
       installBtn.style.display = 'block';
-      
       installBtn.addEventListener('click', () => {
         installBtn.style.display = 'none';
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
-          deferredPrompt = null;
-        });
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
       });
     }
+  });
+
+  // 2. Logika Panduan Install Manual (iOS & Browser yang tidak mendukung)
+  function showInstallGuide() {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    
+    if (isIOS) {
+      alert("📱 CARA INSTALL DI iPHONE:\n\n1. Tap tombol 'Share' (kotak dengan panah ke atas) di Safari.\n2. Scroll ke bawah dan pilih 'Add to Home Screen' (Tambah ke Layar Utama).\n3. Ketuk 'Add' di pojok kanan atas.");
+    } else {
+      alert("📱 CARA INSTALL DI ANDROID:\n\n1. Buka menu titik tiga (⋮) di pojok kanan atas browser Chrome.\n2. Pilih 'Install App' atau 'Add to Home screen'.\n3. Ketuk 'Install'.");
+    }
+  }
+
+  // 3. Cek jika aplikasi sudah terinstall sebelumnya
+  window.addEventListener('appinstalled', () => {
+    const iBtn = document.getElementById('installBtn');
+    const mBtn = document.getElementById('manualInstallBtn');
+    if(iBtn) iBtn.style.display = 'none';
+    if(mBtn) mBtn.style.display = 'none';
   });
 </script>
 </body>
