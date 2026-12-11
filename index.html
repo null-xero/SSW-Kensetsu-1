@@ -2,6 +2,8 @@
 <html lang="id">
 <head>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0f1c">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SSW Portal — Kensetsu</title>
@@ -178,6 +180,13 @@
 <script src="assets/js/firebase-config.js"></script>
 <script src="assets/js/files-config.js"></script>
 <script src="assets/js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
+</script>
 </body>
 </html>
 
