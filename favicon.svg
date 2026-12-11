@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Roda Gigi (Gear) -->
+  <path fill="#3b82f6" d="M50 10a40 40 0 1 0 0 80 40 40 0 0 0 0-80zm0 10a30 30 0 1 1 0 60 30 30 0 0 1 0-60z"/>
+  <path fill="#3b82f6" d="M45 5h10v15H45zM45 80h10v15H45zM5 45h15v10H5zM80 45h15v10H80z"/>
+  <!-- Helm Proyek (Hard Hat) -->
+  <path fill="#fbbf24" d="M30 65c0-15 10-25 20-25s20 10 20 25H30z"/>
+  <path fill="#fbbf24" d="M25 65h50a5 5 0 0 1 0 10H25a5 5 0 0 1 0-10z"/>
+</svg>
