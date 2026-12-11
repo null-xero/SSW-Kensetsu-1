@@ -31,9 +31,16 @@
 
   <div id="content" style="display:none">
     <div class="header">
-      <h1 id="modulTitle">Modul</h1>
-      <button class="btn-logout" onclick="logout()">🚪 Logout</button>
-    </div>
+  <h1 id="modulTitle">Modul</h1>
+  
+  <!-- KODE BARU MULAI DARI SINI -->
+  <div style="display: flex; gap: 10px;">
+    <button id="installBtn" style="display:none; background:#22c55e; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer; transition:.2s;">📲 Install App</button>
+    <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+  </div>
+  <!-- SAMPAI SINI -->
+  
+</div>
     
     <div class="grid" id="babGrid">
       <!-- Kartu Bab akan di-generate oleh JS -->
@@ -124,6 +131,27 @@ async function logout() {
   localStorage.removeItem('unlocked_pakets');
   window.location.href = 'index.html';
 }
+</script>
+<script>
+  let deferredPrompt;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    
+    const installBtn = document.getElementById('installBtn');
+    if(installBtn) {
+      installBtn.style.display = 'block';
+      
+      installBtn.addEventListener('click', () => {
+        installBtn.style.display = 'none';
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          deferredPrompt = null;
+        });
+      });
+    }
+  });
 </script>
 </body>
 </html>
