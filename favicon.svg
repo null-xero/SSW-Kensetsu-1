@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <!-- Roda Gigi (Gear) -->
-  <path fill="#3b82f6" d="M50 10a40 40 0 1 0 0 80 40 40 0 0 0 0-80zm0 10a30 30 0 1 1 0 60 30 30 0 0 1 0-60z"/>
-  <path fill="#3b82f6" d="M45 5h10v15H45zM45 80h10v15H45zM5 45h15v10H5zM80 45h15v10H80z"/>
+  <path fill="#64748b" stroke="#334155" stroke-width="3" d="M95 50a45 45 0 1 1-90 0 45 45 0 0 1 90 0zM87 50a37 37 0 1 0-74 0 37 37 0 0 0 74 0z"/>
+  <path fill="#64748b" stroke="#334155" stroke-width="3" d="M45 0h10v12H45zM45 88h10v12H45zM0 45h12v10H0zM88 45h12v10H88zM10 15l8-8 8 8-8 8zM74 79l8-8 8 8-8 8zM10 85l8-8 8 8-8 8zM74 21l8-8 8 8-8 8z"/>
+  
   <!-- Helm Proyek (Hard Hat) -->
-  <path fill="#fbbf24" d="M30 65c0-15 10-25 20-25s20 10 20 25H30z"/>
-  <path fill="#fbbf24" d="M25 65h50a5 5 0 0 1 0 10H25a5 5 0 0 1 0-10z"/>
+  <!-- Bagian Bawah Helm / Pinggiran -->
+  <path fill="#f59e0b" stroke="#b45309" stroke-width="3" d="M25 65c0-15 10-25 25-25s25 10 25 25H25z"/>
+  <path fill="#f59e0b" stroke="#b45309" stroke-width="3" d="M22 65h56a4 4 0 0 1 0 8H22a4 4 0 0 1 0-8z"/>
+  
+  <!-- Bagian Atas Helm -->
+  <path fill="#fbbf24" stroke="#b45309" stroke-width="3" d="M28 65c0-15 8-25 22-25s22 10 22 25H28z"/>
+  
+  <!-- Garis-garis Detail Helm -->
+  <line x1="50" y1="40" x2="50" y2="60" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+  <line x1="38" y1="45" x2="42" y2="60" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+  <line x1="62" y1="45" x2="58" y2="60" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
 </svg>
